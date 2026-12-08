@@ -15,16 +15,18 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A13I — Implementación de IA para negocios y operaciones</title>
-<meta name="description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13I. Cupo: 4 operaciones por mes.">
-<meta property="og:title" content="A13I — Implementación de IA para negocios y operaciones">
-<meta property="og:description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13I. Cupo: 4 operaciones por mes.">
+<title>A13i — Implementación de IA para negocios y operaciones</title>
+<meta name="description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13i. Cupo: 4 operaciones por mes.">
+<meta property="og:title" content="A13i — Implementación de IA para negocios y operaciones">
+<meta property="og:description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13i. Cupo: 4 operaciones por mes.">
 <meta property="og:image" content="https://a13i-partner.vercel.app/assets/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://a13i-partner.vercel.app/assets/og-image.jpg?v=2">
+<meta property="og:url" content="https://a13i-partner.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://a13i-partner.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
@@ -63,7 +65,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     --accent: #D4612A;
     --accent-2: #E15E3F;
     --accent-glow: rgba(212, 97, 42, 0.22);
-    --green: #1E8E5A;
+    --gray: #5E564E;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -197,61 +199,6 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     padding: 60px 32px 100px;
     animation: fadeInUp 0.8s ease-out;
   }
-
-  /* ── BRIDGE (tráfico sin contexto de calculadora) ── */
-  .bridge-card {
-    background: var(--card);
-    border: 1px solid var(--border-2);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 16px 16px 0;
-    padding: 28px 32px;
-    margin-bottom: 40px;
-  }
-  .bridge-eye {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--accent-2); margin-bottom: 10px;
-  }
-  .bridge-title {
-    font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
-    color: var(--text); margin-bottom: 8px; line-height: 1.2;
-  }
-  .bridge-sub {
-    font-size: 14.5px; color: var(--muted); line-height: 1.65; margin-bottom: 20px;
-  }
-  .bridge-btn {
-    display: inline-block; padding: 14px 28px;
-    background: #2E1A0E; border-radius: 13px;
-    color: #fff; font-family: 'Inter', sans-serif;
-    font-size: 15px; font-weight: 700; text-decoration: none;
-    transition: background .18s, transform .15s;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(20,12,6,0.25), 0 4px 8px rgba(20,12,6,0.20);
-  }
-  .bridge-btn:hover { background: #3a2416; transform: translateY(-1px); }
-  .bridge-or {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--dim); margin: 20px 0 12px;
-  }
-  .bridge-wa-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .bridge-input {
-    flex: 1; min-width: 180px;
-    background: var(--card-2); border: 1px solid var(--border-2);
-    border-radius: 10px; color: var(--text);
-    font-family: 'Inter', sans-serif; font-size: 15px;
-    padding: 13px 16px; outline: none; -webkit-appearance: none;
-    transition: border-color .18s, box-shadow .18s;
-  }
-  .bridge-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(212, 97, 42, 0.12); }
-  .bridge-input::placeholder { color: var(--faint); }
-  .bridge-wa-btn {
-    padding: 13px 24px; background: var(--ui-2);
-    border: 1px solid var(--border-2); border-radius: 10px;
-    color: var(--text); font-family: 'Inter', sans-serif;
-    font-size: 15px; font-weight: 700; cursor: pointer;
-    transition: background .18s, border-color .18s; white-space: nowrap;
-  }
-  .bridge-wa-btn:hover { background: var(--ui); border-color: var(--accent); }
 
   /* ── PAGE HEADER (hero left-aligned) ── */
   .page-header {
@@ -473,16 +420,16 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     transform: translateY(-2px);
     box-shadow: 0 8px 24px -6px rgba(212,97,42,0.06);
   }
-  .fit-card.yes { --c: var(--green); border-top: 3px solid var(--green); }
-  .fit-card.no { --c: var(--accent-2); border-top: 3px solid var(--accent); }
+  .fit-card.yes { --c: var(--accent); border-top: 3px solid var(--accent); }
+  .fit-card.no { --c: var(--gray); border-top: 3px solid var(--gray); }
   .fit-col-label {
     display: inline-block;
     font-weight: 800; font-size: 13px;
     padding: 4px 10px; border-radius: 6px;
     margin-bottom: 20px;
   }
-  .fit-col-label.yes { background: rgba(30,142,90,0.1); color: var(--green); }
-  .fit-col-label.no { background: rgba(212,97,42,0.08); color: var(--accent-2); }
+  .fit-col-label.yes { background: rgba(212,97,42,0.1); color: var(--accent); }
+  .fit-col-label.no { background: rgba(94,86,78,0.1); color: var(--gray); }
 
   .fit-item { display: flex; gap: 10px; margin-bottom: 16px; }
   .fit-item:last-child { margin-bottom: 0; }
@@ -492,8 +439,8 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 700;
   }
-  .fit-icon.yes { background: rgba(30,142,90,0.15); color: var(--green); }
-  .fit-icon.no { background: rgba(212,97,42,0.12); color: var(--accent-2); }
+  .fit-icon.yes { background: rgba(212,97,42,0.14); color: var(--accent); }
+  .fit-icon.no { background: rgba(94,86,78,0.12); color: var(--gray); }
   .fit-text { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
   .fit-text strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
 
@@ -539,11 +486,11 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   }
   .proof-card.visible:hover { transform: translateY(-2px); }
 
-  /* Caso propio — borde verde izquierdo */
+  /* Caso propio — borde izquierdo espresso */
   .proof-card.own {
-    --c: var(--green);
-    border-left: 3px solid var(--green);
-    border-color: rgba(30,142,90,0.3);
+    --c: var(--text);
+    border-left: 3px solid var(--text);
+    border-color: rgba(26,20,16,0.22);
   }
 
   .proof-card-hd {
@@ -558,8 +505,8 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     background: color-mix(in oklab, var(--accent-2) 5%, transparent);
   }
   .proof-card.own .proof-tag {
-    color: var(--green);
-    background: color-mix(in oklab, var(--green) 7%, transparent);
+    color: var(--text);
+    background: rgba(26,20,16,0.05);
   }
   .proof-title {
     font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
@@ -634,12 +581,12 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     color: var(--dim);
   }
   .proof-cost strong { color: var(--accent-2); font-weight: 600; }
-  .proof-card.own .proof-cost strong { color: var(--green); }
+  .proof-card.own .proof-cost strong { color: var(--text); }
 
   /* ── FORM SECTION ── */
   .form-heading {
     font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
-    color: var(--text); margin-bottom: 6px;
+    color: var(--text); margin-bottom: 18px;
   }
   .form-desc {
     font-size: 15px; color: var(--muted); line-height: 1.65; margin-bottom: 28px;
@@ -655,8 +602,9 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     opacity: 0; animation: fadeInUp 0.4s ease forwards;
   }
   .q-block:nth-child(1){animation-delay:.05s}
-  .q-block:nth-child(2){animation-delay:.12s}
-  .q-block:nth-child(3){animation-delay:.19s}
+  .q-block:nth-child(2){animation-delay:.10s}
+  .q-block:nth-child(3){animation-delay:.15s}
+  .q-block:nth-child(4){animation-delay:.20s}
 
   .q-hd {
     display: flex; align-items: center;
@@ -673,6 +621,8 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     color: var(--text); padding: 14px 20px; flex: 1;
   }
   .q-body { padding: 20px; }
+  .q-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:600px){ .q-two { grid-template-columns: 1fr; } }
 
   /* Inputs */
   input[type=text], input[type=tel], textarea, select {
@@ -696,22 +646,6 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   input::placeholder, textarea::placeholder { color: var(--faint); }
   select { cursor: pointer; }
   select option { background: var(--card-2); }
-
-  /* Radio group */
-  .radio-group { display: flex; flex-direction: column; gap: 6px; }
-  .radio-opt {
-    display: flex; align-items: center; gap: 12px;
-    padding: 13px 16px;
-    border: 1px solid var(--border-2); border-radius: 10px;
-    cursor: pointer; transition: all .15s;
-  }
-  .radio-opt:hover { border-color: var(--border-2); background: var(--ui); }
-  .radio-opt.sel { border-color: var(--accent); background: rgba(212, 97, 42, 0.06); }
-  .radio-dot { width: 16px; height: 16px; border: 1px solid var(--dim); border-radius: 50%; flex-shrink: 0; position: relative; }
-  .radio-opt.sel .radio-dot { border-color: var(--accent); }
-  .radio-opt.sel .radio-dot::after { content: ''; position: absolute; inset: 3px; background: var(--accent); border-radius: 50%; }
-  .radio-text { font-size: 14px; color: var(--muted); }
-  .radio-opt.sel .radio-text { color: var(--text); }
   /* Submit button */
   .submit-btn {
     width: 100%; padding: 20px 24px;
@@ -884,63 +818,6 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   }
   @media (prefers-reduced-motion: reduce) { .beam { animation: none; } }
 
-  /* ── SOLUTIONS GRID ── */
-  .solutions-section { margin-bottom: 48px; }
-  .solutions-eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--accent-2); margin-bottom: 18px;
-  }
-  .solutions-eyebrow .dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 8px var(--accent);
-    animation: pulse 2s ease-in-out infinite;
-  }
-  .solutions-title {
-    font-size: clamp(22px, 3.2vw, 28px);
-    font-weight: 900; letter-spacing: -0.02em;
-    color: var(--text); margin-bottom: 24px;
-  }
-  .solutions-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-  .sol-card {
-    background: var(--card);
-    border: 1px solid var(--border-2);
-    border-radius: 16px;
-    padding: 24px 20px;
-    transition: border-color .2s, box-shadow .2s, transform .2s;
-  }
-  .sol-card:hover {
-    border-color: color-mix(in oklab, var(--accent) 40%, var(--border-2));
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px -6px rgba(212,97,42,0.12);
-  }
-
-
-  .sol-icon-badge {
-    width: 48px; height: 48px; border-radius: 12px;
-    background: rgba(212, 97, 42, 0.08);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 24px; margin-bottom: 16px;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .sol-card:hover .sol-icon-badge {
-    background: rgba(212, 97, 42, 0.16);
-    transform: scale(1.05);
-  }
-  .sol-name {
-    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
-    color: var(--text); margin-bottom: 8px;
-  }
-  .sol-desc {
-    font-size: 13px; color: var(--muted); line-height: 1.6;
-  }
-
   /* ── PROCESS (3 steps cards) ── */
   .process-section { margin-bottom: 48px; }
   .process-eyebrow {
@@ -977,7 +854,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   }
   .ps-card.phase-1 { border-left: 4px solid var(--accent); --c: var(--accent); }
   .ps-card.phase-2 { border-left: 4px solid var(--accent-2); --c: var(--accent-2); }
-  .ps-card.phase-3 { border-left: 4px solid var(--green); --c: var(--green); }
+  .ps-card.phase-3 { border-left: 4px solid var(--text); --c: var(--text); }
 
   .ps-card:hover {
     border-color: color-mix(in oklab, var(--c) 40%, var(--border-2));
@@ -1120,10 +997,31 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 
     <div class="proof-group">
 
-      <!-- Caso 01: Posventa eCommerce -->
+      <!-- Caso 01: Desarrolladora inmobiliaria Mindlin Developers -->
       <div class="proof-card">
         <div class="proof-card-hd">
           <div class="proof-tag">Caso 01</div>
+          <div class="proof-title">Mindlin Developers — Desarrolladora inmobiliaria: hub conversacional y facturas con IA</div>
+        </div>
+        <div class="proof-body">
+          <p class="proof-context">Cada proyecto inmobiliario atendía consultas por canales separados y administración cargaba el 100% de las facturas y recibos a mano.</p>
+          <div class="proof-number">98%<span class="proof-unit">menos carga manual (del 100% al 2%)</span></div>
+          <p class="proof-mechanism">Armamos un hub que integró toda su operación de canales conversacionales — chatbots de IA conectados a la knowledge base de cada proyecto inmobiliario — y automatizamos con IA el ingreso de facturas y recibos a través de WhatsApp, reduciendo la carga manual a solo un Human in the Loop para casos grises.</p>
+          <div class="proof-result">
+            <span class="proof-pill">Hub conversacional + knowledge base por proyecto</span>
+            <span class="proof-pill neutral">Facturas y recibos por WhatsApp con IA</span>
+            <span class="proof-pill neutral">HITL solo para el 2% de casos grises</span>
+          </div>
+          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>100% de carga manual de facturas y recibos, y consultas dispersas por proyecto.</strong></p>
+        </div>
+      </div>
+
+      <div class="vline-2" style="margin:16px auto;"></div>
+
+      <!-- Caso 02: Posventa eCommerce -->
+      <div class="proof-card">
+        <div class="proof-card-hd">
+          <div class="proof-tag">Caso 02</div>
           <div class="proof-title">Colchones y Sommiers top 3 en ventas de Mercado Libre</div>
         </div>
         <div class="proof-body">
@@ -1141,10 +1039,10 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 
       <div class="vline-2" style="margin:16px auto;"></div>
 
-      <!-- Caso 02: Ventas WhatsApp — borde verde -->
+      <!-- Caso 03: Ventas WhatsApp — caso propio -->
       <div class="proof-card own">
         <div class="proof-card-hd">
-          <div class="proof-tag">Caso 02</div>
+          <div class="proof-tag">Caso 03</div>
           <div class="proof-title">HolaVeggie ebook con ventas 24/7 100% por WhatsApp</div>
         </div>
         <div class="proof-body">
@@ -1163,26 +1061,6 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     <div class="vline-2" style="margin:16px auto;"></div>
 
     <div class="proof-group">
-
-      <!-- Caso 03: Flujo de contenido -->
-      <div class="proof-card">
-        <div class="proof-card-hd">
-          <div class="proof-tag">Caso 03</div>
-          <div class="proof-title">Marketing eCommerce para adquisición de usuarios y generación de contenido</div>
-        </div>
-        <div class="proof-body">
-          <p class="proof-context">El equipo de contenido tenía cinco herramientas distintas y nadie sabía bien lo que hacía el otro.</p>
-          <div class="proof-number">12 hs<span class="proof-unit">/ semana recuperadas</span></div>
-          <p class="proof-mechanism">Construimos un flujo agéntico que integró research, calendarización y generación de contenido por canal. Cada paso le pasaba el contexto al siguiente. El equipo publicó con revisión humana.</p>
-          <div class="proof-result">
-            <span class="proof-pill">Research + calendario + creación por canal</span>
-            <span class="proof-pill neutral">Un solo flujo integrado</span>
-          </div>
-          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>12 hs/semana del equipo (≈48 hs/mes) en coordinación manual.</strong></p>
-        </div>
-      </div>
-
-      <div class="vline-2" style="margin:16px auto;"></div>
 
       <!-- Caso 04: Conciliación de pagos y órdenes — Finanzas y Administración -->
       <div class="proof-card">
@@ -1204,22 +1082,21 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 
       <div class="vline-2" style="margin:16px auto;"></div>
 
-      <!-- Caso 05: Desarrolladora inmobiliaria Mindlin Developers -->
+      <!-- Caso 05: Flujo de contenido -->
       <div class="proof-card">
         <div class="proof-card-hd">
           <div class="proof-tag">Caso 05</div>
-          <div class="proof-title">Mindlin Developers — Desarrolladora inmobiliaria: hub conversacional y facturas con IA</div>
+          <div class="proof-title">Marketing eCommerce para adquisición de usuarios y generación de contenido</div>
         </div>
         <div class="proof-body">
-          <p class="proof-context">Cada proyecto inmobiliario atendía consultas por canales separados y administración cargaba el 100% de las facturas y recibos a mano.</p>
-          <div class="proof-number">98%<span class="proof-unit">menos carga manual (del 100% al 2%)</span></div>
-          <p class="proof-mechanism">Armamos un hub que integró toda su operación de canales conversacionales — chatbots de IA conectados a la knowledge base de cada proyecto inmobiliario — y automatizamos con IA el ingreso de facturas y recibos a través de WhatsApp, reduciendo la carga manual a solo un Human in the Loop para casos grises.</p>
+          <p class="proof-context">El equipo de contenido tenía cinco herramientas distintas y nadie sabía bien lo que hacía el otro.</p>
+          <div class="proof-number">12 hs<span class="proof-unit">/ semana recuperadas</span></div>
+          <p class="proof-mechanism">Construimos un flujo agéntico que integró research, calendarización y generación de contenido por canal. Cada paso le pasaba el contexto al siguiente. El equipo publicó con revisión humana.</p>
           <div class="proof-result">
-            <span class="proof-pill">Hub conversacional + knowledge base por proyecto</span>
-            <span class="proof-pill neutral">Facturas y recibos por WhatsApp con IA</span>
-            <span class="proof-pill neutral">HITL solo para el 2% de casos grises</span>
+            <span class="proof-pill">Research + calendario + creación por canal</span>
+            <span class="proof-pill neutral">Un solo flujo integrado</span>
           </div>
-          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>100% de carga manual de facturas y recibos, y consultas dispersas por proyecto.</strong></p>
+          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>12 hs/semana del equipo (≈48 hs/mes) en coordinación manual.</strong></p>
         </div>
       </div>
     </div>
@@ -1241,7 +1118,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="ps-card phase-2">
         <div class="ps-bg-num">02</div>
         <div class="ps-body">
-          <div class="ps-badge">FASE 02 · CONSTRUCCIÓN</div>
+          <div class="ps-badge">FASE 02 · ARQUITECTURA &amp; BUILD</div>
           <div class="ps-label">Desarrollar</div>
           <p class="ps-desc">Una vez que sabemos qué importa, nos movemos rápido y nos ponemos a construir. Planificamos y desarrollamos soluciones que se integran a tus sistemas actuales — hechas bien, para que funcionen exactamente como tienen que funcionar desde el día uno.</p>
         </div>
@@ -1249,9 +1126,9 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="ps-card phase-3">
         <div class="ps-bg-num">03</div>
         <div class="ps-body">
-          <div class="ps-badge">FASE 03 · AUTONOMÍA</div>
+          <div class="ps-badge">FASE 03 · ADOPCIÓN</div>
           <div class="ps-label">Adoptar</div>
-          <p class="ps-desc">Después lo hacemos real. Trabajamos codo a codo con tu equipo — capacitando, ajustando, ayudándolos a integrar los nuevos sistemas en su trabajo diario. Para cuando nos corremos, ya no es un proyecto — es simplemente cómo se trabaja.</p>
+          <p class="ps-desc">Después lo hacemos real. Capacitamos a líderes y equipos y ajustamos sobre uso diario — para que la IA no sea adaptada, sino adoptada. Cuando nos corremos, ya no es un proyecto: es simplemente cómo se trabaja.</p>
         </div>
       </div>
     </div>
@@ -1293,8 +1170,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   </div>
 
   <!-- FORM -->
-  <div class="form-heading">Tres preguntas. Menos de 3 minutos.</div>
-  <p style="font-size:13.5px;color:var(--dim);margin:-10px 0 24px;">Si querés llegar a la llamada con tus números, <a href="https://a13i-accelerator.vercel.app/calculadora" style="color:var(--accent-2);font-weight:600;">calculá tu costo operativo antes (2 min)</a>.</p>
+  <div class="form-heading">Tres preguntas y tus datos. Menos de 2 minutos.</div>
 
   <div id="appForm">
 
@@ -1314,7 +1190,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
         <div class="q-label">¿Qué proceso repetitivo consume más horas en tu equipo hoy?</div>
       </div>
       <div class="q-body">
-        <textarea id="q2" rows="3" placeholder="Ej: seguimiento manual de leads, carga de datos, atención al cliente por WhatsApp…"></textarea>
+        <textarea id="q2" rows="3" placeholder="Ej: seguimiento manual de leads, carga de facturas, atención al cliente por WhatsApp…"></textarea>
       </div>
     </div>
 
@@ -1324,12 +1200,25 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
         <div class="q-label">¿Tamaño del equipo y volumen de operación?</div>
       </div>
       <div class="q-body">
-        <textarea id="q3" rows="3" placeholder="Ej: 5 personas, facturamos ~$300K/año · o: equipo de 2, operamos 200 pedidos/mes"></textarea>
+        <textarea id="q3" rows="2" placeholder="Ej: 10 personas, facturamos ~$1M/año · o: equipo de 4, operamos 400 pedidos/mes"></textarea>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-hd">
+        <div class="q-num">04</div>
+        <div class="q-label">Tus datos para coordinar la llamada</div>
+      </div>
+      <div class="q-body">
+        <div class="q-two">
+          <input id="appName" type="text" autocomplete="name" placeholder="Tu nombre y apellido">
+          <input id="appWa" type="tel" autocomplete="tel" placeholder="Tu WhatsApp (ej: +54 9 11 5555-4444)">
+        </div>
       </div>
     </div>
 
     <button class="submit-btn" id="submitBtn" onclick="submitApp()"><span class="beam" aria-hidden="true"></span>Preparar mi Sesión de Llamada Estratégica →</button>
-    <p id="form-err" style="display:none;color:var(--accent);margin-top:10px;font-size:.9rem;font-family:'JetBrains Mono',monospace;text-align:center;"></p>
+    <p id="form-err" style="display:none;color:var(--accent);margin-top:-48px;margin-bottom:48px;font-size:.9rem;font-family:'JetBrains Mono',monospace;text-align:center;"></p>
 
   </div>
 
@@ -1359,7 +1248,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     </div>
     <div class="cred-block">
       <p class="cred-text">
-        Bootstrapeé <strong>HolaVeggie hasta $2M</strong> sin inversión. Antes armé equipos de eCommerce y el BI que los hacía correr, y los llevé a <strong>+$15M/año</strong>. Hoy armamos esos mismos sistemas, ahora con IA, en operaciones reales.
+        Bootstrapeé <strong>HolaVeggie hasta $2M</strong> sin inversión. Antes armé equipos de eCommerce y el BI que los hacía correr, y los llevé a <strong>+$15M/año</strong>. Hoy desde A13i armamos esos mismos sistemas, ahora con IA, en operaciones reales.
       </p>
       <a class="cred-link" href="/trayectoria">Ver trayectoria completa →</a>
     </div>
@@ -1370,7 +1259,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 
 <footer>
   <div class="foot-in">
-    <span class="foot-copy">© 2026 A13I · Implementación de IA para operaciones</span>
+    <span class="foot-copy">© 2026 A13i · Implementación de IA para operaciones</span>
     <div class="foot-links">
       <a href="/">Partner</a>
       <a href="/laboratorio">Laboratorio</a>
@@ -1383,27 +1272,42 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 </footer>
 
 <script data-cfasync="false">
+  // Pre-rellenar Nombre y WhatsApp si ya vienen en sessionStorage
+  (function prefillContact() {
+    try {
+      var savedName = sessionStorage.getItem('a13i_name');
+      var savedWa = sessionStorage.getItem('a13i_wa');
+      if (savedName && document.getElementById('appName')) document.getElementById('appName').value = savedName;
+      if (savedWa && document.getElementById('appWa')) document.getElementById('appWa').value = savedWa;
+    } catch (e) {}
+  })();
+
   async function submitApp() {
     const q1 = document.getElementById('q1').value.trim();
     const q2 = document.getElementById('q2').value.trim();
     const q3 = document.getElementById('q3').value.trim();
-    if (!q1 || !q2 || !q3) {
-      alert('Completá las tres preguntas para continuar.');
+    const name = document.getElementById('appName').value.trim();
+    const wa = document.getElementById('appWa').value.trim();
+    const errEl = document.getElementById('form-err');
+
+    if (!q1 || !q2 || !q3 || !name || !wa) {
+      errEl.textContent = 'Completá las tres preguntas y tus datos para continuar.';
+      errEl.style.display = 'block';
       return;
     }
 
-    // Resolver WhatsApp desde sessionStorage
-    let wa = sessionStorage.getItem('a13i_wa') || '';
+    try {
+      sessionStorage.setItem('a13i_name', name);
+      sessionStorage.setItem('a13i_wa', wa);
+    } catch (e) {}
 
     const btn = document.getElementById('submitBtn');
-    const errEl = document.getElementById('form-err');
     btn.disabled = true;
     btn.textContent = 'Abriendo calendario…';
     errEl.style.display = 'none';
 
-    const name = sessionStorage.getItem('a13i_name') || '';
     const proceso = sessionStorage.getItem('a13i_proceso') || '';
-    console.log('A13I aplicación:', { q1, q2, q3, wa, proceso });
+    console.log('A13i aplicación:', { q1, q2, q3, name, wa, proceso });
     if (window.fbq) fbq('trackCustom', 'FormularioEnviado');
 
     const webhookPromise = fetch('https://n8n-n8n.fu6abb.easypanel.host/webhook/kona-form', {
@@ -1438,22 +1342,6 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     }
 
     document.getElementById('calendly-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-
-  function trackCalendlyClick() {
-    fbq('trackCustom', 'ClickCalendly');
-    const wa = sessionStorage.getItem('a13i_wa') || '';
-
-    fetch('https://n8n-n8n.fu6abb.easypanel.host/webhook/6032da9b-66c3-41f8-9d2b-c382970e47b5', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        wa: wa,
-        evento: 'click_calendly',
-        timestamp: new Date().toISOString()
-      })
-    }).catch(e => console.error('Error tracking click:', e));
   }
 
   window.addEventListener('message', function(e) {
