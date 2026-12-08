@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FV5WCTFBC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FV5WCTFBC3');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trayectoria · Axel Laban Arzubi · A13i</title>
+<meta name="description" content="Axel Laban Arzubi, fundador de A13i. Más de 15 años operando negocios digitales, eCommerce, BI e implementación de IA en América Latina.">
+<meta property="og:title" content="Trayectoria · Axel Laban Arzubi · A13i">
+<meta property="og:description" content="Founder & Fractional Chief AI Officer. De HolaVeggie ($2M+ bootstrapped) y Grupo Marquez ($15M/año) a A13i, FCE-UBA y YouTube.">
+<meta property="og:image" content="/assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1274224524679737');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></noscript>
+
+<style>
+  :root {
+    --bg: #FEFBF2;
+    --card: #FFFFFF;
+    --card-2: #FDFAF3;
+    --ui: #F7F0E4;
+    --ui-2: #F3E7D6;
+    --border: #EAD9C8;
+    --border-2: #EAD9C8;
+    --text: #1A1410;
+    --muted: #6B5A4A;
+    --dim: #8C7A68;
+    --faint: #B7A692;
+    --accent: #D4612A;
+    --accent-2: #E15E3F;
+    --accent-logo: #D44B2A;
+    --espresso: #2E1A0E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: rgba(212, 97, 42, 0.22); }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.022; pointer-events: none; z-index: 100; mix-blend-mode: overlay;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(800px at 20% 0%, rgba(212, 97, 42, 0.07), transparent 60%),
+      radial-gradient(600px at 80% 100%, rgba(225, 94, 63, 0.04), transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  a { color: inherit; text-decoration: none; }
+  .ac { color: var(--accent); }
+
+  /* ── TOPBAR UNIFICADA + LOGO ESTILO A13I_LAB ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(254, 251, 242, 0.96);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 60px;
+  }
+  .topbar-in {
+    max-width: 1200px; height: 100%; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; padding: 0 32px; position: relative;
+  }
+  .logo {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700; font-size: 21px;
+    letter-spacing: -0.02em; line-height: 1;
+    color: #111111; white-space: nowrap;
+    display: inline-block; text-decoration: none; user-select: none; flex-shrink: 0;
+  }
+  .logo .o { color: var(--accent-logo); }
+  .logo .it { font-style: italic; font-size: 0.92em; }
+
+  .topnav { display: flex; align-items: center; gap: 24px; }
+  .topnav a {
+    font-size: 13.5px; font-weight: 500; color: var(--muted);
+    position: relative; padding: 6px 0; transition: color 0.18s;
+  }
+  .topnav a:hover, .topnav a.active { color: var(--text); }
+  .topnav a.active { font-weight: 700; }
+  .topnav a.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 2px; border-radius: 2px; background: var(--accent);
+  }
+  .topnav .nav-cta-mobile { display: none; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 7px 7px 14px; border-radius: 9px;
+    background: var(--espresso); color: #FFFFFF;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(20,12,6,0.18);
+    transition: background 0.18s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #3e2515; transform: translateY(-1px); }
+  .nav-cta-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--accent-2); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+  }
+
+  .menu-btn {
+    display: none; flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 38px; height: 38px; border-radius: 8px;
+    background: none; border: 1px solid var(--border); cursor: pointer; color: var(--text);
+  }
+  .menu-btn span { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+
+  @media (max-width: 900px) {
+    .topbar-in { padding: 0 20px; }
+    .logo { font-size: 18px; }
+    .nav-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .topnav {
+      position: absolute; top: 60px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 20px 18px; display: none;
+      box-shadow: 0 16px 36px rgba(26, 20, 16, 0.12);
+    }
+    .topnav.open { display: flex; }
+    .topnav a { padding: 13px 4px; font-size: 15px; color: var(--text); border-top: 1px solid var(--border); }
+    .topnav a:first-child { border-top: none; }
+    .topnav a.active { color: var(--accent); }
+    .topnav a.active::after { display: none; }
+    .topnav .nav-cta-mobile {
+      display: block; margin-top: 10px; text-align: center;
+      background: var(--accent); color: #fff; border-radius: 10px;
+      padding: 13px 16px; font-weight: 700; border-top: none;
+    }
+  }
+
+  /* ── CONTENIDO EDITORIAL UNIFICADO (BOLD A13i) ── */
+  .shell {
+    position: relative; z-index: 2;
+    max-width: 1120px; margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .phead { padding: 64px 0 36px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-2);
+    padding: 6px 14px;
+    border: 1px solid rgba(212, 97, 42, 0.3);
+    border-radius: 100px;
+    background: rgba(212, 97, 42, 0.06);
+    margin-bottom: 22px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  h1 {
+    font-weight: 900;
+    font-size: clamp(32px, 4.8vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    max-width: 21ch;
+    color: var(--text);
+  }
+
+  section {
+    padding: 52px 0;
+    border-top: 1px solid var(--border);
+  }
+  section.flush-top { border-top: none; padding-top: 0; }
+
+  .slab {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .slab .snum { color: var(--accent); }
+  .slab::after { content: ''; flex: 1; max-width: 56px; height: 1px; background: var(--border); }
+
+  h2 {
+    font-weight: 900;
+    font-size: clamp(24px, 3.4vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    max-width: 26ch;
+    color: var(--text);
+  }
+
+  .intro { margin-top: 14px; max-width: 66ch; }
+  .intro p {
+    font-size: 15.5px;
+    color: var(--muted); font-weight: 400; line-height: 1.7;
+  }
+
+  /* ── TOP PORTRAIT + BIO + STATS ── */
+  .tr-top {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .portrait {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 4px 18px rgba(31, 20, 16, 0.06);
+  }
+  .portrait img {
+    display: block; width: 100%; height: auto;
+    aspect-ratio: 4 / 5; object-fit: cover; object-position: center top;
+  }
+  .portrait-fallback {
+    display: none; width: 100%; aspect-ratio: 4 / 5;
+    align-items: center; justify-content: center;
+    background: linear-gradient(160deg, var(--card), var(--ui));
+  }
+
+  .tr-lede {
+    font-size: clamp(16px, 1.65vw, 18.5px);
+    color: var(--text); font-weight: 400; line-height: 1.62; max-width: 60ch;
+  }
+  .tr-lede a.ext {
+    color: var(--text); font-weight: 700;
+    border-bottom: 1.5px solid var(--accent); padding-bottom: 1px;
+    white-space: nowrap; font-size: .9em; transition: color 0.18s;
+  }
+  .tr-lede a.ext:hover { color: var(--accent); }
+
+  .stats {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+  }
+  .stats .st { padding: 20px 18px; }
+  .stats .st + .st { border-left: 1px solid var(--border); }
+  .stats .v {
+    font-weight: 900;
+    font-size: clamp(20px, 2.3vw, 28px);
+    letter-spacing: -0.03em; line-height: 1.05;
+    color: var(--text); white-space: nowrap;
+  }
+  .stats .v .ac { color: var(--accent); }
+  .stats .l {
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  @media (max-width: 960px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats .v { white-space: normal; }
+    .stats .st + .st { border-left: none; }
+    .stats .st:nth-child(even) { border-left: 1px solid var(--border); }
+    .stats .st:nth-child(n+3) { border-top: 1px solid var(--border); }
+  }
+
+  .roles {
+    list-style: none; margin-top: 20px;
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+  }
+  .roles li {
+    font-size: 13.5px; color: var(--muted);
+    display: inline-flex; align-items: baseline; gap: 7px;
+  }
+  .roles b { color: var(--text); font-weight: 800; }
+
+  @media (max-width: 820px) {
+    .tr-top { grid-template-columns: 1fr; gap: 24px; }
+    .tr-top .portrait { max-width: 170px; }
+  }
+
+  .tr-inv {
+    margin-top: 28px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 22px;
+  }
+  .tr-inv p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .tr-inv strong { color: var(--text); font-weight: 700; }
+  .tr-inv a { color: var(--text); font-weight: 600; border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; }
+  .tr-inv a:hover { color: var(--accent); }
+
+  /* Por qué A13i (sin repetir los datos de los capítulos) */
+  .more-d {
+    margin-top: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 22px;
+    box-shadow: 0 2px 10px rgba(31, 20, 16, 0.03);
+  }
+  .more-d summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 0;
+    font-size: 14.5px; font-weight: 700; color: var(--text);
+    transition: color 0.18s;
+  }
+  .more-d summary::-webkit-details-marker { display: none; }
+  .more-d summary:hover { color: var(--accent); }
+  .more-d .pm { color: var(--accent); font-size: 22px; line-height: 1; transition: transform 0.2s; }
+  .more-d[open] .pm { transform: rotate(45deg); }
+  .more-d .bio {
+    padding: 14px 0 24px;
+    border-top: 1px solid var(--border);
+    max-width: 72ch;
+  }
+  .more-d .bio p { font-size: 15px; color: var(--muted); line-height: 1.75; }
+  .more-d .bio p + p { margin-top: 14px; }
+  .more-d .bio strong { color: var(--text); font-weight: 700; }
+
+  /* ── 01 · EL ALCANCE (GRID 3×2 LIMPIO, NO ORGANIGRAMA) ── */
+  .scope-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .scope-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 580px) { .scope-grid { grid-template-columns: 1fr; } }
+
+  .scope-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 20px;
+    box-shadow: 0 2px 10px rgba(31, 20, 16, 0.03);
+    transition: border-color 0.18s, transform 0.18s;
+  }
+  .scope-card:hover { border-color: rgba(212, 97, 42, 0.45); transform: translateY(-2px); }
+  .scope-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .scope-card h3 {
+    font-size: 16.5px; font-weight: 800; color: var(--text);
+    letter-spacing: -0.015em; margin-bottom: 6px;
+  }
+  .scope-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ── 02 · LOS CAPÍTULOS (ORDEN CRONOLÓGICO INVERSO ESTRICTO) ── */
+  .sols {
+    margin-top: 26px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .sl.nx {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0 24px;
+    box-shadow: 0 2px 10px rgba(31, 20, 16, 0.03);
+    transition: border-color 0.18s;
+  }
+  .sl.nx[open] { border-color: rgba(212, 97, 42, 0.45); }
+  .sl.nx summary {
+    list-style: none; cursor: pointer;
+    display: grid; grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 16px; align-items: center;
+    padding: 20px 0;
+  }
+  .sl.nx summary::-webkit-details-marker { display: none; }
+  .sl.nx .kk {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
+  }
+  .sl.nx h3 {
+    font-weight: 800; font-size: clamp(17.5px, 2vw, 21px);
+    letter-spacing: -0.02em; color: var(--text); transition: color 0.18s;
+  }
+  .sl.nx summary:hover h3 { color: var(--accent); }
+  .sl.nx .pm {
+    color: var(--accent); font-size: 24px; line-height: 1;
+    transition: transform 0.2s; text-align: right;
+  }
+  .sl.nx[open] .pm { transform: rotate(45deg); }
+  .sl.nx .sb {
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+  }
+  .sl.nx .sb p { font-size: 15px; color: var(--muted); line-height: 1.72; max-width: 72ch; }
+  .sl.nx .sb p + p { margin-top: 12px; }
+  .sl.nx .sb strong { color: var(--text); font-weight: 700; }
+  .sl.nx .sb a { color: var(--text); font-weight: 600; border-bottom: 1.5px solid var(--accent); }
+
+  /* ── 03 · ESPACIOS PÚBLICOS (CON YOUTUBE, UBA Y ECOMMERCE INSTITUTE) ── */
+  .prl {
+    list-style: none; margin-top: 26px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+  }
+  .prl li {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 20px; align-items: baseline;
+    padding: 18px 24px;
+    border-top: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .prl li:first-child { border-top: none; }
+  .prl li:hover { background: var(--card-2); }
+  .prl .src {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--dim);
+  }
+  .prl a {
+    font-weight: 700; font-size: 15px; color: var(--text);
+    border-bottom: 1.5px solid var(--accent); padding-bottom: 1px;
+    justify-self: start; transition: color 0.18s;
+  }
+  .prl a:hover { color: var(--accent); }
+  .prl .ds { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 820px) {
+    .prl li { grid-template-columns: 1fr; gap: 6px; padding: 16px 18px; }
+  }
+
+  /* End CTA */
+  .endcta { padding: 52px 0 72px; border-top: 1px solid var(--border); }
+  .endcta-box {
+    background: var(--text); color: #fff;
+    border-radius: 22px; padding: 40px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .endcta-box p {
+    font-weight: 400; font-size: clamp(20px, 2.6vw, 30px);
+    letter-spacing: -0.02em; line-height: 1.25; max-width: 28ch; color: #fff;
+  }
+  .endcta-box p b { font-weight: 800; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 15px 26px; border-radius: 12px;
+    background: var(--accent); color: #fff;
+    font-size: 14.5px; font-weight: 700;
+    transition: background 0.18s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 32px;
+    position: relative; z-index: 2;
+  }
+  .foot-in {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .foot-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim);
+  }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .foot-links a:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .shell { padding: 0 18px; }
+    .phead { padding: 44px 0 28px; }
+    section { padding: 40px 0; }
+    .endcta-box { padding: 28px 22px; }
+    .btn-primary { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="A13I Partner — Inicio">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></a>
+
+    <nav class="topnav" id="topNav" aria-label="Navegación principal">
+      <a href="/laboratorio" data-page="laboratorio">Laboratorio</a>
+      <a href="/soluciones" data-page="soluciones">Soluciones</a>
+      <a href="/trayectoria" data-page="trayectoria" class="active" aria-current="page">Trayectoria</a>
+      <a href="/equity" data-page="equity">Equity</a>
+      <a href="/tesis" data-page="tesis">Tesis</a>
+      <a class="nav-cta-mobile" href="/#appForm">Llamada estratégica →</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a class="nav-cta" href="/#appForm">
+        <span>Llamada estratégica</span>
+        <span class="nav-cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <header class="phead">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>A13i · Trayectoria</div>
+      <h1>Axel Laban Arzubi, fundador de <span class="ac">A13i</span></h1>
+    </header>
+
+    <section class="flush-top">
+      <div class="tr-top">
+        <figure class="portrait">
+          <img src="/assets/axel.jpg" alt="Axel Laban Arzubi" width="720" height="900" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="portrait-fallback" aria-label="Axel Laban Arzubi">
+            <svg viewBox="0 0 120 150" width="84" height="105" aria-hidden="true">
+              <text x="60" y="88" text-anchor="middle" fill="#6B5A4A" font-family="Inter, sans-serif" font-weight="700" font-size="42" letter-spacing="-2">AL</text>
+              <circle cx="96" cy="84" r="3.5" fill="#D4612A"></circle>
+            </svg>
+          </div>
+        </figure>
+        <div>
+          <p class="tr-lede">Más de 15 años construyendo y operando negocios digitales en América Latina — entre eCommerce, retail, alimentos y tecnología. Hoy trabajo como Fractional Chief AI Officer en A13i, doy clases de posgrado en la UBA y comparto sistemas reales en <a class="ext" href="https://www.youtube.com/@soyaxellaban" target="_blank" rel="noopener">YouTube ↗</a> y <a class="ext" href="https://www.linkedin.com/in/arzubilaban" target="_blank" rel="noopener">LinkedIn ↗</a>.</p>
+          <div class="stats">
+            <div class="st"><div class="v">$0 <span class="ac">→</span> $2M+</div><div class="l">HolaVeggie bootstrapped</div></div>
+            <div class="st"><div class="v">$15M/año</div><div class="l">eCommerce (+450% YoY)</div></div>
+            <div class="st"><div class="v">+$650K</div><div class="l">ahorro generado</div></div>
+            <div class="st"><div class="v">15+ años</div><div class="l">operando negocios</div></div>
+          </div>
+          <ul class="roles">
+            <li><b>A13i</b><span>Founder &amp; Fractional Chief AI Officer</span></li>
+            <li><b>HolaVeggie</b><span>Co-founder &amp; CEO</span></li>
+            <li><b>Grupo Marquez</b><span>eCommerce &amp; BI Manager</span></li>
+            <li><b>FCE-UBA</b><span>Docente de posgrado en IA</span></li>
+            <li><b>The Fresh Agency</b><span>Co-founder &amp; CEO</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tr-inv">
+        <p>En ese recorrido trabajé con marcas como <strong>Adidas, Stella Artois, Honda, L'Oréal y Volkswagen</strong>, lideré la operación digital de <strong>Grupo Marquez</strong>, construí <strong>HolaVeggie</strong> desde cero sin inversión externa, enseño en la <a href="https://economicas.uba.ar/posgrado/mm-marketing-digital-y-negocios-por-internet/" target="_blank" rel="noopener">Maestría en Negocios Digitales de FCE-UBA ↗</a> y en el <a href="https://ecommerce.institute/programa-agentic/" target="_blank" rel="noopener">eCommerce Institute ↗</a>, y publico material abierto de IA aplicada en mi <a href="https://www.youtube.com/@soyaxellaban" target="_blank" rel="noopener">canal de YouTube ↗</a>.</p>
+      </div>
+
+      <details class="more-d">
+        <summary>Por qué pasé de operar negocios a fundar A13i <span class="pm" aria-hidden="true">+</span></summary>
+        <div class="bio">
+          <p>Después de más de una década fundando y liderando operaciones digitales, el techo siempre apareció en el mismo lugar: cuando el negocio crece, la operación manual empieza a comerse el margen y el tiempo del equipo.</p>
+          <p>En <strong>HolaVeggie</strong> nos tocó resolver ese techo sin capital de riesgo, en un rubro de márgenes muy finos. Usar analítica predictiva e IA para anticipar demanda y ordenar la operación cambió por completo la ecuación: pasamos de apagar incendios todos los días a operar con rentabilidad sostenida.</p>
+          <p>Ahí entendí que el problema de la mayoría de las empresas no es la falta de herramientas de IA — sobran herramientas — sino conectar esa tecnología con el P&amp;L, los procesos reales y la forma en que trabaja el equipo. Para eso existe <strong>A13i</strong>.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 01 · EL ALCANCE (GRID 3×2 DE EXPERIENCIA PERSONAL) -->
+    <section>
+      <div class="slab"><span class="snum">01</span> El alcance</div>
+      <h2>Seis frentes integrados en una sola cabeza</h2>
+      <div class="intro"><p>La diferencia de venir de la operación real y el P&amp;L es ver el negocio completo antes de elegir la tecnología: cada sistema responde a un número concreto de margen, tiempo o ventas.</p></div>
+
+      <div class="scope-grid">
+        <article class="scope-card">
+          <div class="scope-num">01 · ESTRATEGIA</div>
+          <h3>Priorización e IA aplicada</h3>
+          <p>Diagnóstico operativo, separación entre quick wins de retorno inmediato y apuestas estructurales, y hoja de ruta ejecutable.</p>
+        </article>
+        <article class="scope-card">
+          <div class="scope-num">02 · IMPLEMENTACIÓN</div>
+          <h3>Agentes y workflows en producción</h3>
+          <p>Soporte posventa por WhatsApp, recupero automático 24/7, conciliación financiera y automatizaciones conectadas a datos vivos.</p>
+        </article>
+        <article class="scope-card">
+          <div class="scope-num">03 · NEGOCIO</div>
+          <h3>eCommerce y P&amp;L</h3>
+          <p>Dirección integral de canales digitales, rentabilidad unitaria, políticas de canal y foco estricto en margen operativo.</p>
+        </article>
+        <article class="scope-card">
+          <div class="scope-num">04 · DATOS</div>
+          <h3>BI y demand forecasting</h3>
+          <p>Arquitectura de tableros y modelos predictivos de demanda e inventario para alinear compras con ventas reales.</p>
+        </article>
+        <article class="scope-card">
+          <div class="scope-num">05 · ESCALA</div>
+          <h3>Producto y growth</h3>
+          <p>Adquisición, conversión, retención y activación comercial en operaciones multicanal y expansión regional.</p>
+        </article>
+        <article class="scope-card">
+          <div class="scope-num">06 · EQUIPO</div>
+          <h3>Adopción y formación ejecutiva</h3>
+          <p>Capacitación a equipos operativos para usar IA todos los días, más docencia de posgrado en FCE-UBA y el eCommerce Institute.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 · LOS CAPÍTULOS (ORDEN CRONOLÓGICO INVERSO ESTRICTO, A13i ABIERTO POR DEFECTO) -->
+    <section>
+      <div class="slab"><span class="snum">02</span> Los capítulos</div>
+      <h2>Cuatro etapas, de hoy hacia atrás</h2>
+      <div class="sols">
+        <details class="sl nx" open>
+          <summary><span class="tx"><span class="kk">2022–Hoy · Actual</span><h3>A13i, FCE-UBA y eCommerce Institute</h3></span><span class="pm" aria-hidden="true">+</span></summary>
+          <div class="sb">
+            <p>Lidero <strong>A13i</strong> como Fractional Chief AI Officer e implementador: diagnosticamos operaciones reales (eCommerce multicanal, desarrolladoras inmobiliarias y pymes con equipo), identificamos iniciativas separando quick wins de big swings y ponemos en producción primero lo de mayor retorno.</p>
+            <p>En paralelo, corro <a href="/laboratorio">A13i Lab</a> — laboratorio abierto de apps, agentes y automatizaciones con modelos y costos reales publicados —, soy docente titular de Tendencias Tecnológicas en la <a href="https://economicas.uba.ar/posgrado/mm-marketing-digital-y-negocios-por-internet/" target="_blank" rel="noopener">Maestría de FCE-UBA ↗</a> y AI Personal Trainer en el <a href="https://ecommerce.institute/programa-agentic/" target="_blank" rel="noopener">Programa Agentic del eCommerce Institute ↗</a>.</p>
+          </div>
+        </details>
+
+        <details class="sl nx">
+          <summary><span class="tx"><span class="kk">2020–2026 · Founder &amp; CEO</span><h3>HolaVeggie — $0 a $2M+ bootstrapped con IA en demanda</h3></span><span class="pm" aria-hidden="true">+</span></summary>
+          <div class="sb">
+            <p>Co-fundé y dirigí la primera startup de meal kits plant-based de América Latina. Sin levantar capital de riesgo, escalamos a más de <strong>$2M en facturación</strong>, entregamos más de <strong>180.000 comidas</strong> y lideramos un equipo de 15 personas.</p>
+            <p>Aplicamos analítica predictiva e IA para proyectar la demanda y optimizar el supply chain: cada insumo comprado ya estaba vendido, alcanzando rentabilidad operativa en un rubro de márgenes finos (con 1,7M+ kg de CO₂ evitados y 382M+ litros de agua ahorrados).</p>
+          </div>
+        </details>
+
+        <details class="sl nx">
+          <summary><span class="tx"><span class="kk">2017–2018 · eCommerce &amp; BI Manager</span><h3>Grupo Marquez — De cero al canal #1 ($15M/año, +450% YoY)</h3></span><span class="pm" aria-hidden="true">+</span></summary>
+          <div class="sb">
+            <p>Reportando directo al CEO, armé desde cero las áreas de eCommerce, producto y Business Intelligence. Convertimos el canal digital en el <strong>#1 en ventas</strong> de la empresa: <strong>$15M anuales online</strong> (8% de los $185M totales de la compañía, contra un 2,7% de promedio nacional).</p>
+            <p>Sostuvimos un crecimiento de <strong>+450% YoY</strong> con políticas de canal, foco en nichos de producto y entrenamiento a 20 equipos distribuidos en activación y performance.</p>
+          </div>
+        </details>
+
+        <details class="sl nx">
+          <summary><span class="tx"><span class="kk">2009–2020 · Agency Founder &amp; Growth</span><h3>The Fresh Agency y Centralbuzios — 11 años de escala y 3 países</h3></span><span class="pm" aria-hidden="true">+</span></summary>
+          <div class="sb">
+            <p>Durante 11 años fundé y dirigí <strong>The Fresh Agency</strong> como partner de más de 30 compañías multinacionales (Adidas, Stella Artois, Honda, L'Oréal, Volkswagen), coordinando equipos flexibles por proyecto en campañas de consumo masivo, automotriz, tech y moda.</p>
+            <p>Entre 2015 y 2017 también lideré producto y growth en tres países para <strong>Centralbuzios.com</strong> (spin-off de una OTA turística líder de Brasil), optimizando adquisición, conversión y retención. Base académica: Maestría en Negocios Digitales e IA (UBA), Programa Senior en BI y Marketing Predictivo (eCommerce Institute) y licenciaturas en Publicidad y RRPP (UNLZ).</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 03 · ESPACIOS PÚBLICOS (CON YOUTUBE, UBA, ECOMMERCE INSTITUTE) -->
+    <section>
+      <div class="slab"><span class="snum">03</span> Espacios públicos</div>
+      <h2>YouTube, posgrado y laboratorio abierto</h2>
+      <ul class="prl">
+        <li><span class="src">YouTube · Gratis</span><a href="https://www.youtube.com/@soyaxellaban" target="_blank" rel="noopener">Axel Laban | Crear con IA ↗</a><span class="ds">Material abierto y gratuito: tutoriales paso a paso, agentes, arquitecturas y casos reales de IA aplicada a negocios.</span></li>
+        <li><span class="src">Laboratorio · A13i</span><a href="/laboratorio">A13i Lab →</a><span class="ds">Experimentos, apps y automatizaciones vivas con modelos utilizados, ritmo de commits y costo equivalente publicado.</span></li>
+        <li><span class="src">Posgrado · FCE-UBA</span><a href="https://economicas.uba.ar/posgrado/mm-marketing-digital-y-negocios-por-internet/" target="_blank" rel="noopener">Maestría en Marketing Digital y Negocios por Internet ↗</a><span class="ds">Docente titular de Tendencias Tecnológicas desde 2022: impacto de la IA en estrategia e innovación.</span></li>
+        <li><span class="src">Formación · LatAm</span><a href="https://ecommerce.institute/programa-agentic/" target="_blank" rel="noopener">eCommerce Institute · Programa Agentic ↗</a><span class="ds">AI Personal Trainer y Academic Coach en programas de IA, Agentes de IA y Business Intelligence.</span></li>
+        <li><span class="src">Perfil · Red</span><a href="https://www.linkedin.com/in/arzubilaban" target="_blank" rel="noopener">LinkedIn · Axel Laban Arzubi ↗</a><span class="ds">Publicaciones semanales sobre operación real con IA, criterio de implementación y aprendizajes en producción.</span></li>
+      </ul>
+    </section>
+
+    <div class="endcta">
+      <div class="endcta-box">
+        <p>Si tenés una operación en marcha y querés implementar IA con criterio, <b>empecemos la conversación.</b></p>
+        <a class="btn-primary" href="/#appForm">Agendá una llamada estratégica →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span class="foot-copy">© 2026 A13i · Implementación de IA para operaciones</span>
+    <div class="foot-links">
+      <a href="/">Partner</a>
+      <a href="/laboratorio">Laboratorio</a>
+      <a href="/soluciones">Soluciones</a>
+      <a href="/trayectoria">Trayectoria</a>
+      <a href="/equity">Equity</a>
+      <a href="/tesis">Tesis</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function initTopNav() {
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('topNav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+  if (location.pathname.endsWith('.html')) {
+    var map = {
+      '/': '/sesion.html',
+      '/#appForm': '/sesion.html#appForm',
+      '/laboratorio': '/laboratorio.html',
+      '/soluciones': '/soluciones.html',
+      '/trayectoria': '/trayectoria.html',
+      '/equity': '/equity.html',
+      '/tesis': '/tesis.html'
+    };
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (map[href]) a.setAttribute('href', map[href]);
+    });
+  }
+})();
+</script>
+</body>
+</html>

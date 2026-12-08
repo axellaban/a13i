@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FV5WCTFBC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FV5WCTFBC3');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equity — A13i · Los incentivos, del mismo lado de la mesa</title>
+<meta name="description" content="Cómo alineamos incentivos en A13i: arquitectura de IA, Fractional Chief AI Officer y modelos de variable o equity para empresas con operación real en marcha.">
+<meta property="og:title" content="Equity — A13i · Los incentivos, del mismo lado de la mesa">
+<meta property="og:description" content="Cómo alineamos incentivos en A13i: arquitectura de IA, criterio de negocio y ejecución en producción con retorno medible.">
+<meta property="og:image" content="/assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1274224524679737');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></noscript>
+
+<style>
+  :root {
+    --bg: #FEFBF2;
+    --card: #FFFFFF;
+    --card-2: #FDFAF3;
+    --ui: #F7F0E4;
+    --border: #EAD9C8;
+    --text: #1A1410;
+    --muted: #6B5A4A;
+    --dim: #8C7A68;
+    --faint: #B7A692;
+    --accent: #D4612A;
+    --accent-2: #E15E3F;
+    --accent-logo: #D44B2A;
+    --espresso: #2E1A0E;
+    --gray: #5E564E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.022; pointer-events: none; z-index: 100; mix-blend-mode: overlay;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(800px at 20% 0%, rgba(212, 97, 42, 0.07), transparent 60%),
+      radial-gradient(600px at 80% 100%, rgba(225, 94, 63, 0.04), transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  a { color: inherit; text-decoration: none; }
+  .nw { white-space: nowrap; }
+  .ac { color: var(--accent); }
+
+  /* ── TOPBAR UNIFICADA ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(254, 251, 242, 0.96);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 60px;
+  }
+  .topbar-in {
+    max-width: 1200px; height: 100%; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; padding: 0 32px; position: relative;
+  }
+  .logo {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700; font-size: 21px;
+    letter-spacing: -0.02em; line-height: 1;
+    color: #111111; white-space: nowrap;
+    display: inline-block; text-decoration: none; user-select: none; flex-shrink: 0;
+  }
+  .logo .o { color: var(--accent-logo); }
+  .logo .it { font-style: italic; font-size: 0.92em; }
+
+  .topnav { display: flex; align-items: center; gap: 24px; }
+  .topnav a {
+    font-size: 13.5px; font-weight: 500; color: var(--muted);
+    position: relative; padding: 6px 0; transition: color 0.18s;
+  }
+  .topnav a:hover, .topnav a.active { color: var(--text); }
+  .topnav a.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 2px; border-radius: 2px; background: var(--accent);
+  }
+  .topnav .nav-cta-mobile { display: none; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 7px 7px 14px; border-radius: 9px;
+    background: var(--espresso); color: #FFFFFF;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(20,12,6,0.18);
+    transition: background 0.18s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #3e2515; transform: translateY(-1px); }
+  .nav-cta-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--accent-2); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+  }
+
+  .menu-btn {
+    display: none; flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 38px; height: 38px; border-radius: 8px;
+    background: none; border: 1px solid var(--border); cursor: pointer; color: var(--text);
+  }
+  .menu-btn span { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+
+  @media (max-width: 900px) {
+    .topbar-in { padding: 0 20px; }
+    .logo { font-size: 18px; }
+    .nav-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .topnav {
+      position: absolute; top: 60px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 20px 18px; display: none;
+      box-shadow: 0 16px 36px rgba(26, 20, 16, 0.12);
+    }
+    .topnav.open { display: flex; }
+    .topnav a { padding: 13px 4px; font-size: 15px; color: var(--text); border-top: 1px solid var(--border); }
+    .topnav a:first-child { border-top: none; }
+    .topnav a.active { color: var(--accent); }
+    .topnav a.active::after { display: none; }
+    .topnav .nav-cta-mobile {
+      display: block; margin-top: 10px; text-align: center;
+      background: var(--accent); color: #fff; border-radius: 10px;
+      padding: 13px 16px; font-weight: 700; border-top: none;
+    }
+  }
+
+  /* ── CONTENIDO EDITORIAL UNIFICADO (BOLD A13i) ── */
+  .shell {
+    position: relative; z-index: 2;
+    max-width: 1120px; margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .phead { padding: 64px 0 40px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-2);
+    padding: 6px 14px;
+    border: 1px solid rgba(212, 97, 42, 0.3);
+    border-radius: 100px;
+    background: rgba(212, 97, 42, 0.06);
+    margin-bottom: 22px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  h1 {
+    font-weight: 900;
+    font-size: clamp(32px, 4.8vw, 56px);
+    line-height: 1.06; letter-spacing: -0.03em;
+    max-width: 19ch; color: var(--text);
+  }
+  .phead .lede {
+    margin-top: 22px; max-width: 60ch;
+    font-size: clamp(15.5px, 1.7vw, 18px);
+    font-weight: 400; line-height: 1.68; color: var(--muted);
+  }
+
+  section {
+    padding: 52px 0;
+    border-top: 1px solid var(--border);
+  }
+  section.flush-top { border-top: none; padding-top: 0; }
+
+  .slab {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .slab .snum { color: var(--accent); }
+  .slab::after { content: ''; flex: 1; max-width: 56px; height: 1px; background: var(--border); }
+
+  h2 {
+    font-weight: 900;
+    font-size: clamp(24px, 3.4vw, 38px);
+    line-height: 1.1; letter-spacing: -0.025em;
+    max-width: 24ch; color: var(--text);
+  }
+
+  .intro { margin-top: 16px; max-width: 68ch; }
+  .intro p { font-size: 16px; color: var(--muted); line-height: 1.72; }
+  .intro b { color: var(--text); font-weight: 700; }
+  .intro.wide p + p { margin-top: 16px; }
+
+  .pb2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 44px; align-items: end;
+  }
+  .nobel {
+    margin-top: 22px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, rgba(212, 97, 42, 0.08), var(--card) 75%);
+    border-radius: 0 16px 16px 0;
+    padding: 26px 28px;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+  }
+  .nobel p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+  .nobel b { color: var(--text); font-weight: 700; }
+  .nobel a {
+    color: var(--text); font-weight: 600;
+    border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; transition: color 0.18s;
+  }
+  .nobel a:hover { color: var(--accent); }
+
+  .inc {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+    padding: 28px;
+    box-shadow: 0 2px 14px rgba(31, 20, 16, 0.05);
+  }
+  .inc .lb {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--dim); margin-bottom: 10px;
+  }
+  .inc .ir { padding: 16px 0; border-top: 1px solid var(--border); }
+  .inc .ir b { display: block; font-weight: 800; font-size: 16px; color: var(--text); }
+  .inc .ir span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+  .inc .ir.v {
+    border-left: 3px solid var(--accent);
+    background: rgba(212, 97, 42, 0.05);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 16px;
+    margin: 6px -12px -6px;
+    border-top: none;
+  }
+  .inc .ir.v b { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .pb2 { grid-template-columns: 1fr; gap: 26px; }
+    .inc .ir.v { margin-left: 0; margin-right: 0; }
+  }
+
+  .mgrid {
+    margin-top: 26px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  @media (max-width: 900px) { .mgrid { grid-template-columns: 1fr; } }
+
+  .mcard {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    background: var(--card);
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .mcard:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -8px rgba(31, 20, 16, 0.09); }
+  .mcard.hl {
+    border-color: rgba(212, 97, 42, 0.45);
+    border-top: 3px solid var(--accent);
+    background: linear-gradient(180deg, rgba(212, 97, 42, 0.055), var(--card) 55%);
+  }
+  .mcard .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--dim); margin-bottom: 12px;
+  }
+  .mcard.hl .tag { color: var(--accent); }
+  .mcard h3 {
+    font-weight: 800; font-size: clamp(18px, 2vw, 22px);
+    letter-spacing: -0.02em; color: var(--text); margin-bottom: 10px;
+  }
+  .mcard p { font-size: 15px; color: var(--muted); line-height: 1.65; }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 48px; align-items: start;
+  }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 16px; } }
+
+  .criteria-box {
+    margin-top: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gray);
+    border-radius: 0 16px 16px 0;
+    padding: 24px 26px;
+    box-shadow: 0 2px 10px rgba(31, 20, 16, 0.03);
+  }
+  .criteria-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gray); margin-bottom: 8px;
+  }
+  .criteria-box p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+  .criteria-box b { color: var(--text); font-weight: 700; }
+
+  .punch {
+    margin-top: 24px;
+    border-left: 3px solid var(--accent);
+    background: var(--card-2);
+    border-radius: 0 14px 14px 0;
+    padding: 18px 24px;
+    max-width: 48ch;
+    font-weight: 500;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.38; letter-spacing: -0.02em; color: var(--text);
+  }
+  .punch b { font-weight: 800; color: var(--accent); }
+
+  .more { margin-top: 24px; }
+  .more a {
+    display: inline-flex; align-items: baseline; gap: 10px;
+    font-size: 15px; font-weight: 700; color: var(--text);
+    border-bottom: 2px solid var(--accent); padding-bottom: 3px;
+    transition: color 0.18s;
+  }
+  .more a:hover { color: var(--accent); }
+  .more .aro { color: var(--accent); }
+
+  .endcta { padding: 52px 0 72px; border-top: 1px solid var(--border); }
+  .endcta-box {
+    background: var(--text); color: #fff;
+    border-radius: 22px; padding: 40px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .endcta-box p {
+    font-weight: 400; font-size: clamp(20px, 2.6vw, 30px);
+    letter-spacing: -0.02em; line-height: 1.25; max-width: 26ch; color: #fff;
+  }
+  .endcta-box p b { font-weight: 800; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 15px 26px; border-radius: 12px;
+    background: var(--accent); color: #fff;
+    font-size: 14.5px; font-weight: 700;
+    transition: background 0.18s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 32px;
+    position: relative; z-index: 2;
+  }
+  .foot-in {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .foot-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim);
+  }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .foot-links a:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .shell { padding: 0 18px; }
+    .phead { padding: 44px 0 28px; }
+    section { padding: 40px 0; }
+    .endcta-box { padding: 28px 22px; }
+    .btn-primary { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="A13I Partner — Inicio">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></a>
+
+    <nav class="topnav" id="topNav" aria-label="Navegación principal">
+      <a href="/laboratorio" data-page="laboratorio">Laboratorio</a>
+      <a href="/soluciones" data-page="soluciones">Soluciones</a>
+      <a href="/trayectoria" data-page="trayectoria">Trayectoria</a>
+      <a href="/equity" data-page="equity" class="active" aria-current="page">Equity</a>
+      <a href="/tesis" data-page="tesis">Tesis</a>
+      <a class="nav-cta-mobile" href="/#appForm">Llamada estratégica →</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a class="nav-cta" href="/#appForm">
+        <span>Llamada estratégica</span>
+        <span class="nav-cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <header class="phead">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>A13i · Modelo de equity</div>
+      <h1>Los incentivos, <span class="ac">del mismo lado de la <span class="nw">mesa</span></span></h1>
+      <p class="lede">Cómo se paga un servicio de IA define qué le conviene a quien lo construye. En A13i diseñamos nuestra estructura para que nos convenga exactamente lo mismo que a tu compañía: retorno operativo real y crecimiento sostenido.</p>
+    </header>
+
+    <section class="flush-top">
+      <div class="pb2">
+        <div>
+          <div class="slab"><span class="snum">01</span> El problema</div>
+          <h2>Un problema clásico de la economía</h2>
+          <div class="nobel">
+            <p>Detrás de cómo se contrata tecnología hay un problema clásico de la teoría económica: el <b>problema de agencia</b>. Quien cobra por hora tiene el incentivo de alargar el desarrollo o sumar complejidad. Quien vende licencias o demos cobra igual aunque tu equipo nunca las adopte. Ninguno gana más cuando tu operación mejora el margen.</p>
+            <p style="margin-top:14px">Oliver Hart y Bengt Holmström recibieron el <a href="https://www.nobelprize.org/prizes/economic-sciences/2016/summary/" target="_blank" rel="noopener">Premio Nobel de Economía en 2016</a> por estudiar cómo diseñar contratos que alinean esos incentivos. La idea central es simple: que una parte de lo que gana quien construye dependa del resultado real de quien lo contrata.</p>
+          </div>
+        </div>
+        <div class="inc" aria-label="Quién gana con qué">
+          <div class="lb">Quién gana con qué</div>
+          <div class="ir"><b>Consultora / dev por hora</b><span>Gana más cuanto más tarda el proyecto o más horas factura.</span></div>
+          <div class="ir"><b>Vendedor de SaaS / agencia de prompts</b><span>Gana vendiendo licencias o demos lindas, aunque tu equipo nunca las adopte.</span></div>
+          <div class="ir v"><b>A13i</b><span>Una parte de lo que ganamos depende del retorno operativo real: margen, horas liberadas, conversión o valor de la compañía.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slab"><span class="snum">02</span> El diseño</div>
+      <h2>Dos decisiones de diseño</h2>
+      <div class="mgrid">
+        <div class="mcard">
+          <div class="tag">Sin conflicto con el gasto</div>
+          <h3>No ganamos más vendiendo herramientas ni horas de experimento.</h3>
+          <p>En A13i no revendemos licencias de terceros ni cobramos por mantener pilotos eternos. Por eso podemos decirte de frente que un proceso todavía no conviene automatizarlo, que una suscripción sobra o que primero hay que ordenar el flujo.</p>
+        </div>
+        <div class="mcard hl">
+          <div class="tag">Atado al impacto real</div>
+          <h3>Una parte de lo que ganamos depende del resultado.</h3>
+          <p>Puede estructurarse como un variable atado a métricas operativas acordadas, o como una participación en la compañía cuando entramos como Fractional Chief AI Officer e implementamos infraestructura core de IA.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slab"><span class="snum">03</span> Largo plazo</div>
+      <div class="split">
+        <h2>Por qué en A13i nos interesa el equity</h2>
+        <div class="intro wide" style="max-width:none;margin-top:4px">
+          <p>En A13i nos interesan los acuerdos de equity porque son la forma más completa de alinear incentivos: lo que ganamos queda atado a lo que vale la compañía y a cuánto expandimos su capacidad operativa y su EBITDA.</p>
+          <p>Con equity, el trabajo deja de ser una entrega puntual y pasa a ser una sociedad de largo plazo. Nos quedamos al lado de tu operación en las decisiones que vienen después: la próxima capa de arquitectura, el próximo equipo, la próxima etapa de escala.</p>
+          <p><b>El equity no es una forma de pago barata, sino una forma de asociarse.</b> Se combina con nuestra dirección como Fractional Chief AI Officer e implementación core, y se define caso a caso después de conocer tu operación y tus números.</p>
+
+          <div class="criteria-box">
+            <div class="criteria-kicker">Cuándo aplica este modelo</div>
+            <p><b>El equity es exclusivamente para empresas que ya facturan y tienen operación real en marcha</b> donde la IA puede mover el EBITDA o destrabar escala. No reemplazamos capital semilla ni desarrollamos ideas desde cero a cambio de acciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slab"><span class="snum">04</span> La visión</div>
+      <h2>Hacia dónde vamos en A13i</h2>
+      <div class="intro">
+        <p>Una empresa que quiere escalar puede conseguir capital o contratar herramientas. Lo que más cuesta encontrar es el criterio para conectar negocio e IA en el orden correcto: qué proceso automatizar, qué arquitectura construir y cómo hacer que el equipo la adopte.</p>
+      </div>
+      <p class="punch">Por eso en A13i operamos como un socio estratégico que, en vez de capital, aporta <b>arquitectura de IA, criterio de negocio y ejecución en producción</b>.</p>
+      <div class="more"><a href="/soluciones">Ver qué construimos y cómo trabajamos <span class="aro">→</span></a></div>
+    </section>
+
+    <div class="endcta">
+      <div class="endcta-box">
+        <p>Si tenés una operación en marcha y buscás alinear incentivos, <b>empecemos la conversación.</b></p>
+        <a class="btn-primary" href="/#appForm">Agendá tu Sesión de Llamada Estratégica →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span class="foot-copy">© 2026 A13i · Implementación de IA para operaciones</span>
+    <div class="foot-links">
+      <a href="/">Partner</a>
+      <a href="/laboratorio">Laboratorio</a>
+      <a href="/soluciones">Soluciones</a>
+      <a href="/trayectoria">Trayectoria</a>
+      <a href="/equity">Equity</a>
+      <a href="/tesis">Tesis</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function initTopNav() {
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('topNav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+  if (location.pathname.endsWith('.html')) {
+    var map = {
+      '/': '/sesion.html',
+      '/#appForm': '/sesion.html#appForm',
+      '/laboratorio': '/laboratorio.html',
+      '/soluciones': '/soluciones.html',
+      '/trayectoria': '/trayectoria.html',
+      '/equity': '/equity.html',
+      '/tesis': '/tesis.html'
+    };
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (map[href]) a.setAttribute('href', map[href]);
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FV5WCTFBC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FV5WCTFBC3');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesis — A13i · Por qué operar con IA en producción es la verdadera ventaja</title>
+<meta name="description" content="La tesis de A13i: hacer una demo con IA se volvió barato; operarla en producción sobre datos vivos, con Human in the Loop y retorno real en P&L, no.">
+<meta property="og:title" content="Tesis — A13i · Operar con IA en producción">
+<meta property="og:description" content="Por qué la brecha se mudó de la demo a la operación real, los cinco problemas que se repiten y cómo los resolvemos con dirección y fuerza.">
+<meta property="og:image" content="/assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1274224524679737');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></noscript>
+
+<style>
+  :root {
+    --bg: #FEFBF2;
+    --card: #FFFFFF;
+    --card-2: #FDFAF3;
+    --ui: #F7F0E4;
+    --border: #EAD9C8;
+    --text: #1A1410;
+    --muted: #6B5A4A;
+    --dim: #8C7A68;
+    --faint: #B7A692;
+    --accent: #D4612A;
+    --accent-2: #E15E3F;
+    --accent-logo: #D44B2A;
+    --espresso: #2E1A0E;
+    --axis: #C9B7A2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.022; pointer-events: none; z-index: 100; mix-blend-mode: overlay;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(800px at 20% 0%, rgba(212, 97, 42, 0.07), transparent 60%),
+      radial-gradient(600px at 80% 100%, rgba(225, 94, 63, 0.04), transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  a { color: inherit; text-decoration: none; }
+  .ac { color: var(--accent); }
+
+  /* ── TOPBAR UNIFICADA ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(254, 251, 242, 0.96);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 60px;
+  }
+  .topbar-in {
+    max-width: 1200px; height: 100%; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; padding: 0 32px; position: relative;
+  }
+  .logo {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700; font-size: 21px;
+    letter-spacing: -0.02em; line-height: 1;
+    color: #111111; white-space: nowrap;
+    display: inline-block; text-decoration: none; user-select: none; flex-shrink: 0;
+  }
+  .logo .o { color: var(--accent-logo); }
+  .logo .it { font-style: italic; font-size: 0.92em; }
+
+  .topnav { display: flex; align-items: center; gap: 24px; }
+  .topnav a {
+    font-size: 13.5px; font-weight: 500; color: var(--muted);
+    position: relative; padding: 6px 0; transition: color 0.18s;
+  }
+  .topnav a:hover, .topnav a.active { color: var(--text); }
+  .topnav a.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 2px; border-radius: 2px; background: var(--accent);
+  }
+  .topnav .nav-cta-mobile { display: none; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 7px 7px 14px; border-radius: 9px;
+    background: var(--espresso); color: #FFFFFF;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(20,12,6,0.18);
+    transition: background 0.18s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #3e2515; transform: translateY(-1px); }
+  .nav-cta-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--accent-2); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+  }
+
+  .menu-btn {
+    display: none; flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 38px; height: 38px; border-radius: 8px;
+    background: none; border: 1px solid var(--border); cursor: pointer; color: var(--text);
+  }
+  .menu-btn span { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+
+  @media (max-width: 900px) {
+    .topbar-in { padding: 0 20px; }
+    .logo { font-size: 18px; }
+    .nav-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .topnav {
+      position: absolute; top: 60px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 20px 18px; display: none;
+      box-shadow: 0 16px 36px rgba(26, 20, 16, 0.12);
+    }
+    .topnav.open { display: flex; }
+    .topnav a { padding: 13px 4px; font-size: 15px; color: var(--text); border-top: 1px solid var(--border); }
+    .topnav a:first-child { border-top: none; }
+    .topnav a.active { color: var(--accent); }
+    .topnav a.active::after { display: none; }
+    .topnav .nav-cta-mobile {
+      display: block; margin-top: 10px; text-align: center;
+      background: var(--accent); color: #fff; border-radius: 10px;
+      padding: 13px 16px; font-weight: 700; border-top: none;
+    }
+  }
+
+  /* ── CONTENIDO EDITORIAL UNIFICADO (BOLD A13i) ── */
+  .shell {
+    position: relative; z-index: 2;
+    max-width: 1120px; margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .phead { padding: 64px 0 40px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-2);
+    padding: 6px 14px;
+    border: 1px solid rgba(212, 97, 42, 0.3);
+    border-radius: 100px;
+    background: rgba(212, 97, 42, 0.06);
+    margin-bottom: 22px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  h1 {
+    font-weight: 900;
+    font-size: clamp(32px, 4.6vw, 54px);
+    line-height: 1.06; letter-spacing: -0.03em;
+    max-width: 21ch; color: var(--text);
+  }
+  .phead .lede {
+    margin-top: 22px; max-width: 60ch;
+    font-size: clamp(15.5px, 1.7vw, 18px);
+    font-weight: 400; line-height: 1.68; color: var(--muted);
+  }
+
+  section {
+    padding: 52px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .slab {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .slab .snum { color: var(--accent); }
+  .slab::after { content: ''; flex: 1; max-width: 56px; height: 1px; background: var(--border); }
+
+  h2 {
+    font-weight: 900;
+    font-size: clamp(24px, 3.4vw, 38px);
+    line-height: 1.1; letter-spacing: -0.025em;
+    max-width: 24ch; color: var(--text);
+  }
+
+  .intro { margin-top: 16px; max-width: 68ch; }
+  .intro p { font-size: 16px; color: var(--muted); line-height: 1.72; }
+  .intro b { color: var(--text); font-weight: 700; }
+
+  .dist {
+    margin-top: 28px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    max-width: 820px;
+  }
+  @media (max-width: 680px) { .dist { grid-template-columns: 1fr; } }
+
+  .dist .dc {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 26px;
+    background: var(--card);
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+  }
+  .dist .dc.ac {
+    border-color: rgba(212, 97, 42, 0.45);
+    border-top: 3px solid var(--accent);
+    background: linear-gradient(180deg, rgba(212, 97, 42, 0.04), var(--card) 55%);
+  }
+  .dist .lb {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--dim);
+  }
+  .dist .dc.ac .lb { color: var(--accent); }
+  .dist svg { display: block; width: 100%; height: auto; margin: 14px 0 12px; }
+  .dist p { font-size: 14.5px; color: var(--muted); line-height: 1.58; }
+  .dist p b { color: var(--text); font-weight: 800; }
+
+  .more-d {
+    margin-top: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 22px;
+    box-shadow: 0 2px 10px rgba(31, 20, 16, 0.03);
+  }
+  .more-d summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 0;
+    font-size: 14.5px; font-weight: 700; color: var(--text);
+    transition: color 0.18s;
+  }
+  .more-d summary::-webkit-details-marker { display: none; }
+  .more-d summary:hover { color: var(--accent); }
+  .more-d .pm { color: var(--accent); font-size: 22px; line-height: 1; transition: transform 0.2s; }
+  .more-d[open] .pm { transform: rotate(45deg); }
+  .more-d .bio { padding: 14px 0 24px; border-top: 1px solid var(--border); max-width: 74ch; }
+  .more-d .bio p { font-size: 15px; color: var(--muted); line-height: 1.75; }
+  .more-d .bio p + p { margin-top: 16px; }
+
+  h3.sub {
+    margin-top: 44px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--dim);
+  }
+
+  .conv {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) 90px minmax(0, .82fr);
+    align-items: stretch;
+  }
+  .pr-list {
+    list-style: none; display: grid;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+  }
+  .pr-list li {
+    display: grid; grid-template-columns: 44px 1fr; gap: 14px;
+    border-top: 1px solid var(--border);
+    padding: 18px 20px;
+  }
+  .pr-list li:first-child { border-top: none; }
+  .pr-list .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 13px; color: var(--accent);
+    padding-top: 3px;
+  }
+  .pr-list h3 {
+    font-weight: 700; font-size: clamp(15.5px, 1.65vw, 18px);
+    color: var(--text); line-height: 1.32; transition: color 0.18s;
+  }
+  .pr-list p {
+    font-size: 14.5px; color: var(--muted); line-height: 1.65;
+    max-width: 60ch; margin-top: 10px;
+  }
+
+  .pr-list details.pd summary,
+  .sol-def details.pd summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
+  }
+  .pr-list details.pd summary::-webkit-details-marker,
+  .sol-def details.pd summary::-webkit-details-marker { display: none; }
+  .pd .pm {
+    flex: none; color: var(--accent); font-size: 20px;
+    line-height: 1; transition: transform 0.2s;
+  }
+  .pd[open] .pm { transform: rotate(45deg); }
+  .pd summary:hover h3 { color: var(--accent); }
+
+  .conv-svg { display: block; width: 100%; height: 100%; }
+  .conv-root {
+    align-self: center;
+    border: 1px solid rgba(212, 97, 42, 0.4);
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(120deg, rgba(212, 97, 42, 0.08), var(--card) 78%);
+    border-radius: 0 18px 18px 0;
+    padding: 30px 28px;
+    box-shadow: 0 4px 18px rgba(212, 97, 42, 0.08);
+  }
+  .conv-root .rk {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .conv-root h3 {
+    font-weight: 900; font-size: clamp(19px, 2.1vw, 24px);
+    line-height: 1.2; color: var(--text); margin-bottom: 12px;
+  }
+  .conv-root p { font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+
+  @media (max-width: 920px) {
+    .conv { grid-template-columns: 1fr; }
+    .conv-mid { display: none; }
+    .conv-root { margin-top: 24px; border-radius: 16px; }
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 56px; align-items: start;
+  }
+  @media (max-width: 920px) { .cols { grid-template-columns: 1fr; gap: 36px; } }
+
+  .sol-def { margin-top: 26px; display: grid; gap: 14px; }
+  .sol-def details.pd {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(31, 20, 16, 0.03);
+  }
+  .sol-def h3 {
+    font-weight: 800; font-size: clamp(17px, 1.9vw, 20px);
+    color: var(--text); transition: color 0.18s;
+  }
+  .sol-def h3 small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 10.5px; color: var(--accent);
+    letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sol-def p {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+    font-size: 14.5px; color: var(--muted); line-height: 1.68;
+  }
+
+  .punch {
+    margin-top: 24px;
+    border-left: 3px solid var(--accent);
+    background: var(--card-2);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 22px;
+    max-width: 44ch;
+    font-weight: 500; font-size: clamp(18px, 2.2vw, 23px);
+    line-height: 1.38; letter-spacing: -0.02em; color: var(--text);
+  }
+  .punch b { font-weight: 800; color: var(--accent); }
+
+  .axes-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(31, 20, 16, 0.05);
+  }
+  .axes { width: 100%; height: auto; display: block; }
+
+  .svc {
+    margin-top: 28px; display: grid; max-width: 96ch;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+  }
+  .svc .item {
+    display: grid; grid-template-columns: .65fr 2fr; gap: 32px;
+    padding: 28px 28px; border-top: 1px solid var(--border);
+  }
+  .svc .item:first-child { border-top: none; }
+  .svc .lbl { font-weight: 800; font-size: clamp(18px, 2vw, 22px); color: var(--text); }
+  .svc .lbl span {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 10.5px; color: var(--accent);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-top: 6px;
+  }
+  .svc .desc { font-size: 15px; color: var(--muted); line-height: 1.7; }
+  @media (max-width: 700px) { .svc .item { grid-template-columns: 1fr; gap: 10px; padding: 22px 20px; } }
+
+  .more-row {
+    margin-top: 26px; display: flex; flex-wrap: wrap; gap: 26px; align-items: baseline;
+  }
+  .more-row a {
+    display: inline-flex; align-items: baseline; gap: 10px;
+    font-size: 15px; font-weight: 700; color: var(--text);
+    border-bottom: 2px solid var(--accent); padding-bottom: 3px;
+    transition: color 0.18s;
+  }
+  .more-row a:hover { color: var(--accent); }
+  .more-row .aro { color: var(--accent); }
+
+  .name-wrap {
+    max-width: 840px; margin: 28px auto 0; text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 44px 32px;
+    box-shadow: 0 4px 18px rgba(31, 20, 16, 0.04);
+  }
+  .roots { display: grid; grid-template-columns: 1fr 1fr; }
+  .roots .rt { padding: 0 36px 30px; }
+  .roots .rt + .rt { border-left: 1px solid var(--border); }
+  .roots .word {
+    font-weight: 900;
+    font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.05;
+    color: var(--text);
+  }
+  .roots .src {
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--dim);
+  }
+  .roots .mean {
+    margin: 12px auto 0; font-size: 14.5px; color: var(--muted);
+    line-height: 1.55; max-width: 30ch;
+  }
+  .roots .map {
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .name-join { width: 1.5px; height: 42px; background: var(--border); margin: 0 auto; }
+  .name-wm { margin-top: 26px; display: flex; justify-content: center; }
+  .name-wm .brand-big {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700; font-size: clamp(34px, 5vw, 52px);
+    letter-spacing: -0.03em; line-height: 1; color: #111111;
+  }
+  .name-wm .brand-big .o { color: var(--accent-logo); }
+  .name-wm .brand-big .it { font-style: italic; font-size: 0.92em; }
+  .name-close {
+    margin: 26px auto 0; font-size: 15.5px; color: var(--muted);
+    line-height: 1.68; max-width: 54ch;
+  }
+  .name-close b { color: var(--text); font-weight: 700; }
+
+  @media (max-width: 680px) {
+    .name-wrap { padding: 30px 20px; }
+    .roots { grid-template-columns: 1fr; }
+    .roots .rt + .rt { border-left: none; border-top: 1px solid var(--border); padding-top: 28px; }
+    .roots .rt { padding-left: 0; padding-right: 0; }
+  }
+
+  .endcta { padding: 52px 0 72px; border-top: 1px solid var(--border); }
+  .endcta-box {
+    background: var(--text); color: #fff;
+    border-radius: 22px; padding: 40px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .endcta-box p {
+    font-weight: 400; font-size: clamp(20px, 2.6vw, 30px);
+    letter-spacing: -0.02em; line-height: 1.25; max-width: 26ch; color: #fff;
+  }
+  .endcta-box p b { font-weight: 800; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 15px 26px; border-radius: 12px;
+    background: var(--accent); color: #fff;
+    font-size: 14.5px; font-weight: 700;
+    transition: background 0.18s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 32px;
+    position: relative; z-index: 2;
+  }
+  .foot-in {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .foot-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim);
+  }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .foot-links a:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .shell { padding: 0 18px; }
+    .phead { padding: 44px 0 28px; }
+    section { padding: 40px 0; }
+    .endcta-box { padding: 28px 22px; }
+    .btn-primary { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="A13I Partner — Inicio">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></a>
+
+    <nav class="topnav" id="topNav" aria-label="Navegación principal">
+      <a href="/laboratorio" data-page="laboratorio">Laboratorio</a>
+      <a href="/soluciones" data-page="soluciones">Soluciones</a>
+      <a href="/trayectoria" data-page="trayectoria">Trayectoria</a>
+      <a href="/equity" data-page="equity">Equity</a>
+      <a href="/tesis" data-page="tesis" class="active" aria-current="page">Tesis</a>
+      <a class="nav-cta-mobile" href="/#appForm">Llamada estratégica →</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a class="nav-cta" href="/#appForm">
+        <span>Llamada estratégica</span>
+        <span class="nav-cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <header class="phead">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>La tesis de A13i</div>
+      <h1>Hacer una demo con IA se volvió barato. <span class="ac">Operar con IA en producción, no.</span></h1>
+      <p class="lede">El argumento detrás de A13i: por qué la ventaja dejó de estar en probar herramientas de moda y se mudó a integrar IA sobre datos vivos, procesos reales y adopción del equipo. Para leer con tiempo.</p>
+    </header>
+
+    <section>
+      <div class="slab"><span class="snum">01</span> El problema</div>
+      <h2>La brecha se mudó de la demo a la operación</h2>
+      <div class="intro"><p>La IA abarató armar un prototipo en una tarde. Conectarla a una empresa real sin que rompa la operación, no.</p></div>
+
+      <div class="dist" aria-label="Armar una demo se abarató, operar en producción se volvió el cuello de botella">
+        <div class="dc">
+          <div class="lb">Armar una demo</div>
+          <svg viewBox="0 0 200 90" aria-hidden="true">
+            <path d="M8 14 C 70 20, 120 60, 192 78" fill="none" stroke="#8C7A68" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="192" cy="78" r="4.5" fill="#8C7A68"></circle>
+          </svg>
+          <p><b>Más barato.</b> Hoy cualquiera arma un prompt o un prototipo vistoso en pocas horas.</p>
+        </div>
+        <div class="dc ac">
+          <div class="lb">Operar en producción</div>
+          <svg viewBox="0 0 200 90" aria-hidden="true">
+            <path d="M8 78 C 70 72, 120 32, 192 12" fill="none" stroke="#D4612A" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="192" cy="12" r="4.5" fill="#D4612A"></circle>
+          </svg>
+          <p><b>Más exigente.</b> Datos vivos, control de excepciones, ROI medible y adopción diaria del equipo.</p>
+        </div>
+      </div>
+
+      <details class="more-d">
+        <summary>Leer el argumento completo <span class="pm" aria-hidden="true">+</span></summary>
+        <div class="bio">
+          <p>En los últimos dos años el costo de probar inteligencia artificial tendió a cero. Cualquier equipo puede suscribirse a cinco herramientas en diez minutos o armar una automatización de prueba en una tarde. El problema es que entre una demo linda y un sistema que corre todos los días sobre ventas, posventa o finanzas hay un abismo.</p>
+          <p>Ahí es donde la mayoría de las empresas se traban: pagan suscripciones que nadie usa, prueban bots que alucinan frente a clientes o encargan pilotos que nunca llegan a mover el P&amp;L. No por falta de herramientas, sino por cómo encaran el sistema. Cinco problemas se repiten una y otra vez.</p>
+        </div>
+      </details>
+
+      <h3 class="sub">Cinco problemas que se repiten</h3>
+      <div class="conv">
+        <ol class="pr-list">
+          <li>
+            <span class="n">01</span>
+            <details class="pd">
+              <summary><h3>Se compran herramientas sueltas antes de entender el proceso.</h3><span class="pm" aria-hidden="true">+</span></summary>
+              <p>Se acumulan suscripciones y prompts en distintas áreas sin haber mapeado primero dónde se pierden horas, dónde se caen ventas o por qué se apila el trabajo manual. Automatizar un proceso desordenado solo acelera el desorden.</p>
+            </details>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <details class="pd">
+              <summary><h3>La IA corre ciega, desconectada de los datos vivos del negocio.</h3><span class="pm" aria-hidden="true">+</span></summary>
+              <p>Un agente que no lee pedidos, stock, CRM, comprobantes o la base de conocimiento real de la empresa termina inventando respuestas. Sin datos vivos y permisos claros, nadie confía para ponerlo frente a clientes ni finanzas.</p>
+            </details>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <details class="pd">
+              <summary><h3>Nadie mide ROI operativo real.</h3><span class="pm" aria-hidden="true">+</span></summary>
+              <p>Se aprueban iniciativas por entusiasmo o FOMO tecnológico, pero nadie mide cuántas horas se liberaron, cuánto cayó la carga manual ni cuánto mejoró la conversión. Sin un número concreto en el P&amp;L, el proyecto muere en etapa de experimento.</p>
+            </details>
+          </li>
+          <li>
+            <span class="n">04</span>
+            <details class="pd">
+              <summary><h3>Se automatiza sin Human in the Loop ni dueño del proceso.</h3><span class="pm" aria-hidden="true">+</span></summary>
+              <p>Las demos funcionan en el caso ideal. En la vida real siempre existe un 2% o 15% de casos grises que requieren criterio. Si el sistema no prevé revisión humana para las excepciones, al primer error el equipo lo apaga y vuelve a la planilla.</p>
+            </details>
+          </li>
+          <li>
+            <span class="n">05</span>
+            <details class="pd">
+              <summary><h3>El equipo no adopta lo que se construye.</h3><span class="pm" aria-hidden="true">+</span></summary>
+              <p>Sistemas diseñados desde afuera, sin sentarse con quienes operan todos los días, quedan abandonados a las dos semanas. Una solución de IA solo devuelve retorno cuando deja de ser "un proyecto aparte" y pasa a ser la forma normal de trabajar.</p>
+            </details>
+          </li>
+        </ol>
+
+        <div class="conv-mid" aria-hidden="true">
+          <svg class="conv-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <g stroke="rgba(212, 97, 42, 0.55)" stroke-width="1.2">
+              <line x1="0" y1="10" x2="92" y2="50" vector-effect="non-scaling-stroke"></line>
+              <line x1="0" y1="30" x2="92" y2="50" vector-effect="non-scaling-stroke"></line>
+              <line x1="0" y1="50" x2="92" y2="50" vector-effect="non-scaling-stroke"></line>
+              <line x1="0" y1="70" x2="92" y2="50" vector-effect="non-scaling-stroke"></line>
+              <line x1="0" y1="90" x2="92" y2="50" vector-effect="non-scaling-stroke"></line>
+            </g>
+          </svg>
+        </div>
+
+        <div class="conv-root">
+          <div class="rk">La raíz</div>
+          <h3>Nadie reúne la vista completa.</h3>
+          <p>Criterio de negocio y P&amp;L, arquitectura de IA sobre datos reales y ejecución en producción con adopción del equipo, en una sola mesa y sin silos. Construir esa combinación desde cero adentro es caro, lento y compite con operar la empresa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slab"><span class="snum">02</span> La solución</div>
+      <div class="cols">
+        <div>
+          <h2>Reunir la vista completa: dirección y fuerza</h2>
+          <div class="intro">
+            <p>Capturar retorno real con IA no es cuestión de presupuesto ni de sumar licencias: hace falta juntar las dos capacidades que casi nunca viven en el mismo lugar — la dirección que sabe qué proceso tocar primero y la fuerza que lo lleva a producción.</p>
+          </div>
+          <div class="sol-def">
+            <details class="pd">
+              <summary><h3><small>Dirección</small>Saber qué construir y en qué orden.</h3><span class="pm" aria-hidden="true">+</span></summary>
+              <p>Entender el negocio completo, sus márgenes y sus cuellos de botella antes de abrir una sola herramienta. Separar el 5% de oportunidades que devuelven retorno en semanas del 95% de distracciones que solo consumen foco.</p>
+            </details>
+            <details class="pd">
+              <summary><h3><small>Fuerza</small>Llevarlo a producción y lograr adopción.</h3><span class="pm" aria-hidden="true">+</span></summary>
+              <p>Diseñar la arquitectura, conectar datos vivos, incorporar Human in the Loop para casos grises y trabajar codo a codo con el equipo hasta que el sistema corre solo y mide su impacto todos los meses.</p>
+            </details>
+          </div>
+          <p class="punch">La dirección sin fuerza es <b>humo en PowerPoint</b>. La fuerza sin dirección es <b>caos de herramientas</b>.</p>
+        </div>
+
+        <div class="axes-card">
+          <svg class="axes" viewBox="0 0 540 480" font-family="Inter, sans-serif" role="img" aria-label="Diagrama de dos ejes: dirección y fuerza. Dirección sin fuerza es humo; fuerza sin dirección es caos; las dos juntas, apalancamiento operativo.">
+            <line x1="70" y1="410" x2="500" y2="410" stroke="var(--axis)" stroke-width="1.6"></line>
+            <line x1="70" y1="410" x2="70" y2="42" stroke="var(--axis)" stroke-width="1.6"></line>
+            <path d="M500 410 l-9 -5 v10 z" fill="var(--axis)"></path>
+            <path d="M70 42 l-5 9 h10 z" fill="var(--axis)"></path>
+            <text x="70" y="26" fill="#6B5A4A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="2">DIRECCIÓN</text>
+            <text x="500" y="438" fill="#6B5A4A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing="2" text-anchor="end">FUERZA</text>
+            <text x="118" y="122" fill="#8C7A68" font-size="20" font-weight="400" font-style="italic">Humo</text>
+            <text x="118" y="144" fill="#B7A692" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="1">dirección sin fuerza</text>
+            <text x="478" y="356" fill="#8C7A68" font-size="20" font-weight="400" font-style="italic" text-anchor="end">Caos</text>
+            <text x="478" y="378" fill="#B7A692" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="1" text-anchor="end">fuerza sin dirección</text>
+            <line x1="70" y1="410" x2="428" y2="98" stroke="#D4612A" stroke-width="2.8" stroke-linecap="round"></line>
+            <path d="M440 88 l-22 3 12 17 z" fill="#D4612A"></path>
+            <circle cx="70" cy="410" r="4.5" fill="#D4612A"></circle>
+            <text x="498" y="60" fill="#D4612A" font-size="20" font-weight="800" text-anchor="end" letter-spacing="-0.4">Apalancamiento</text>
+            <text x="498" y="82" fill="#6B5A4A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="1" text-anchor="end">las dos, alineadas</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slab"><span class="snum">03</span> A13i</div>
+      <h2>Dirección y fuerza, con mirada de afuera</h2>
+      <div class="intro"><p><b>En A13i ponemos la dirección y construimos la fuerza junto a tu equipo.</b></p></div>
+      <details class="more-d">
+        <summary>Por qué desde afuera <span class="pm" aria-hidden="true">+</span></summary>
+        <div class="bio">
+          <p>Nada de esto es imposible de hacer adentro, pero en la vorágine operativa casi nunca queda tiempo para frenar y mirar el sistema completo. El status quo pesa: se sigue cargando a mano lo que siempre se cargó a mano, o se compra la herramienta de moda sin integrarla a nada.</p>
+          <p>Desde afuera y con oficio operativo real se ve distinto: sin los sesgos del día a día, separando ruido de retorno y probando primero en producción. No miramos desde la tribuna: nos metemos en el proceso, hablamos con el equipo y construimos sobre el terreno.</p>
+        </div>
+      </details>
+
+      <div class="svc">
+        <div class="item">
+          <div class="lbl">Dirección<span>La ponemos en A13i</span></div>
+          <div class="desc">Dónde está el cuello de botella real, qué conviene automatizar primero por impacto en margen y horas, y qué conviene dejar afuera. Antes que los prompts están los números del negocio.</div>
+        </div>
+        <div class="item">
+          <div class="lbl">Fuerza<span>La construimos juntos, la adopta tu equipo</span></div>
+          <div class="desc">Diseñamos la arquitectura, desplegamos agentes y automatizaciones con Human in the Loop sobre tu stack actual y capacitamos a tu equipo hasta que opera con autonomía.</div>
+        </div>
+      </div>
+      <div class="more-row">
+        <a href="/soluciones">Ver qué construimos <span class="aro">→</span></a>
+        <a href="/laboratorio">Explorar A13i Lab <span class="aro">→</span></a>
+      </div>
+    </section>
+
+    <section>
+      <div class="slab"><span class="snum">04</span> El sistema</div>
+      <div class="name-wrap">
+        <div class="roots">
+          <div class="rt">
+            <div class="word">A13i Partner</div>
+            <div class="src">Dirección + Implementación</div>
+            <p class="mean">Instalamos el Sistema Operativo de IA dentro de operaciones reales con retorno medible.</p>
+            <div class="map">En tu empresa</div>
+          </div>
+          <div class="rt">
+            <div class="word">A13i Lab</div>
+            <div class="src">Investigación aplicada</div>
+            <p class="mean">Experimentos públicos con tiempos y costos reales — porque probamos primero en casa.</p>
+            <div class="map">En producción abierta</div>
+          </div>
+        </div>
+        <div class="name-join" aria-hidden="true"></div>
+        <div class="name-wm">
+          <span class="brand-big">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></span>
+        </div>
+        <p class="name-close">Escalar con IA no es sumar herramientas sueltas ni comprar promesas: es ver claro dónde está el retorno y llevarlo a producción. <b>Dirección y fuerza, en un solo sistema.</b></p>
+      </div>
+    </section>
+
+    <div class="endcta">
+      <div class="endcta-box">
+        <p>Si querés pasar de los experimentos a IA corriendo en tu operación, <b>empecemos la conversación.</b></p>
+        <a class="btn-primary" href="/#appForm">Agendá tu Sesión de Llamada Estratégica →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span class="foot-copy">© 2026 A13i · Implementación de IA para operaciones</span>
+    <div class="foot-links">
+      <a href="/">Partner</a>
+      <a href="/laboratorio">Laboratorio</a>
+      <a href="/soluciones">Soluciones</a>
+      <a href="/trayectoria">Trayectoria</a>
+      <a href="/equity">Equity</a>
+      <a href="/tesis">Tesis</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function initTopNav() {
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('topNav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+  if (location.pathname.endsWith('.html')) {
+    var map = {
+      '/': '/sesion.html',
+      '/#appForm': '/sesion.html#appForm',
+      '/laboratorio': '/laboratorio.html',
+      '/soluciones': '/soluciones.html',
+      '/trayectoria': '/trayectoria.html',
+      '/equity': '/equity.html',
+      '/tesis': '/tesis.html'
+    };
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (map[href]) a.setAttribute('href', map[href]);
+    });
+  }
+})();
+</script>
+</body>
+</html>

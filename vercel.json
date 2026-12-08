@@ -1,7 +1,15 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     { "source": "/", "destination": "/sesion.html" },
-    { "source": "/thankyou", "destination": "/thankyou.html" }
+    { "source": "/laboratorio", "destination": "/laboratorio.html" },
+    { "source": "/soluciones", "destination": "/soluciones.html" },
+    { "source": "/trayectoria", "destination": "/trayectoria.html" },
+    { "source": "/equity", "destination": "/equity.html" },
+    { "source": "/tesis", "destination": "/tesis.html" },
+    { "source": "/thankyou", "destination": "/thankyou.html" },
+    { "source": "/lab-upstream", "destination": "https://a13i-lab.vercel.app/" },
+    { "source": "/lab-upstream/:path*", "destination": "https://a13i-lab.vercel.app/:path*" }
   ],
   "headers": [
     {

@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<link rel="canonical" href="https://a13i-lab.vercel.app/">
+
+<title>A13I Lab — Laboratorio impulsado por la curiosidad</title>
+<meta name="description" content="Experimentos, MVP funcionales y productos digitales. Todo vibecoding con cabeza, para aprender y divertirse.">
+<meta property="og:title" content="A13I Lab — Laboratorio impulsado por la curiosidad">
+<meta property="og:description" content="Experimentos, MVP funcionales y productos digitales. Todo vibecoding con cabeza, para aprender y divertirse.">
+<meta property="og:url" content="https://a13i-lab.vercel.app/">
+<meta property="og:site_name" content="A13I Lab">
+<meta property="og:locale" content="es_AR">
+<!-- og:image tiene que ser ABSOLUTA: los scrapers de WhatsApp y Facebook no
+     resuelven rutas relativas y la preview sale sin imagen. Si cambia el
+     dominio, hay que tocar esta URL, la de twitter:image, og:url y el canonical. -->
+<meta property="og:image" content="https://a13i-lab.vercel.app/assets/og-lab.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="A13I Lab — un matraz explotando entre tubos de ensayo, sobre fondo crema">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://a13i-lab.vercel.app/assets/og-lab.jpg">
+<meta name="twitter:title" content="A13I Lab — Laboratorio impulsado por la curiosidad">
+<meta name="twitter:description" content="Experimentos, MVP funcionales y productos digitales. Todo vibecoding con cabeza, para aprender y divertirse.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<!-- roughjs: mismo motor y misma version que el subrayado del hero de a13i-accelerator -->
+<script defer src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+
+<!-- Google tag (gtag.js) — misma propiedad que accelerator/partner -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FV5WCTFBC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FV5WCTFBC3');
+</script>
+
+<style>
+  :root{
+    /* Paleta: idéntica a a13i-accelerator / a13i-partner */
+    --bg:          #FEFBF2;
+    --card:        #FFFFFF;
+    --ui:          #F7F0E4;
+    --card-2:      #FDFAF3;
+    --border:      #E8E3DE;
+    --border-2:    #EAD9C8;
+    --text:        #1A1410;
+    --muted:       #6B5A4A;
+    --faint:       #8C7A68;
+    --accent:      #D4612A;
+    --accent-2:    #E15E3F;
+    --accent-deep: #A04510;
+    --green:       #1E8E5A;
+    --amber:       #B5790A;
+
+    --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    /* Factor de ajuste: lo baja fit() si el contenido no entra en la pantalla.
+       Todo el layout esta en em, asi que con esto escala la pagina entera. */
+    --s: 1;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:var(--sans); line-height:1.55;
+    overflow:hidden;
+  }
+  body::before{
+    content:''; position:fixed; inset:0; z-index:100;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity:.015; pointer-events:none; mix-blend-mode:multiply;
+  }
+  body::after{
+    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:radial-gradient(900px at 18% -5%, rgba(212,97,42,0.07), transparent 62%);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  ::selection{ background:rgba(212,97,42,.22); }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+
+  /* ── PANTALLA UNICA ──────────────────────────────────────────── */
+  .screen{
+    position:relative; z-index:2;
+    height:100vh; height:100dvh; overflow:hidden;
+    font-size:calc(clamp(10.5px, min(3.1vw, 1.78vh), 17px) * var(--s));
+    padding:1.9em clamp(20px,4vw,48px) 1.9em;
+    display:flex; align-items:center;
+  }
+  .inner{ width:100%; max-width:min(1180px, 95vw); margin:0 auto; }
+
+  /* ── ENCABEZADO ──────────────────────────────────────────────── */
+  .logo{
+    font-family:'Space Grotesk','Arial',sans-serif;
+    font-weight:700; font-size:1.5em; letter-spacing:-.02em; line-height:1;
+    color:#111; white-space:nowrap; display:inline-block; margin-bottom:1.9em;
+  }
+  .logo .o{ color:#D44B2A; }
+  .logo .it{ font-style:italic; font-size:.92em; }
+
+  .head{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,14.5em);
+    gap:1.6em 3em; align-items:end;
+  }
+  .head-text{ min-width:0; }
+  h1{
+    font-size:min(2.45em, 7.4vw);
+    font-weight:700; line-height:1.1; letter-spacing:-.032em;
+  }
+  .sub{ font-size:1.05em; line-height:1.55; color:var(--muted); margin-top:.85em; }
+  .nw{ white-space:nowrap; }
+
+  /* ── MEME ────────────────────────────────────────────────────── */
+  .meme{
+    position:relative; overflow:hidden; aspect-ratio:4/3;
+    border:1px solid var(--border-2); border-radius:1em; background:#FFFDF8;
+    box-shadow:0 2px 12px rgba(31,20,16,.06), 0 14px 32px rgba(31,20,16,.08);
+    transform:rotate(-1.6deg);
+    transition:transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .meme:hover{ transform:rotate(0deg) scale(1.015); }
+  .meme img, .meme .meme-fb{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; display:block;
+  }
+  .meme .meme-fb{ display:none; }
+  .meme.is-fb img{ display:none; }
+  .meme.is-fb .meme-fb{ display:block; }
+
+  /* ── GRILLA PORTFOLIO ────────────────────────────────────────── */
+  .grid{
+    position:relative;
+    margin-top:2.2em;
+    /* 6 columnas. No es obvio: mas columnas suben el tamano de letra (fichas
+       mas angostas = mas bajas = el fit no tiene que bajar tanto) pero acortan
+       el renglon. Medido a 1440x900 con 8 fichas:
+         4 cols -> 12.9px, 2 lineas     7 cols -> 14.4px, 5 lineas
+         5 cols -> 13.9px, 3 lineas     8 cols -> 16.3px, 7 lineas y DESBORDA
+         6 cols -> 14.4px, 4 lineas  <- el tipo mas grande que no rompe nada
+       Con 8 fichas quedan 6+2. Si cambia la cantidad, repetir la medicion. */
+    display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:1em;
+  }
+  .card{
+    position:relative; overflow:hidden; isolation:isolate; display:flex;
+    background:var(--card); border:1px solid var(--border-2); border-radius:1.15em;
+    box-shadow:0 2px 12px rgba(31,20,16,.05);
+    transition:transform .24s cubic-bezier(.22,1,.36,1), box-shadow .24s, border-color .24s;
+  }
+  .card:hover{ transform:translateY(-3px); box-shadow:0 14px 34px rgba(31,20,16,.11); border-color:rgba(212,97,42,.32); }
+  .card:hover .art-inner{ transform:scale(1.04); }
+  .face{
+    display:flex; flex-direction:column; flex:1; width:100%;
+    text-align:left; padding:0; border-radius:inherit; overflow:hidden;
+  }
+
+  .art{
+    display:block; position:relative; overflow:hidden;
+    aspect-ratio:16/10; border-bottom:1px solid var(--border);
+    background:#FFFDF8;
+  }
+  .art-inner{ position:absolute; inset:0; transition:transform .5s cubic-bezier(.22,1,.36,1); }
+  .art-inner svg, .art-inner img{ width:100%; height:100%; display:block; object-fit:cover; }
+
+  .body{ display:flex; flex-direction:column; flex:1; padding:1.05em 1.15em 1.15em; }
+  .meta{ display:flex; align-items:center; gap:.7em; }
+  .num{
+    font-family:var(--mono); font-size:.7em; font-weight:600;
+    letter-spacing:.16em; color:var(--faint); flex-shrink:0;
+  }
+  .familia{
+    display:inline-flex; align-items:center; gap:.45em; flex-shrink:0;
+    font-family:var(--mono); font-size:.66em; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep);
+  }
+  .familia::before{
+    content:''; width:.45em; height:.45em; border-radius:50%;
+    background:var(--accent); flex-shrink:0;
+  }
+  /* Unica linea de la ficha: una frase de 8 a 10 palabras que se explica sola.
+     El nombre del proyecto aparece recien al abrir el detalle. */
+  .pitch{
+    display:block; font-size:1.02em; font-weight:700;
+    letter-spacing:-.022em; line-height:1.32; color:var(--text);
+  }
+
+  /* Unica pista de que la ficha se abre: aparece al pasar por encima.
+     Un texto por ficha se repetia seis veces y no sumaba nada. */
+  .plus{
+    position:absolute; top:.55em; right:.55em; z-index:2;
+    width:1.9em; height:1.9em; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:rgba(254,251,242,.94); border:1px solid var(--border-2);
+    color:var(--accent); font-size:1em; font-weight:600; line-height:1;
+    opacity:0; transform:scale(.8);
+    transition:opacity .2s ease, transform .2s cubic-bezier(.22,1,.36,1);
+  }
+  .card:hover .plus, .face:focus-visible .plus{ opacity:1; transform:scale(1); }
+
+  /* ── MOM TEST ────────────────────────────────────────────────── */
+  .momtest{
+    display:flex; align-items:flex-end; gap:1.2em;
+    margin-top:1.6em; padding-top:1.2em;
+    border-top:1px solid var(--border);
+  }
+  .momtest img{ height:7em; width:auto; flex-shrink:0; margin-bottom:-.2em; }
+  .momtest p{
+    font-size:.97em; line-height:1.5; color:var(--muted);
+    max-width:74ch; padding-bottom:.35em;
+  }
+  .momtest .lbl{
+    font-family:var(--mono); font-size:.8em; font-weight:700;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--accent-deep);
+    margin-right:.7em;
+  }
+
+  /* ── DETALLE: panel sobre toda la grilla ─────────────────────── */
+  .backdrop{
+    position:fixed; inset:0; z-index:150;
+    background:rgba(31,20,16,.34); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .26s ease, visibility 0s linear .26s;
+  }
+  .backdrop.is-on{ opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s; }
+
+  .overlay{
+    position:fixed; z-index:200;
+    top:50%; left:50%;
+    width:min(1080px, 92vw); height:min(660px, 82vh);
+    display:grid; grid-template-columns:36% 1fr;
+    background:var(--card); border:1px solid rgba(212,97,42,.35); border-radius:1.15em;
+    box-shadow:0 24px 70px rgba(31,20,16,.24); overflow:hidden;
+    font-size:calc(1em * var(--so, 1));
+    opacity:0; transform:translate(-50%,-50%) scale(.98); pointer-events:none; visibility:hidden;
+    transition:opacity .26s ease, transform .26s cubic-bezier(.22,1,.36,1), visibility 0s linear .26s;
+  }
+  .overlay.is-on{
+    opacity:1; transform:translate(-50%,-50%) scale(1);
+    pointer-events:auto; visibility:visible; transition-delay:0s;
+  }
+
+  .ov-art{
+    position:relative; overflow:hidden;
+    border-right:1px solid var(--border);
+    /* plano y del mismo tono que el fondo de los SVG: asi no se ve el borde
+       del arte cuando entra entero en un contenedor mas angosto */
+    background:#FFFDF8;
+  }
+  .ov-art svg, .ov-art img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+  .ov-body{ display:flex; flex-direction:column; min-width:0; overflow:hidden; padding:1.5em 1.6em 1.4em; }
+  .ov-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:1em; }
+  .ov-meta{ margin-bottom:.45em; }
+  .ov-meta::after{ display:none; }
+  .overlay h3{ font-size:1.5em; font-weight:800; letter-spacing:-.035em; line-height:1.15; }
+  .close{
+    width:2em; height:2em; border-radius:.55em; flex-shrink:0;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:rgba(26,20,16,.06); color:var(--muted); font-size:.95em; line-height:1;
+    transition:background .16s, color .16s;
+  }
+  .close:hover{ background:rgba(212,97,42,.14); color:var(--accent); }
+  .overlay .lead{ font-size:.92em; line-height:1.5; color:var(--muted); margin-top:.7em; max-width:62ch; }
+
+  .items{ list-style:none; margin-top:1.1em; display:flex; flex-direction:column; gap:.85em; }
+  .items > li{ padding-left:.9em; border-left:2px solid var(--border-2); }
+  .items .n{ display:block; font-size:.92em; font-weight:700; letter-spacing:-.015em; color:var(--text); }
+  .items .d{ display:block; font-size:.88em; line-height:1.45; color:var(--muted); margin-top:.12em; max-width:64ch; }
+  .bullets{ list-style:none; margin-top:.45em; display:flex; flex-direction:column; gap:.35em; }
+  .bullets li{
+    position:relative; padding-left:1.05em;
+    font-size:.88em; line-height:1.45; color:var(--muted); max-width:64ch;
+  }
+  .bullets li::before{
+    content:''; position:absolute; left:0; top:.55em;
+    width:.36em; height:.36em; border-radius:50%; background:var(--accent); opacity:.6;
+  }
+  .ov-foot{ margin-top:auto; padding-top:1.2em; }
+  .tech{
+    display:flex; flex-direction:column; gap:.85em;
+    padding:.85em 0 .9em; border-top:1px solid var(--border); position:relative; }
+  .tech-modelos{ display:flex; flex-direction:column; gap:.4em; max-width:34em; }
+  .mbar{
+    display:flex; height:.45em; border-radius:.25em; overflow:hidden;
+    background:var(--ui);
+  }
+  .mbar i{ display:block; height:100%; }
+  .mleg{ display:flex; flex-wrap:wrap; gap:.25em 1.1em; font-size:.78em; color:var(--muted); }
+  .mleg span{ display:inline-flex; align-items:center; gap:.4em; }
+  .mleg em{ width:.5em; height:.5em; border-radius:50%; font-style:normal; flex-shrink:0; }
+  .mleg b{ color:var(--text); font-weight:600; }
+  /* Grilla y no flex: con cuatro celdas el flex las parte 3+1 y queda
+     desbalanceado. Asi reparten parejo, como una ficha de especificaciones. */
+  .tech-row{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(10.5em, 1fr));
+    gap:.8em 1.6em; align-items:start;
+  }
+  .tech-nota{ font-size:.78em; line-height:1.45; color:var(--faint); max-width:62ch; }
+  .tech-cel{ display:flex; flex-direction:column; gap:.2em; min-width:0; }
+  .tech-l{
+    font-family:var(--mono); font-size:.62em; font-weight:700;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--faint);
+  }
+  .mt-aprox{ color:var(--faint); opacity:.7; }
+  .tech-v{ font-size:.85em; font-weight:600; letter-spacing:-.01em; color:var(--text); }
+
+  /* La "i" del benchmark. Abre una nota flotante con la referencia publica
+     contra la que se contrasta la estimacion. Va posicionada absoluta para
+     que abrirla no cambie el alto del panel y no haya que refitear. */
+  /* El label es .62em, asi que la "i" compensa con 1.5em para no quedar
+     microscopica. El ::after le da el area tactil de 44px que el circulito
+     dibujado no alcanza a cubrir. */
+  .info{
+    position:relative; vertical-align:-.22em;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.35em; height:1.35em; margin-left:.6em; padding:0;
+    border:1px solid var(--border-2); border-radius:50%; background:var(--card);
+    font-family:var(--mono); font-size:1.5em; font-weight:700; line-height:1;
+    letter-spacing:0; text-transform:none;
+    color:var(--faint); cursor:pointer;
+    transition:color .18s, border-color .18s, background .18s;
+  }
+  .info::after{
+    content:''; position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    min-width:44px; min-height:44px; width:100%; height:100%;
+  }
+  .info:hover, .info[aria-expanded="true"]{
+    color:var(--accent); border-color:var(--accent); background:#FFF6F0;
+  }
+  .bench{
+    position:absolute; left:0; right:0; bottom:100%; z-index:5;
+    margin-bottom:.7em; padding:1em 1.15em;
+    background:var(--card); border:1px solid var(--border-2); border-radius:.9em;
+    box-shadow:0 4px 14px rgba(31,20,16,.08), 0 18px 40px rgba(31,20,16,.13);
+    font-size:.78em; line-height:1.5; color:var(--muted);
+    display:flex; flex-direction:column; gap:.6em;
+  }
+  .bench[hidden]{ display:none; }
+  .bench b{ color:var(--text); font-weight:700; }
+  .bench .bl{
+    display:block; font-family:var(--mono); font-size:.82em; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep);
+    margin-bottom:.15em;
+  }
+
+  .visit{
+    display:inline-flex; align-items:center; gap:.6em; align-self:flex-start;
+    padding-top:.2em;
+    font-family:var(--mono); font-size:.8em; font-weight:600;
+    color:var(--accent-deep); overflow-wrap:anywhere;
+  }
+  .visit:hover{ color:var(--accent); }
+  .visit .ar{ flex-shrink:0; transition:transform .18s; }
+  .visit:hover .ar{ transform:translate(2px,-2px); }
+
+  /* ── MOBILE ──────────────────────────────────────────────────────
+     La ficha sigue siendo una ficha: arte arriba, frase abajo, en dos
+     columnas. Resuelto como lista horizontal el arte quedaba diminuto y
+     la grilla dejaba de leerse como portfolio. */
+  @media(max-width:820px){
+    .screen{
+      padding:calc(1.5em + env(safe-area-inset-top)) clamp(16px,4.5vw,28px)
+              calc(1.4em + env(safe-area-inset-bottom));
+    }
+    .logo{ font-size:1.35em; margin-bottom:1.1em; }
+
+    /* El meme al lado del titulo, no en una fila propia: ese renglon
+       suelto se comia una franja entera de la pantalla. */
+    .head{
+      grid-template-columns:minmax(0,1fr) 34%;
+      gap:0 1em; align-items:start;
+    }
+    .meme{ width:100%; max-width:none; transform:rotate(-2deg); margin-top:.3em; }
+    .meme:hover{ transform:rotate(-2deg); }
+    h1{ font-size:min(2.15em, 6.6vw); line-height:1.14; }
+    .sub{ font-size:.95em; margin-top:.7em; }
+
+    .grid{
+      margin-top:1.3em;
+      grid-template-columns:repeat(4, minmax(0,1fr)); gap:.8em;
+    }
+    .card{ border-radius:.95em; }
+    .card:hover{ transform:none; box-shadow:0 2px 12px rgba(31,20,16,.05); }
+    .card:active{ transform:scale(.975); border-color:rgba(212,97,42,.4); }
+    .card:hover .art-inner{ transform:none; }
+    .body{ padding:.75em .85em .85em; justify-content:center; }
+    .pitch{ font-size:.93em; line-height:1.28; }
+
+    /* En touch no hay hover: el + queda siempre, tenue, como pista. */
+    .plus{
+      display:inline-flex; opacity:.55; transform:scale(1);
+      width:1.7em; height:1.7em; font-size:.9em;
+    }
+    .card:active .plus{ opacity:1; }
+
+    .momtest{
+      margin-top:1.1em; padding-top:.9em; gap:.7em; align-items:center;
+    }
+    .momtest img{ height:3.4em; margin-bottom:0; }
+    .momtest p{ font-size:.78em; line-height:1.45; padding-bottom:0; }
+    .momtest .lbl{ margin-right:.5em; }
+
+    /* El detalle ocupa toda la pantalla */
+    .overlay{
+      top:0; left:0; width:100%; height:100%;
+      border-radius:0; border:0;
+      grid-template-columns:1fr; grid-template-rows:auto 1fr;
+      transform:translate(0,2%) scale(1);
+    }
+    .overlay.is-on{ transform:translate(0,0) scale(1); }
+    .ov-art{
+      height:20vh; border-right:0; border-bottom:1px solid var(--border);
+    }
+    .ov-body{
+      padding:1.3em 1.2em calc(1.2em + env(safe-area-inset-bottom));
+      overflow:auto; -webkit-overflow-scrolling:touch;
+    }
+    .overlay h3{ font-size:1.32em; }
+    /* Boton de cerrar flotante sobre el arte, comodo para el pulgar */
+    .close{
+      position:absolute; top:calc(.8em + env(safe-area-inset-top)); right:.8em;
+      width:2.3em; height:2.3em; min-width:44px; min-height:44px;
+      border-radius:50%; font-size:1.05em; z-index:3;
+      background:rgba(254,251,242,.92); border:1px solid var(--border-2);
+      box-shadow:0 2px 10px rgba(31,20,16,.14);
+    }
+    .visit{ font-size:.82em; padding-top:.2em; }
+    .tech{ gap:.7em; padding:.7em 0 .8em; }
+    .tech-row{ grid-template-columns:repeat(auto-fit, minmax(8.5em, 1fr)); gap:.7em 1.1em; }
+  }
+
+  /* Telefono: cuatro columnas, tres filas. */
+  @media(max-width:560px){
+    /* 4 y no 3: con 12 fichas, tres columnas son cuatro filas y el fit
+       bajaba a 0.75 en un iPhone SE — el pitch quedaba en 8px. Con cuatro
+       son tres filas y vuelve a ~10px (medido en CLAUDE.md). */
+    .grid{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:.6em; }
+    /* A ~80px de ancho, "bonaerense." o "movimientos." no entran en un
+       renglon. hyphens:auto cortaba media grilla; en cambio esas palabras
+       llevan un guion opcional (\u00AD) en el pitch, que solo aparece aca.
+       overflow-wrap es la red por si un pitch nuevo trae otra palabra larga. */
+    .pitch{ overflow-wrap:break-word; }
+  }
+
+  /* Telefonos angostos o bajos: el titulo es el bloque mas caro, se achica
+     mas que el resto para que el texto de las fichas no pague el ajuste. */
+  @media(max-width:400px), (max-height:700px) and (max-width:820px){
+    .head{ grid-template-columns:minmax(0,1fr) 36%; }
+    h1{ font-size:min(1.92em, 6.1vw); line-height:1.13; }
+    .sub{ font-size:.9em; margin-top:.55em; }
+    .logo{ font-size:1.2em; margin-bottom:.85em; }
+    .grid{ margin-top:1em; gap:.6em; }
+    .momtest{ margin-top:.9em; padding-top:.75em; }
+    .momtest img{ height:3em; }
+  }
+
+  /* Landscape de telefono: con 390px de alto no entran dos filas de fichas,
+     asi que van todas en una sola, como en desktop. */
+  @media(orientation:landscape) and (max-height:540px){
+    .screen{ padding:.9em clamp(14px,3vw,24px); }
+    .meme{ display:none; }
+    .head{ display:block; }
+    .logo{ font-size:1.1em; margin-bottom:.5em; }
+    h1{ font-size:min(1.5em, 3.4vw); line-height:1.1; max-width:40ch; }
+    .sub{ font-size:.82em; margin-top:.35em; }
+    .grid{
+      margin-top:.8em;
+      grid-template-columns:repeat(6, minmax(0,1fr)) !important; gap:.5em;
+    }
+    .card{ border-radius:.7em; }
+    .body{ padding:.55em .6em .6em; }
+    .pitch{ font-size:.8em; line-height:1.25; }
+    .plus{ display:none; }
+    .momtest{ margin-top:.7em; padding-top:.6em; gap:.6em; }
+    .momtest img{ height:2.4em; }
+    .momtest p{ font-size:.72em; }
+    .ov-art{ height:26vh; }
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{ animation:none !important; transition-duration:.001ms !important; }
+    .art-inner{ transform:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <div class="inner">
+
+    <span class="logo">A<span class="o">13</span>I<span class="o">_</span><span class="it">LAB</span></span>
+
+    <div class="head">
+        <div class="head-text">
+          <h1>Mi sueño era ser <span data-hl="underline" data-hl-color="#D4612A">científico loco</span> y tener un <span data-hl="highlight" data-hl-color="rgba(225,94,63,0.22)">laboratorio como el de Dexter</span>.</h1>
+          <p class="sub">Hoy gracias a la IA voy plasmando casi toda mi curiosidad en <span class="nw">experimentos&nbsp;🔬🧫</span></p>
+        </div>
+
+        <!-- El gif sale de MEME_SRC, abajo en el script. Si no carga, cae solo
+             en el dibujo de matraces y la pagina no se ve rota. -->
+        <figure class="meme" id="meme">
+          <img src="/assets/lab/exploding-chemicals-dexter.gif" alt="El laboratorio de Dexter" id="memeImg">
+          <svg class="meme-fb" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <style>
+              .bub{ animation:bub 2.6s ease-in-out infinite; }
+              .bub:nth-of-type(2){ animation-delay:.5s; }
+              .bub:nth-of-type(3){ animation-delay:1.1s; }
+              @keyframes bub{ 0%{ transform:translateY(0); opacity:.7; } 100%{ transform:translateY(-16px); opacity:0; } }
+              @media(prefers-reduced-motion:reduce){ .bub{ animation:none; } }
+            </style>
+            <rect width="200" height="150" fill="#FFFDF8"/>
+            <g fill="none" stroke="#E2CDB4" stroke-width="2" stroke-linejoin="round">
+              <path d="M78 34 h26 v30 l24 46 a6 6 0 0 1 -5 9 h-64 a6 6 0 0 1 -5 -9 l24 -46 z"/>
+              <line x1="74" y1="34" x2="108" y2="34" stroke-linecap="round"/>
+            </g>
+            <path d="M68 96 l10 -19 h26 l10 19 a6 6 0 0 1 -5 9 h-36 a6 6 0 0 1 -5 -9 z" fill="#D4612A" fill-opacity=".8"/>
+            <g fill="#D4612A" opacity=".55">
+              <circle class="bub" cx="85" cy="82" r="3"/>
+              <circle class="bub" cx="96" cy="86" r="2.2"/>
+              <circle class="bub" cx="90" cy="76" r="1.8"/>
+            </g>
+            <g fill="none" stroke="#E2CDB4" stroke-width="2" stroke-linecap="round">
+              <path d="M140 40 v46 a9 9 0 0 0 18 0 v-46"/>
+              <line x1="136" y1="40" x2="162" y2="40"/>
+              <path d="M40 52 v34 a9 9 0 0 0 18 0 v-34"/>
+              <line x1="36" y1="52" x2="62" y2="52"/>
+            </g>
+            <path d="M140 70 v16 a9 9 0 0 0 18 0 v-16 z" fill="#1E8E5A" fill-opacity=".7"/>
+            <path d="M40 72 v14 a9 9 0 0 0 18 0 v-14 z" fill="#E15E3F" fill-opacity=".7"/>
+          </svg>
+        </figure>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <aside class="momtest">
+      <img src="/assets/lab/mom.png" alt="" aria-hidden="true">
+      <p>
+        <span class="lbl">Mom Test</span>
+        Si le contás a tu mamá en <span class="nw">8-10 palabras</span> y entiende
+        <span class="nw">¡pasó el test!</span> <span class="nw">Nada de buzzwords&nbsp;👩‍🔬</span>
+      </p>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   ARTE DE CADA FICHA
+   SVG generado, en la paleta del sitio. Si un proyecto tiene el campo
+   `imagen` (ej: '/assets/lab/loro.webp'), se usa esa captura en lugar del SVG.
+   ═══════════════════════════════════════════════════════════════ */
+const ART = {
+  gta: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .gt-ruta{ offset-path:path('M 18 108 L 18 60 L 70 60 L 70 30 L 130 30 L 130 76 L 190 76'); offset-rotate:auto; }
+      .gt-yo  { animation:gt-run 6s linear infinite; }
+      .gt-cana{ animation:gt-run 6s linear infinite; animation-delay:-.62s; }
+      .gt-siren rect{ animation:gt-siren .5s steps(1,end) infinite; }
+      .gt-siren rect:nth-child(2){ animation-delay:.25s; }
+      .gt-skid{ stroke-dasharray:5 7; animation:gt-skid .8s linear infinite; }
+      .gt-tren{ animation:gt-tren 6s cubic-bezier(.45,0,.55,1) infinite; }
+      .gt-barr{ animation:gt-barr 6s ease-in-out infinite; transform-origin:62px 112px; }
+      .gt-star{ animation:gt-star 6s ease-in-out infinite; transform-origin:center; }
+      .gt-star:nth-of-type(2){ animation-delay:1.1s; }
+      .gt-star:nth-of-type(3){ animation-delay:2.2s; }
+      .gt-luz{ animation:gt-luz 2.6s ease-in-out infinite; }
+      .gt-luz:nth-of-type(2){ animation-delay:.9s; }
+      @keyframes gt-run{ from{ offset-distance:0%; } to{ offset-distance:100%; } }
+      @keyframes gt-siren{ 0%{ opacity:1; } 50%,100%{ opacity:.15; } }
+      @keyframes gt-skid{ to{ stroke-dashoffset:-24; } }
+      @keyframes gt-tren{ 0%,8%{ transform:translateX(-78px); } 46%,100%{ transform:translateX(214px); } }
+      @keyframes gt-barr{ 0%,4%{ transform:rotate(-78deg); } 14%,42%{ transform:rotate(0deg); } 54%,100%{ transform:rotate(-78deg); } }
+      @keyframes gt-star{ 0%,8%{ opacity:.16; } 22%,86%{ opacity:1; } 100%{ opacity:.16; } }
+      @keyframes gt-luz{ 0%,100%{ opacity:.2; } 50%{ opacity:.8; } }
+      @media(prefers-reduced-motion:reduce){
+        .gt-yo,.gt-cana,.gt-siren rect,.gt-skid,.gt-tren,.gt-barr,.gt-star,.gt-luz{ animation:none; opacity:1; }
+        .gt-yo{ offset-distance:58%; } .gt-cana{ offset-distance:48%; }
+        .gt-barr{ transform:rotate(0deg); } .gt-tren{ transform:translateX(96px); }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <g fill="#F7F0E4"><rect x="0" y="0" width="200" height="125"/></g>
+    <g fill="#FFFDF8">
+      <rect x="6" y="48" width="200" height="24"/><rect x="58" y="18" width="24" height="107"/>
+      <rect x="6" y="18" width="200" height="24"/><rect x="118" y="18" width="24" height="107"/>
+      <rect x="6" y="64" width="200" height="24"/><rect x="178" y="18" width="24" height="107"/>
+    </g>
+    <g fill="#EFE6D8">
+      <rect x="22" y="22" width="30" height="20" rx="1.5"/><rect x="88" y="22" width="24" height="20" rx="1.5"/>
+      <rect x="148" y="22" width="24" height="20" rx="1.5"/><rect x="22" y="76" width="30" height="20" rx="1.5"/>
+      <rect x="88" y="76" width="24" height="18" rx="1.5"/><rect x="148" y="76" width="24" height="18" rx="1.5"/>
+    </g>
+    <g stroke="#FFFDF8" stroke-width="1" stroke-dasharray="4 5" opacity=".9">
+      <path d="M6 60 H200" fill="none"/><path d="M70 18 V125" fill="none"/><path d="M130 18 V125" fill="none"/>
+    </g>
+    <circle class="gt-luz" cx="70" cy="60" r="9" fill="#B5790A" opacity=".2"/>
+    <circle class="gt-luz" cx="130" cy="30" r="9" fill="#B5790A" opacity=".2"/>
+    <path class="gt-skid" d="M 18 108 L 18 60 L 70 60 L 70 30 L 130 30 L 130 76 L 190 76"
+          fill="none" stroke="#D4612A" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>
+    <g stroke="#8C7A68" stroke-width="1.1" opacity=".8">
+      <path d="M0 114 H200"/><path d="M0 119 H200"/>
+    </g>
+    <g class="gt-tren">
+      <rect x="-4" y="110" width="40" height="13" rx="3" fill="#1A1410"/>
+      <rect x="38" y="110" width="30" height="13" rx="3" fill="#2A211B"/>
+      <rect x="2" y="113" width="8" height="5" rx="1" fill="#FFFDF8" opacity=".9"/>
+      <rect x="44" y="113" width="6" height="5" rx="1" fill="#FFFDF8" opacity=".55"/>
+      <rect x="56" y="113" width="6" height="5" rx="1" fill="#FFFDF8" opacity=".55"/>
+    </g>
+    <g stroke="#6B5A4A" stroke-width="1.6"><path d="M62 112 V100"/></g>
+    <g class="gt-barr"><rect x="62" y="98.5" width="26" height="3" rx="1.5" fill="#D4612A"/>
+      <rect x="70" y="98.5" width="5" height="3" fill="#FFFDF8"/><rect x="80" y="98.5" width="5" height="3" fill="#FFFDF8"/></g>
+    <g class="gt-cana gt-ruta">
+      <rect x="-7" y="-4.5" width="14" height="9" rx="2.2" fill="#1A1410"/>
+      <rect x="-2" y="-3.5" width="6" height="7" rx="1.2" fill="#C9D8E8"/>
+      <g class="gt-siren"><rect x="-2" y="-6.5" width="3" height="2" rx=".6" fill="#E15E3F"/>
+        <rect x="1.5" y="-6.5" width="3" height="2" rx=".6" fill="#3B6EA8"/></g>
+    </g>
+    <g class="gt-yo gt-ruta">
+      <rect x="-7.5" y="-5" width="15" height="10" rx="2.4" fill="#D4612A"/>
+      <rect x="-2.5" y="-3.8" width="6.5" height="7.6" rx="1.3" fill="#FFFDF8" opacity=".92"/>
+      <rect x="6" y="-3.4" width="2" height="2" rx=".6" fill="#FFF3C4"/>
+      <rect x="6" y="1.4" width="2" height="2" rx=".6" fill="#FFF3C4"/>
+    </g>
+    <g fill="#D4612A" transform="translate(152,106)">
+      <path class="gt-star" d="M0 -6.5 L1.9 -1.9 L6.5 -1.9 L2.8 1 L3.7 5.6 L0 2.8 L-3.7 5.6 L-2.8 1 L-6.5 -1.9 L-1.9 -1.9 Z"/>
+      <path class="gt-star" d="M15 -6.5 L16.9 -1.9 L21.5 -1.9 L17.8 1 L18.7 5.6 L15 2.8 L11.3 5.6 L12.2 1 L8.5 -1.9 L13.1 -1.9 Z"/>
+      <path class="gt-star" d="M30 -6.5 L31.9 -1.9 L36.5 -1.9 L32.8 1 L33.7 5.6 L30 2.8 L26.3 5.6 L27.2 1 L23.5 -1.9 L28.1 -1.9 Z"/>
+    </g>
+  </svg>`,
+
+  fighter: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .sf-bob  { animation:sf-bob 1.4s ease-in-out infinite; }
+      .sf-brazo{ animation:sf-punch 3.2s cubic-bezier(.25,0,.15,1) infinite; }
+      .sf-est  { animation:sf-est 3.2s cubic-bezier(.25,0,.15,1) infinite; }
+      .sf-rival{ animation:sf-hit 3.2s cubic-bezier(.25,0,.15,1) infinite; }
+      .sf-burst{ animation:sf-burst 3.2s ease-out infinite; transform-origin:center; }
+      .sf-ray  { animation:sf-ray 3.2s ease-out infinite; transform-origin:center; }
+      .sf-vida { animation:sf-drain 3.2s steps(1,end) infinite; }
+      .sf-pt   { animation:sf-pt 1.9s ease-in-out infinite; }
+      .sf-pt:nth-of-type(2n){ animation-delay:.5s; } .sf-pt:nth-of-type(3n){ animation-delay:.95s; }
+      .sf-scan { animation:sf-scan 3.2s linear infinite; }
+      @keyframes sf-bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-2.2px); } }
+      @keyframes sf-punch{ 0%,34%{ transform:translateX(0) scaleX(1); } 46%,56%{ transform:translateX(13px) scaleX(1.5); } 72%,100%{ transform:translateX(0) scaleX(1); } }
+      @keyframes sf-est{ 0%,40%{ opacity:0; transform:translateX(-6px); } 48%,56%{ opacity:.8; transform:translateX(0); } 66%,100%{ opacity:0; transform:translateX(6px); } }
+      @keyframes sf-hit{ 0%,44%{ transform:translateX(0) rotate(0deg); } 54%{ transform:translateX(11px) rotate(5deg); } 76%,100%{ transform:translateX(0) rotate(0deg); } }
+      @keyframes sf-burst{ 0%,44%{ opacity:0; transform:scale(.3); } 52%{ opacity:1; transform:scale(1.1); } 68%,100%{ opacity:0; transform:scale(1.5); } }
+      @keyframes sf-ray{ 0%,44%{ opacity:0; transform:scale(.5); } 53%{ opacity:.9; transform:scale(1); } 66%,100%{ opacity:0; transform:scale(1.35); } }
+      @keyframes sf-drain{ 0%,52%{ width:48px; } 53%,100%{ width:26px; } }
+      @keyframes sf-pt{ 0%,100%{ opacity:.3; } 50%{ opacity:1; } }
+      @keyframes sf-scan{ 0%{ opacity:0; } 10%,70%{ opacity:.5; } 100%{ opacity:0; } }
+      @media(prefers-reduced-motion:reduce){
+        .sf-bob,.sf-brazo,.sf-est,.sf-rival,.sf-burst,.sf-ray,.sf-vida,.sf-pt,.sf-scan{ animation:none; }
+        .sf-burst,.sf-ray,.sf-est,.sf-scan{ opacity:0; } .sf-vida{ width:26px; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <g stroke="#D4612A" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55">
+      <path d="M10 26 V15 H21"/><path d="M190 26 V15 H179"/>
+      <path d="M10 101 V112 H21"/><path d="M190 101 V112 H179"/>
+    </g>
+    <rect class="sf-scan" x="10" y="15" width="180" height="97" fill="none" stroke="#D4612A" stroke-width=".7" stroke-dasharray="3 6"/>
+    <g>
+      <rect x="22" y="23" width="48" height="6.5" rx="2" fill="#EFE6D8"/>
+      <rect x="22" y="23" width="48" height="6.5" rx="2" fill="#1E8E5A"/>
+      <rect x="130" y="23" width="48" height="6.5" rx="2" fill="#EFE6D8"/>
+      <rect class="sf-vida" x="130" y="23" width="48" height="6.5" rx="2" fill="#D4612A"/>
+    </g>
+    <text x="100" y="29.5" text-anchor="middle" font-family="monospace" font-size="7.5" font-weight="700" fill="#8C7A68">VS</text>
+    <g class="sf-bob">
+      <g stroke="#1A1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle cx="52" cy="48" r="8.5" fill="#FFFDF8"/>
+        <path d="M52 56.5 V76"/>
+        <path d="M52 76 L43 100 M52 76 L61 100"/>
+        <path d="M52 62 L40 70"/>
+        <g class="sf-brazo" style="transform-origin:52px 62px"><path d="M52 62 L70 62"/></g>
+      </g>
+      <g class="sf-brazo" style="transform-origin:52px 62px"><circle cx="73" cy="62" r="4.6" fill="#D4612A"/></g>
+      <g class="sf-est" stroke="#D4612A" stroke-width="1.6" stroke-linecap="round" opacity="0">
+        <path d="M58 57 H68"/><path d="M56 62 H66"/><path d="M58 67 H68"/>
+      </g>
+      <g fill="#D4612A">
+        <circle class="sf-pt" cx="52" cy="48" r="2.2"/><circle class="sf-pt" cx="52" cy="62" r="2.2"/>
+        <circle class="sf-pt" cx="40" cy="70" r="2.2"/><circle class="sf-pt" cx="52" cy="76" r="2.2"/>
+        <circle class="sf-pt" cx="43" cy="100" r="2.2"/><circle class="sf-pt" cx="61" cy="100" r="2.2"/>
+      </g>
+    </g>
+    <g class="sf-rival" style="transform-origin:140px 76px">
+      <g stroke="#6B5A4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle cx="140" cy="48" r="8.5" fill="#EFE6D8"/>
+        <path d="M140 56.5 V76"/>
+        <path d="M140 76 L131 100 M140 76 L150 100"/>
+        <path d="M140 62 L127 66 M140 62 L152 70"/>
+      </g>
+      <path d="M131 42 q9 -5 18 0" stroke="#D4612A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(108,62)">
+      <g class="sf-ray" stroke="#E15E3F" stroke-width="2" stroke-linecap="round" opacity="0">
+        <path d="M-17 0 H-10"/><path d="M17 0 H10"/><path d="M0 -16 V-9"/><path d="M0 16 V9"/>
+        <path d="M-12 -12 L-7 -7"/><path d="M12 12 L7 7"/><path d="M12 -12 L7 -7"/><path d="M-12 12 L-7 7"/>
+      </g>
+      <path class="sf-burst" d="M0 -14 L3.8 -4.3 L14 -4.3 L5.9 2.2 L9.2 12.8 L0 6.4 L-9.2 12.8 L-5.9 2.2 L-14 -4.3 L-3.8 -4.3 Z"
+            fill="#E15E3F" opacity="0"/>
+    </g>
+  </svg>`,
+
+  copiloto: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .cop-wv rect{ animation:cop-wv 1.5s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+      .cop-wv rect:nth-of-type(2){ animation-delay:.15s; } .cop-wv rect:nth-of-type(3){ animation-delay:.3s; }
+      .cop-wv rect:nth-of-type(4){ animation-delay:.45s; } .cop-wv rect:nth-of-type(5){ animation-delay:.6s; }
+      @keyframes cop-wv{ 0%,100%{ transform:scaleY(.4); } 50%{ transform:scaleY(1); } }
+      .cop-flow{ stroke-dasharray:4 4; animation:cop-flow .9s linear infinite; }
+      @keyframes cop-flow{ to{ stroke-dashoffset:-8; } }
+      .cop-row{ animation:cop-row 3.6s ease-in-out infinite; opacity:0; }
+      .cop-row:nth-of-type(2){ animation-delay:.45s; } .cop-row:nth-of-type(3){ animation-delay:.9s; }
+      @keyframes cop-row{ 0%{ opacity:0; transform:translateX(-4px); } 14%,72%{ opacity:1; transform:none; } 90%,100%{ opacity:0; } }
+      @media(prefers-reduced-motion:reduce){ .cop-wv rect,.cop-flow,.cop-row{ animation:none; opacity:1; } }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <path d="M16 24 h64 a9 9 0 0 1 9 9 v30 a9 9 0 0 1 -9 9 h-46 l-13 11 v-11 h-5 a9 9 0 0 1 -9 -9 v-30 a9 9 0 0 1 9 -9 z"
+          fill="#FFFFFF" stroke="#E2CDB4" stroke-width="1.5"/>
+    <g class="cop-wv" fill="#1A1410" opacity=".75">
+      <rect x="28" y="36" width="5" height="24" rx="2.5"/>
+      <rect x="40" y="36" width="5" height="24" rx="2.5"/>
+      <rect x="52" y="36" width="5" height="24" rx="2.5"/>
+      <rect x="64" y="36" width="5" height="24" rx="2.5"/>
+      <rect x="76" y="36" width="5" height="24" rx="2.5"/>
+    </g>
+    <path class="cop-flow" d="M94 62 h18" stroke="#D4612A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M110 57 l7 5 l-7 5 z" fill="#D4612A"/>
+    <rect x="124" y="28" width="62" height="70" rx="10" fill="#FFFFFF" stroke="#D4612A" stroke-width="1.5"/>
+    <g class="cop-row"><circle cx="136" cy="45" r="3" fill="#D4612A"/><rect x="144" y="43" width="34" height="4" rx="2" fill="#EAD9C8"/></g>
+    <g class="cop-row"><circle cx="136" cy="63" r="3" fill="#D4612A"/><rect x="144" y="61" width="28" height="4" rx="2" fill="#EAD9C8"/></g>
+    <g class="cop-row"><circle cx="136" cy="81" r="3" fill="#D4612A"/><rect x="144" y="79" width="32" height="4" rx="2" fill="#EAD9C8"/></g>
+  </svg>`,
+
+  /* Simulacro: el informe armandose — el anillo se dibuja y las barras crecen */
+  simulacro: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .sim-ring{ stroke-dasharray:166 208; animation:sim-ring 4.2s ease-in-out infinite; }
+      @keyframes sim-ring{ 0%{ stroke-dashoffset:166; } 45%,80%{ stroke-dashoffset:0; } 100%{ stroke-dashoffset:166; } }
+      .sim-tick{ stroke-dasharray:30; animation:sim-tick 4.2s ease-in-out infinite; }
+      @keyframes sim-tick{ 0%,32%{ stroke-dashoffset:30; } 52%,82%{ stroke-dashoffset:0; } 100%{ stroke-dashoffset:30; } }
+      .sim-bar{ transform-box:fill-box; transform-origin:left center; animation:sim-bar 4.2s ease-in-out infinite; }
+      .sim-bar:nth-of-type(2){ animation-delay:.1s; } .sim-bar:nth-of-type(3){ animation-delay:.2s; }
+      .sim-bar:nth-of-type(4){ animation-delay:.3s; } .sim-bar:nth-of-type(5){ animation-delay:.4s; }
+      @keyframes sim-bar{ 0%{ transform:scaleX(0); } 40%,80%{ transform:scaleX(1); } 100%{ transform:scaleX(0); } }
+      @media(prefers-reduced-motion:reduce){
+        .sim-ring,.sim-tick,.sim-bar{ animation:none; stroke-dashoffset:0; transform:none; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <circle cx="60" cy="62" r="33" fill="none" stroke="#EAD9C8" stroke-width="9"/>
+    <circle class="sim-ring" cx="60" cy="62" r="33" fill="none" stroke="#1E8E5A" stroke-width="9"
+            stroke-linecap="round" transform="rotate(-90 60 62)"/>
+    <path class="sim-tick" d="M49 63 l8 8 l16 -19" fill="none" stroke="#1E8E5A" stroke-width="5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="112" y="30" width="72" height="6" rx="3" fill="#EAD9C8"/>
+      <rect x="112" y="46" width="72" height="6" rx="3" fill="#EAD9C8"/>
+      <rect x="112" y="62" width="72" height="6" rx="3" fill="#EAD9C8"/>
+      <rect x="112" y="78" width="72" height="6" rx="3" fill="#EAD9C8"/>
+      <rect x="112" y="94" width="72" height="6" rx="3" fill="#EAD9C8"/>
+    </g>
+    <g fill="#D4612A">
+      <rect class="sim-bar" x="112" y="30" width="58" height="6" rx="3"/>
+      <rect class="sim-bar" x="112" y="46" width="44" height="6" rx="3"/>
+      <rect class="sim-bar" x="112" y="62" width="63" height="6" rx="3"/>
+      <rect class="sim-bar" x="112" y="78" width="36" height="6" rx="3"/>
+      <rect class="sim-bar" x="112" y="94" width="52" height="6" rx="3"/>
+    </g>
+  </svg>`,
+
+  /* Envia un Lorito: el ave recorre la estela y el reloj corre */
+  lorito: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .lor-fly{ offset-path:path('M18 86 C 44 86, 52 44, 78 44 C 96 44, 100 58, 112 58');
+                offset-rotate:0deg; animation:lor-fly 7s ease-in-out infinite; }
+      @keyframes lor-fly{ 0%{ offset-distance:0%; } 55%,100%{ offset-distance:100%; } }
+      .lor-trail{ stroke-dasharray:5 7; animation:lor-trail 2.4s linear infinite; }
+      @keyframes lor-trail{ to{ stroke-dashoffset:-12; } }
+      .lor-hand{ transform-origin:150px 62px; animation:lor-hand 6s linear infinite; }
+      @keyframes lor-hand{ to{ transform:rotate(360deg); } }
+      .lor-dot{ animation:lor-dot 2.1s ease-in-out infinite; }
+      .lor-dot:nth-of-type(2){ animation-delay:.25s; } .lor-dot:nth-of-type(3){ animation-delay:.5s; }
+      @keyframes lor-dot{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
+      @media(prefers-reduced-motion:reduce){
+        .lor-fly,.lor-trail,.lor-hand,.lor-dot{ animation:none; offset-distance:55%; opacity:1; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <path class="lor-trail" d="M18 86 C 44 86, 52 44, 78 44 C 96 44, 100 58, 112 58"
+          fill="none" stroke="#E2CDB4" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="18" cy="86" r="4" fill="#EAD9C8"/>
+    <path class="lor-fly" d="M-17 -9 l34 12 l-15 6 l-3 13 l-6 -12 z" fill="#D4612A"/>
+    <circle cx="150" cy="62" r="28" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+    <g class="lor-hand" stroke="#1A1410" stroke-width="3" stroke-linecap="round">
+      <line x1="150" y1="62" x2="150" y2="45"/>
+    </g>
+    <line x1="150" y1="62" x2="164" y2="68" stroke="#D4612A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="150" cy="62" r="3" fill="#1A1410"/>
+    <g fill="#C9B69E">
+      <circle class="lor-dot" cx="96" cy="96" r="4"/>
+      <circle class="lor-dot" cx="110" cy="96" r="4"/>
+      <circle class="lor-dot" cx="124" cy="96" r="4"/>
+    </g>
+  </svg>`,
+
+  /* Loro Run: las alas aletean y el piso se viene encima */
+  fitness: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .fit-flap{ transform-origin:100px 52px; animation:fit-flap 1.1s ease-in-out infinite; }
+      @keyframes fit-flap{ 0%,100%{ transform:rotate(-6deg) scaleY(.92); } 50%{ transform:rotate(6deg) scaleY(1); } }
+      .fit-lane{ animation:fit-lane 1.6s linear infinite; opacity:0; }
+      .fit-lane:nth-of-type(2){ animation-delay:.53s; } .fit-lane:nth-of-type(3){ animation-delay:1.06s; }
+      @keyframes fit-lane{
+        0%{ transform:translateY(0) scaleX(.55); opacity:0; }
+        25%{ opacity:1; }
+        100%{ transform:translateY(58px) scaleX(1.5); opacity:0; }
+      }
+      .fit-bob{ animation:fit-bob 1.1s ease-in-out infinite; }
+      @keyframes fit-bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
+      @media(prefers-reduced-motion:reduce){
+        .fit-flap,.fit-lane,.fit-bob{ animation:none; opacity:1; transform:none; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <g stroke="#EAD9C8" stroke-width="1.5">
+      <line x1="16" y1="122" x2="84" y2="40"/><line x1="184" y1="122" x2="116" y2="40"/>
+    </g>
+    <g stroke="#E2CDB4" stroke-width="2" style="transform-box:fill-box; transform-origin:center;">
+      <line class="fit-lane" x1="70" y1="56" x2="130" y2="56"/>
+      <line class="fit-lane" x1="70" y1="56" x2="130" y2="56"/>
+      <line class="fit-lane" x1="70" y1="56" x2="130" y2="56"/>
+    </g>
+    <g class="fit-bob">
+      <g class="fit-flap">
+        <path d="M96 52 C 78 42, 58 44, 48 54 C 62 58, 80 60, 96 58 z" fill="#D4612A" opacity=".85"/>
+        <path d="M104 52 C 122 42, 142 44, 152 54 C 138 58, 120 60, 104 58 z" fill="#D4612A" opacity=".85"/>
+      </g>
+      <g stroke="#1A1410" stroke-width="3" stroke-linecap="round" fill="none">
+        <line x1="100" y1="46" x2="100" y2="78"/>
+        <line x1="100" y1="78" x2="88" y2="100"/><line x1="100" y1="78" x2="112" y2="100"/>
+      </g>
+      <circle cx="100" cy="36" r="9" fill="#1A1410"/>
+      <g fill="#D4612A">
+        <circle cx="100" cy="46" r="3.4"/><circle cx="100" cy="78" r="3.4"/>
+        <circle cx="88" cy="100" r="3.4"/><circle cx="112" cy="100" r="3.4"/>
+        <circle cx="48" cy="54" r="3"/><circle cx="152" cy="54" r="3"/>
+      </g>
+    </g>
+  </svg>`,
+
+  /* eCommerce Day: el radar se mueve con el pitch y el heatmap se va pintando */
+  eday: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .ed-poly{ transform-origin:62px 54px; animation:ed-poly 5s ease-in-out infinite; }
+      @keyframes ed-poly{
+        0%,100%{ transform:scale(1) translate(0,0); }
+        28%{ transform:scale(1.1) translate(2px,-2px); }
+        56%{ transform:scale(.9) translate(-2px,2px); }
+        80%{ transform:scale(1.05) translate(1px,1px); }
+      }
+      .ed-line{ transform-box:fill-box; transform-origin:left center; animation:ed-line 4s ease-in-out infinite; }
+      .ed-line:nth-of-type(2){ animation-delay:.3s; } .ed-line:nth-of-type(3){ animation-delay:.6s; }
+      .ed-line:nth-of-type(4){ animation-delay:.9s; }
+      @keyframes ed-line{ 0%{ transform:scaleX(0); } 30%,85%{ transform:scaleX(1); } 100%{ transform:scaleX(0); } }
+      .ed-blk{ animation:ed-blk 4.4s ease-in-out infinite; opacity:0; }
+      .ed-blk:nth-of-type(2){ animation-delay:.3s; } .ed-blk:nth-of-type(3){ animation-delay:.6s; }
+      .ed-blk:nth-of-type(4){ animation-delay:.9s; } .ed-blk:nth-of-type(5){ animation-delay:1.2s; }
+      .ed-blk:nth-of-type(6){ animation-delay:1.5s; } .ed-blk:nth-of-type(7){ animation-delay:1.8s; }
+      @keyframes ed-blk{ 0%{ opacity:0; transform:scale(.6); } 16%,88%{ opacity:1; transform:none; } 100%{ opacity:0; } }
+      @media(prefers-reduced-motion:reduce){
+        .ed-poly,.ed-line,.ed-blk{ animation:none; opacity:1; transform:none; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <g fill="none" stroke="#E2CDB4" stroke-width="1">
+      <polygon points="62,16 98,42 84,84 40,84 26,42"/>
+      <polygon points="62,35 80,48 73,69 51,69 44,48"/>
+    </g>
+    <g stroke="#EAD9C8" stroke-width=".8">
+      <line x1="62" y1="54" x2="62" y2="16"/><line x1="62" y1="54" x2="98" y2="42"/>
+      <line x1="62" y1="54" x2="84" y2="84"/><line x1="62" y1="54" x2="40" y2="84"/>
+      <line x1="62" y1="54" x2="26" y2="42"/>
+    </g>
+    <g class="ed-poly">
+      <polygon points="62,22 90,45 76,76 46,72 36,44" fill="#D4612A" fill-opacity=".18" stroke="#D4612A" stroke-width="1.6"/>
+      <g fill="#D4612A">
+        <circle cx="62" cy="22" r="2.6"/><circle cx="90" cy="45" r="2.6"/><circle cx="76" cy="76" r="2.6"/>
+        <circle cx="46" cy="72" r="2.6"/><circle cx="36" cy="44" r="2.6"/>
+      </g>
+    </g>
+    <g stroke="#E2CDB4" stroke-width="2.4" stroke-linecap="round">
+      <line class="ed-line" x1="120" y1="22" x2="184" y2="22"/>
+      <line class="ed-line" x1="120" y1="31" x2="170" y2="31"/>
+      <line class="ed-line" x1="120" y1="40" x2="178" y2="40"/>
+      <line class="ed-line" x1="120" y1="49" x2="156" y2="49"/>
+    </g>
+    <rect x="120" y="66" width="64" height="3" rx="1.5" fill="#EAD9C8"/>
+    <g style="transform-box:fill-box; transform-origin:center;">
+      <rect class="ed-blk" x="120" y="78" width="12" height="9" rx="2" fill="#1E8E5A" opacity=".85"/>
+      <rect class="ed-blk" x="135" y="78" width="18" height="9" rx="2" fill="#1E8E5A" opacity=".55"/>
+      <rect class="ed-blk" x="156" y="78" width="10" height="9" rx="2" fill="#B5790A" opacity=".8"/>
+      <rect class="ed-blk" x="169" y="78" width="15" height="9" rx="2" fill="#1E8E5A" opacity=".7"/>
+      <rect class="ed-blk" x="120" y="91" width="16" height="9" rx="2" fill="#D4612A" opacity=".75"/>
+      <rect class="ed-blk" x="139" y="91" width="22" height="9" rx="2" fill="#1E8E5A" opacity=".6"/>
+      <rect class="ed-blk" x="164" y="91" width="20" height="9" rx="2" fill="#B5790A" opacity=".6"/>
+    </g>
+  </svg>`,
+
+  /* Astra 6: la atencion corriendo de un stack al otro */
+  astra: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .as-att{ stroke-dasharray:5 6; animation:as-att 1.4s linear infinite; }
+      .as-att:nth-of-type(2){ animation-duration:1.8s; } .as-att:nth-of-type(3){ animation-duration:1.1s; }
+      .as-att:nth-of-type(4){ animation-duration:2s; }   .as-att:nth-of-type(5){ animation-duration:1.3s; }
+      .as-att:nth-of-type(6){ animation-duration:1.7s; } .as-att:nth-of-type(7){ animation-duration:1.5s; }
+      @keyframes as-att{ to{ stroke-dashoffset:-11; } }
+      .as-blk{ transform-box:fill-box; transform-origin:center; animation:as-blk 3.2s ease-in-out infinite; }
+      .as-blk:nth-of-type(2){ animation-delay:.4s; } .as-blk:nth-of-type(3){ animation-delay:.8s; }
+      .as-blk:nth-of-type(4){ animation-delay:1.2s; }
+      @keyframes as-blk{ 0%,100%{ transform:scaleX(1); opacity:.9; } 50%{ transform:scaleX(1.06); opacity:1; } }
+      @media(prefers-reduced-motion:reduce){ .as-att,.as-blk{ animation:none; opacity:1; transform:none; } }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <g stroke="#D4612A" stroke-width="1.1" opacity=".5" stroke-linecap="round">
+      <line class="as-att" x1="74" y1="34" x2="126" y2="28"/>
+      <line class="as-att" x1="74" y1="34" x2="126" y2="56"/>
+      <line class="as-att" x1="74" y1="56" x2="126" y2="42"/>
+      <line class="as-att" x1="74" y1="56" x2="126" y2="84"/>
+      <line class="as-att" x1="74" y1="78" x2="126" y2="56"/>
+      <line class="as-att" x1="74" y1="78" x2="126" y2="98"/>
+      <line class="as-att" x1="74" y1="100" x2="126" y2="84"/>
+    </g>
+    <g transform="translate(26,14) skewY(8)">
+      <rect x="0" y="6" width="48" height="16" rx="3" fill="#FFFFFF" stroke="#E2CDB4"/>
+      <rect x="0" y="28" width="48" height="16" rx="3" fill="#FFFFFF" stroke="#E2CDB4"/>
+      <rect x="0" y="50" width="48" height="16" rx="3" fill="#FFFFFF" stroke="#E2CDB4"/>
+      <rect x="0" y="72" width="48" height="16" rx="3" fill="#F7F0E4" stroke="#E2CDB4"/>
+    </g>
+    <g transform="translate(126,14) skewY(-8)">
+      <rect class="as-blk" x="0" y="6" width="48" height="16" rx="3" fill="#1A1410"/>
+      <rect class="as-blk" x="0" y="28" width="48" height="16" rx="3" fill="#D4612A"/>
+      <rect class="as-blk" x="0" y="50" width="48" height="16" rx="3" fill="#1A1410"/>
+      <rect class="as-blk" x="0" y="72" width="48" height="16" rx="3" fill="#E15E3F"/>
+    </g>
+  </svg>`,
+
+  /* Habita IA: la IA pasa por el ambiente vacio y lo va amoblando */
+  habita: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .hab-sw{ animation:hab-sw 6s ease-in-out infinite; }
+      @keyframes hab-sw{
+        0%{ transform:translateX(0); opacity:0; } 6%{ opacity:1; }
+        46%{ transform:translateX(166px); opacity:1; } 52%,100%{ transform:translateX(166px); opacity:0; }
+      }
+      .hab-a1{ animation:hab-a1 6s ease-out infinite; }
+      .hab-a2{ animation:hab-a2 6s ease-out infinite; }
+      .hab-a3{ animation:hab-a3 6s ease-out infinite; }
+      .hab-a4{ animation:hab-a4 6s ease-out infinite; }
+      @keyframes hab-a1{ 0%,10%{ opacity:0; transform:translateY(-5px); } 16%,88%{ opacity:1; transform:none; } 95%,100%{ opacity:0; } }
+      @keyframes hab-a2{ 0%,20%{ opacity:0; transform:translateY(-5px); } 26%,88%{ opacity:1; transform:none; } 95%,100%{ opacity:0; } }
+      @keyframes hab-a3{ 0%,30%{ opacity:0; transform:translateY(-5px); } 36%,88%{ opacity:1; transform:none; } 95%,100%{ opacity:0; } }
+      @keyframes hab-a4{ 0%,40%{ opacity:0; transform:translateY(-5px); } 46%,88%{ opacity:1; transform:none; } 95%,100%{ opacity:0; } }
+      @media(prefers-reduced-motion:reduce){
+        .hab-a1,.hab-a2,.hab-a3,.hab-a4{ animation:none; opacity:1; transform:none; }
+        .hab-sw{ animation:none; opacity:0; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <rect x="14" y="12" width="172" height="80" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+    <path d="M14 92 L186 92 L186 116 L14 116 z" fill="#F7F0E4" stroke="#E2CDB4" stroke-width="2"/>
+    <g stroke="#EAD9C8" stroke-width="1.5">
+      <line x1="44" y1="92" x2="34" y2="116"/><line x1="80" y1="92" x2="76" y2="116"/>
+      <line x1="120" y1="92" x2="124" y2="116"/><line x1="156" y1="92" x2="166" y2="116"/>
+    </g>
+    <rect x="130" y="24" width="32" height="36" fill="#FFFDF8" stroke="#E2CDB4" stroke-width="2"/>
+    <line x1="146" y1="24" x2="146" y2="60" stroke="#E2CDB4" stroke-width="2"/>
+    <line x1="130" y1="42" x2="162" y2="42" stroke="#E2CDB4" stroke-width="2"/>
+    <g class="hab-a1"><ellipse cx="88" cy="104" rx="52" ry="7" fill="#F0CDB0"/></g>
+    <g class="hab-a2">
+      <rect x="52" y="60" width="72" height="16" rx="5" fill="#E15E3F"/>
+      <rect x="46" y="72" width="84" height="20" rx="4" fill="#D4612A"/>
+      <line x1="88" y1="74" x2="88" y2="90" stroke="#A04510" stroke-width="1.5"/>
+      <g stroke="#1A1410" stroke-width="3" stroke-linecap="round">
+        <line x1="52" y1="92" x2="52" y2="97"/><line x1="124" y1="92" x2="124" y2="97"/>
+      </g>
+    </g>
+    <g class="hab-a3">
+      <line x1="172" y1="60" x2="172" y2="96" stroke="#1A1410" stroke-width="2"/>
+      <path d="M162 60 h20 l-5 -12 h-10 z" fill="#E9A57A"/>
+      <line x1="166" y1="97" x2="178" y2="97" stroke="#1A1410" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g class="hab-a4">
+      <rect x="66" y="24" width="44" height="26" fill="#FFFFFF" stroke="#1A1410" stroke-width="1.5"/>
+      <path d="M70 46 l11 -12 l8 8 l5 -5 l12 9 z" fill="#E9A57A"/>
+      <circle cx="100" cy="31" r="3" fill="#D4612A"/>
+      <rect x="22" y="80" width="14" height="12" rx="2" fill="#A04510"/>
+      <ellipse cx="25" cy="70" rx="5" ry="10" fill="#1E8E5A" transform="rotate(-18 25 70)"/>
+      <ellipse cx="33" cy="69" rx="5" ry="10" fill="#1E8E5A" transform="rotate(18 33 69)"/>
+      <ellipse cx="29" cy="66" rx="4" ry="11" fill="#2BA36B"/>
+    </g>
+    <g class="hab-sw">
+      <rect x="11" y="12" width="8" height="104" fill="#D4612A" opacity=".16"/>
+      <line x1="19" y1="12" x2="19" y2="116" stroke="#D4612A" stroke-width="2"/>
+      <path d="M19 6 l2 4 l4 1 l-4 1 l-2 4 l-2 -4 l-4 -1 l4 -1 z" fill="#D4612A"/>
+    </g>
+  </svg>`,
+
+  /* Turnia: entra el mensaje, Sofi escribe, contesta y el turno queda en la agenda */
+  turnia: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .tur-b1{ animation:tur-b1 6s ease-out infinite; }
+      .tur-ty{ animation:tur-ty 6s linear infinite; }
+      .tur-b2{ animation:tur-b2 6s ease-out infinite; }
+      .tur-b3{ animation:tur-b3 6s ease-out infinite; }
+      .tur-sl{ animation:tur-sl 6s ease-out infinite; }
+      .tur-ck{ stroke-dasharray:20; animation:tur-ck 6s ease-out infinite; }
+      .tur-fl{ stroke-dasharray:4 5; animation:tur-fl 1.2s linear infinite; }
+      .tur-wv{ transform-box:fill-box; transform-origin:center; animation:tur-wv 1s ease-in-out infinite; }
+      .tur-w2{ animation-delay:.15s; } .tur-w3{ animation-delay:.3s; } .tur-w4{ animation-delay:.45s; } .tur-w5{ animation-delay:.6s; }
+      @keyframes tur-b1{ 0%,3%{ opacity:0; transform:translateY(4px); } 9%,90%{ opacity:1; transform:none; } 96%,100%{ opacity:0; } }
+      @keyframes tur-ty{ 0%,12%{ opacity:0; } 15%,28%{ opacity:1; } 31%,100%{ opacity:0; } }
+      @keyframes tur-b2{ 0%,29%{ opacity:0; transform:translateY(4px); } 34%,90%{ opacity:1; transform:none; } 96%,100%{ opacity:0; } }
+      @keyframes tur-b3{ 0%,37%{ opacity:0; transform:translateY(4px); } 42%,90%{ opacity:1; transform:none; } 96%,100%{ opacity:0; } }
+      @keyframes tur-sl{ 0%,46%{ fill:#F7F0E4; } 51%,90%{ fill:#D4612A; } 96%,100%{ fill:#F7F0E4; } }
+      @keyframes tur-ck{ 0%,51%{ stroke-dashoffset:20; opacity:1; } 58%,90%{ stroke-dashoffset:0; opacity:1; } 96%,100%{ stroke-dashoffset:0; opacity:0; } }
+      @keyframes tur-fl{ to{ stroke-dashoffset:-9; } }
+      @keyframes tur-wv{ 0%,100%{ transform:scaleY(.35); } 50%{ transform:scaleY(1); } }
+      @media(prefers-reduced-motion:reduce){
+        .tur-b1,.tur-b2,.tur-b3,.tur-ck,.tur-fl,.tur-wv{ animation:none; opacity:1; transform:none; stroke-dashoffset:0; }
+        .tur-ty{ animation:none; opacity:0; }
+        .tur-sl{ animation:none; fill:#D4612A; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <rect x="20" y="7" width="62" height="111" rx="9" fill="#1A1410"/>
+    <rect x="24" y="15" width="54" height="95" rx="4" fill="#FFFFFF"/>
+    <rect class="tur-b1" x="28" y="21" width="36" height="12" rx="5" fill="#EAD9C8"/>
+    <g class="tur-ty" fill="#C9B69E">
+      <circle cx="62" cy="44" r="2"/><circle cx="68" cy="44" r="2"/><circle cx="74" cy="44" r="2" opacity=".5"/>
+    </g>
+    <rect class="tur-b2" x="36" y="38" width="38" height="12" rx="5" fill="#D4612A"/>
+    <rect class="tur-b3" x="44" y="54" width="30" height="12" rx="5" fill="#D4612A"/>
+    <g fill="#E9A57A">
+      <rect class="tur-wv" x="35" y="86" width="3" height="14" rx="1.5"/>
+      <rect class="tur-wv tur-w2" x="42" y="83" width="3" height="20" rx="1.5"/>
+      <rect class="tur-wv tur-w3" x="49" y="86" width="3" height="14" rx="1.5"/>
+      <rect class="tur-wv tur-w4" x="56" y="82" width="3" height="22" rx="1.5"/>
+      <rect class="tur-wv tur-w5" x="63" y="86" width="3" height="14" rx="1.5"/>
+    </g>
+    <line class="tur-fl" x1="84" y1="62" x2="98" y2="62" stroke="#E2CDB4" stroke-width="2" stroke-linecap="round"/>
+    <rect x="100" y="14" width="86" height="98" rx="6" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+    <path d="M100 30 V20 a6 6 0 0 1 6 -6 h74 a6 6 0 0 1 6 6 V30 z" fill="#1A1410"/>
+    <g fill="#F7F0E4">
+      <rect x="107" y="37" width="15" height="14" rx="2"/><rect x="146" y="37" width="15" height="14" rx="2"/>
+      <rect x="126" y="55" width="15" height="14" rx="2"/><rect x="165" y="55" width="15" height="14" rx="2"/>
+      <rect x="107" y="73" width="15" height="14" rx="2"/><rect x="165" y="73" width="15" height="14" rx="2"/>
+      <rect x="126" y="91" width="15" height="14" rx="2"/><rect x="146" y="91" width="15" height="14" rx="2"/>
+    </g>
+    <g fill="#EAD9C8">
+      <rect x="126" y="37" width="15" height="14" rx="2"/><rect x="165" y="37" width="15" height="14" rx="2"/>
+      <rect x="107" y="55" width="15" height="14" rx="2"/><rect x="146" y="55" width="15" height="14" rx="2"/>
+      <rect x="126" y="73" width="15" height="14" rx="2"/>
+      <rect x="107" y="91" width="15" height="14" rx="2"/><rect x="165" y="91" width="15" height="14" rx="2"/>
+    </g>
+    <rect class="tur-sl" x="146" y="73" width="15" height="14" rx="2" fill="#F7F0E4"/>
+    <path class="tur-ck" d="M149 80 l3.5 3.5 l6 -7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+
+  /* Maru: entran las busquedas con su match y el CV se adapta a la primera */
+  maru: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .mar-c1{ animation:mar-c1 7s ease-out infinite; }
+      .mar-c2{ animation:mar-c2 7s ease-out infinite; }
+      .mar-c3{ animation:mar-c3 7s ease-out infinite; }
+      @keyframes mar-c1{ 0%,2%{ opacity:0; transform:translateX(14px); } 9%,90%{ opacity:1; transform:none; } 97%,100%{ opacity:0; } }
+      @keyframes mar-c2{ 0%,11%{ opacity:0; transform:translateX(14px); } 18%,90%{ opacity:1; transform:none; } 97%,100%{ opacity:0; } }
+      @keyframes mar-c3{ 0%,20%{ opacity:0; transform:translateX(14px); } 27%,90%{ opacity:1; transform:none; } 97%,100%{ opacity:0; } }
+      .mar-b1,.mar-b2,.mar-b3,.mar-hl{ transform-box:fill-box; transform-origin:0 50%; }
+      .mar-b1{ animation:mar-b1 7s ease-out infinite; }
+      .mar-b2{ animation:mar-b2 7s ease-out infinite; }
+      .mar-b3{ animation:mar-b3 7s ease-out infinite; }
+      .mar-hl{ animation:mar-hl 7s ease-in-out infinite; }
+      @keyframes mar-b1{ 0%,8%{ transform:scaleX(0); } 16%,100%{ transform:scaleX(1); } }
+      @keyframes mar-b2{ 0%,17%{ transform:scaleX(0); } 25%,100%{ transform:scaleX(1); } }
+      @keyframes mar-b3{ 0%,26%{ transform:scaleX(0); } 34%,100%{ transform:scaleX(1); } }
+      @keyframes mar-hl{ 0%,40%{ transform:scaleX(0); opacity:1; } 52%,90%{ transform:scaleX(1); opacity:1; } 97%,100%{ transform:scaleX(1); opacity:0; } }
+      .mar-hl2{ animation-delay:.5s; }
+      @media(prefers-reduced-motion:reduce){
+        .mar-c1,.mar-c2,.mar-c3,.mar-b1,.mar-b2,.mar-b3,.mar-hl{ animation:none; opacity:1; transform:none; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <rect x="16" y="9" width="66" height="107" rx="4" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+    <circle cx="31" cy="25" r="7" fill="#EAD9C8"/>
+    <rect x="43" y="20" width="30" height="5" rx="2" fill="#1A1410"/>
+    <rect x="43" y="28" width="21" height="3.5" rx="1.5" fill="#C9B69E"/>
+    <rect class="mar-hl" x="23" y="49" width="52" height="7" rx="2" fill="#F0CDB0"/>
+    <rect class="mar-hl mar-hl2" x="23" y="79" width="46" height="7" rx="2" fill="#F0CDB0"/>
+    <g fill="#EAD9C8">
+      <rect x="24" y="42" width="30" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="24" y="51" width="50" height="3" rx="1.5"/><rect x="24" y="58" width="44" height="3" rx="1.5"/>
+      <rect x="24" y="72" width="26" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="24" y="81" width="44" height="3" rx="1.5"/><rect x="24" y="88" width="48" height="3" rx="1.5"/>
+      <rect x="24" y="101" width="38" height="3" rx="1.5"/><rect x="24" y="108" width="30" height="3" rx="1.5"/>
+    </g>
+    <g class="mar-c1">
+      <rect x="96" y="12" width="90" height="29" rx="5" fill="#FFFFFF" stroke="#D4612A" stroke-width="2"/>
+      <rect x="103" y="19" width="15" height="15" rx="3" fill="#1A1410"/>
+      <rect x="124" y="20" width="36" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="124" y="29" width="54" height="4" rx="2" fill="#F7F0E4"/>
+      <rect class="mar-b1" x="124" y="29" width="50" height="4" rx="2" fill="#D4612A"/>
+    </g>
+    <g class="mar-c2">
+      <rect x="96" y="48" width="90" height="29" rx="5" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+      <rect x="103" y="55" width="15" height="15" rx="3" fill="#E9A57A"/>
+      <rect x="124" y="56" width="30" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="124" y="65" width="54" height="4" rx="2" fill="#F7F0E4"/>
+      <rect class="mar-b2" x="124" y="65" width="38" height="4" rx="2" fill="#E9A57A"/>
+    </g>
+    <g class="mar-c3">
+      <rect x="96" y="84" width="90" height="29" rx="5" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="2"/>
+      <rect x="103" y="91" width="15" height="15" rx="3" fill="#C9B69E"/>
+      <rect x="124" y="92" width="40" height="4" rx="1.5" fill="#1A1410"/>
+      <rect x="124" y="101" width="54" height="4" rx="2" fill="#F7F0E4"/>
+      <rect class="mar-b3" x="124" y="101" width="26" height="4" rx="2" fill="#E2CDB4"/>
+    </g>
+  </svg>`,
+
+  /* Encende una huellita: el papel picado se mece, la huella brilla, las velas tiemblan y caen petalos */
+  huellita: `<svg viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <style>
+      .hue-fg{ transform-box:fill-box; transform-origin:50% 0; animation:hue-fg 3.2s ease-in-out infinite; }
+      .hue-f2{ animation-delay:-.6s; } .hue-f3{ animation-delay:-1.2s; } .hue-f4{ animation-delay:-1.8s; }
+      .hue-f5{ animation-delay:-2.4s; } .hue-f6{ animation-delay:-.3s; }
+      @keyframes hue-fg{ 0%,100%{ transform:rotate(-5deg); } 50%{ transform:rotate(5deg); } }
+      .hue-gl{ transform-box:fill-box; transform-origin:center; animation:hue-gl 3s ease-in-out infinite; }
+      @keyframes hue-gl{ 0%,100%{ transform:scale(.88); opacity:.45; } 50%{ transform:scale(1.06); opacity:.9; } }
+      .hue-fl{ transform-box:fill-box; transform-origin:50% 100%; animation:hue-fl .9s ease-in-out infinite alternate; }
+      .hue-fl2{ animation-duration:1.15s; animation-delay:-.4s; }
+      @keyframes hue-fl{ 0%{ transform:scale(.86,1) rotate(-4deg); } 100%{ transform:scale(1.06,1.14) rotate(4deg); } }
+      .hue-pt{ animation:hue-pt 5s linear infinite; opacity:0; }
+      .hue-p2{ animation-delay:-1s; } .hue-p3{ animation-delay:-2s; } .hue-p4{ animation-delay:-3s; } .hue-p5{ animation-delay:-4s; }
+      @keyframes hue-pt{ 0%{ transform:translate(0,0); opacity:0; } 12%{ opacity:1; } 80%{ opacity:.9; } 100%{ transform:translate(-8px,82px); opacity:0; } }
+      @media(prefers-reduced-motion:reduce){
+        .hue-fg,.hue-gl,.hue-fl{ animation:none; transform:none; opacity:1; }
+        .hue-pt{ animation:none; opacity:0; }
+      }
+    </style>
+    <rect width="200" height="125" fill="#FFFDF8"/>
+    <path d="M4 9 Q100 19 196 9" fill="none" stroke="#C9B69E" stroke-width="1.2"/>
+    <g class="hue-fg"><path d="M14 10.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#D4612A"/><circle cx="21" cy="17.9" r="1.8" fill="#FFFDF8"/><circle cx="29" cy="17.9" r="1.8" fill="#FFFDF8"/><path d="M22 22.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f2"><path d="M44 12.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#E9A57A"/><circle cx="51" cy="19.9" r="1.8" fill="#FFFDF8"/><circle cx="59" cy="19.9" r="1.8" fill="#FFFDF8"/><path d="M52 24.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f3"><path d="M74 13.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#E15E3F"/><circle cx="81" cy="20.9" r="1.8" fill="#FFFDF8"/><circle cx="89" cy="20.9" r="1.8" fill="#FFFDF8"/><path d="M82 25.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f4"><path d="M104 13.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#B5790A"/><circle cx="111" cy="20.9" r="1.8" fill="#FFFDF8"/><circle cx="119" cy="20.9" r="1.8" fill="#FFFDF8"/><path d="M112 25.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f5"><path d="M134 12.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#D4612A"/><circle cx="141" cy="19.9" r="1.8" fill="#FFFDF8"/><circle cx="149" cy="19.9" r="1.8" fill="#FFFDF8"/><path d="M142 24.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <g class="hue-fg hue-f6"><path d="M164 10.9 h22 v16 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 l-3.67 4 l-3.67 -4 z" fill="#E9A57A"/><circle cx="171" cy="17.9" r="1.8" fill="#FFFDF8"/><circle cx="179" cy="17.9" r="1.8" fill="#FFFDF8"/><path d="M172 22.9 h6 l-3 3 z" fill="#FFFDF8"/></g>
+    <circle class="hue-pt" cx="34" cy="30" r="2.3" fill="#E9A57A"/>
+    <circle class="hue-pt hue-p2" cx="70" cy="28" r="2" fill="#D4612A"/>
+    <circle class="hue-pt hue-p3" cx="128" cy="30" r="2.3" fill="#E9A57A"/>
+    <circle class="hue-pt hue-p4" cx="162" cy="28" r="2" fill="#D4612A"/>
+    <circle class="hue-pt hue-p5" cx="100" cy="27" r="2" fill="#E9A57A"/>
+    <circle class="hue-gl" cx="100" cy="74" r="31" fill="#F0CDB0"/>
+    <g fill="#D4612A">
+      <ellipse cx="100" cy="83" rx="14" ry="11.5"/>
+      <ellipse cx="83" cy="67" rx="5.2" ry="6.8" transform="rotate(-22 83 67)"/>
+      <ellipse cx="94" cy="59" rx="5.2" ry="7"/>
+      <ellipse cx="106" cy="59" rx="5.2" ry="7"/>
+      <ellipse cx="117" cy="67" rx="5.2" ry="6.8" transform="rotate(22 117 67)"/>
+    </g>
+    <rect x="22" y="112" width="156" height="4" rx="2" fill="#EAD9C8"/>
+    <g>
+      <rect x="44" y="90" width="12" height="22" rx="2" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="1.5"/>
+      <line x1="50" y1="90" x2="50" y2="86" stroke="#1A1410" stroke-width="1.2"/>
+      <path class="hue-fl" d="M50 73 C 55 80, 54 86, 50 86 C 46 86, 45 80, 50 73 z" fill="#E9A57A"/>
+      <rect x="144" y="90" width="12" height="22" rx="2" fill="#FFFFFF" stroke="#E2CDB4" stroke-width="1.5"/>
+      <line x1="150" y1="90" x2="150" y2="86" stroke="#1A1410" stroke-width="1.2"/>
+      <path class="hue-fl hue-fl2" d="M150 73 C 155 80, 154 86, 150 86 C 146 86, 145 80, 150 73 z" fill="#E9A57A"/>
+    </g>
+    <g>
+      <circle cx="72" cy="108" r="5" fill="#E9A57A"/><circle cx="72" cy="108" r="2" fill="#B5790A"/>
+      <circle cx="82" cy="110" r="4" fill="#D4612A"/>
+      <circle cx="128" cy="108" r="5" fill="#E9A57A"/><circle cx="128" cy="108" r="2" fill="#B5790A"/>
+      <circle cx="118" cy="110" r="4" fill="#D4612A"/>
+    </g>
+  </svg>`
+
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   PROYECTOS — unica fuente de verdad del listado.
+   Para agregar uno, suma un objeto a este array.
+
+   {
+     titulo:  string    obligatorio — el nombre, se ve solo en el detalle
+     pitch:   string    obligatorio — LA linea de la ficha: 8 a 10 palabras
+                        que expliquen solas de que se trata, sin jerga
+     lead:    string    opcional — primera linea del detalle
+     items:   [{ n, d, bullets[] }]   opcional — sub-productos o versiones
+     modelos: [{n,p}]   opcional — reparto de modelos, p en porcentaje
+     tech:    string[]  opcional — la tecnologia clave, 2 o 3 palabras
+     ritmo:   string    opcional — commits y dias activos. Los dias siempre
+                        salen de git; los commits tambien, salvo en Copiloto
+                        y Simulacro, que comparten repo y van prorrateados
+                        (el reparto esta en CLAUDE.md)
+     tokens:  string    opcional — estimacion, la pagina la marca como tal
+     costo:   string    opcional — los tokens valuados a precio de lista de
+                        la API. Se muestra como "Equivalente en API": es una
+                        valuacion, no lo que se pago.
+     metodo:  string    opcional — como se estimaron los tokens, si no es
+                        por horas de sesion (va en la nota de la "i")
+     nota:    string    opcional — aclaracion al pie (origen, creditos)
+     prompts: string    opcional — solo si se hizo en uno o dos prompts
+     link:    string    opcional
+     art:     clave de ART            arte generado de la ficha
+     imagen:  '/assets/lab/x.webp'        opcional — si esta, reemplaza al arte
+   }
+   ═══════════════════════════════════════════════════════════════ */
+/* Como se estiman los tokens de los proyectos de octubre y noviembre (ver
+   CLAUDE.md): commits de main por lo que consumio cada commit de GTA XI, el
+   unico proyecto de la misma epoca con el uso registrado. */
+const METODO_COMMITS = 'Los commits salen de git. El consumo por commit, de GTA XI: ' +
+  'es el único proyecto de la misma época, con las mismas herramientas, que tiene ' +
+  'el uso registrado (1.903 M de tokens y US$ 627 en 195 commits, unos 9,8 M por commit).';
+
+const PROYECTOS = [
+  {
+    titulo: 'Habita IA',
+    modelos: [{ n:'Opus 5.5', p:90 }, { n:'Sonnet 5.5', p:5 }, { n:'Haiku 5.5', p:5 }],
+    tech: ['Edición de imágenes con IA', 'Video generativo', 'Supabase'],
+    ritmo: '488 commits en 38 días activos',
+    tokens: '~4.800 M',
+    costo: '~US$ 1.600',
+    metodo: METODO_COMMITS,
+    pitch: 'Amoblás con IA las fotos de la casa que vendés.',
+    art: 'habita',
+    lead: 'Virtual staging para inmobiliarias: subís las fotos de una propiedad, o pegás el link de la publicación, y la IA la amuebla, la vacía o la convierte en video, lista para mandar por WhatsApp.',
+    items: [
+      { n: 'Una foto, muchas versiones', d: 'Ocho ambientes y diez estilos para amoblar, redecorar o vaciar sin tocar paredes, ventanas ni aberturas. Comparador antes y después, y descarga lista para publicar.' },
+      { n: 'Demos que se mandan por WhatsApp', d: 'Para cada inmobiliaria se arma una ficha con sus propias fotos ambientadas y un link único. El comprador recorre la propiedad y cambia el estilo de cada ambiente.' },
+      { n: 'Fotos que se mueven', d: 'Las fotos se convierten en recorridos y en videos verticales u horizontales, con música y la marca de la inmobiliaria.' },
+      { n: 'Y atrás, la máquina comercial', bullets: [
+        'Un panel donde cada inmobiliaria carga sus propiedades y publica su catálogo.',
+        'Créditos por foto y cobros con Mercado Pago.',
+        'Una cola de seguimiento que dice a quién escribirle hoy y qué mandarle, según lo que hizo con su demo.'
+      ]}
+    ],
+    nota: 'Hecho junto con Facundo Gregorini. Los commits, los tokens y el equivalente en API son del proyecto entero, no solo de la parte de Axel.',
+    link: 'https://www.habitaia.app/'
+  },
+  {
+    titulo: 'TurnIA Salud',
+    modelos: [{ n:'Opus 5.5', p:60 }, { n:'GPT (Codex)', p:40 }],
+    tech: ['Agentes de voz', 'WhatsApp', 'ElevenLabs'],
+    ritmo: '369 commits en 33 días activos',
+    tokens: '~3.600 M',
+    costo: '~US$ 1.200',
+    metodo: METODO_COMMITS,
+    pitch: 'Una IA atiende el teléfono del dentista y da turnos.',
+    art: 'turnia',
+    lead: 'Sofi, una recepcionista de IA que atiende el WhatsApp y el teléfono del consultorio las 24 horas: da turnos sobre la agenda real, los confirma, los mueve y les escribe a los pacientes para llenar los huecos. Ya atiende pacientes de verdad.',
+    items: [
+      { n: 'Habla como alguien de recepción', d: 'Por WhatsApp contesta en mensajes cortos, con el «escribiendo…» entre uno y otro, y entiende audios. Por teléfono es una voz que atiende, pregunta y agenda.' },
+      { n: 'Agenda en el sistema del consultorio', d: 'Se conecta con Smile Connect, el software de muchos odontólogos: lee los horarios libres, reserva y deja en la nota del turno la obra social, el plan y la ficha de salud.' },
+      { n: 'Y sale a buscar pacientes', bullets: [
+        'Lista de espera: si alguien cancela, le ofrece el lugar al siguiente.',
+        'Recordatorios, ausentes, controles atrasados y pacientes que hace mucho que no vienen.',
+        'Un panel con las charlas, los resúmenes y las tareas para el equipo.'
+      ]},
+      { n: 'Cada dentista recibe su demo', d: 'Para conseguir clientes, cada consultorio recibe un link con su propia Sofi, armada con los datos de su web, para probarla por WhatsApp o en una llamada.' }
+    ],
+    link: 'https://turniasalud.app/'
+  },
+  {
+    titulo: 'Maru Coach',
+    modelos: [{ n:'Opus 5.5', p:85 }, { n:'GPT (Codex)', p:15 }],
+    tech: ['LLM con salida estructurada', 'Extensión de Chrome', 'Voz'],
+    ritmo: '274 commits en 19 días activos',
+    tokens: '~2.700 M',
+    costo: '~US$ 900',
+    metodo: METODO_COMMITS,
+    pitch: 'Te busca trabajo y adapta tu CV a cada aviso.',
+    art: 'maru',
+    lead: 'Coach de búsqueda laboral: encuentra avisos reales donde podés trabajar desde Argentina, te dice por qué encajás y te arma el CV, la carta y la práctica de entrevista para cada uno.',
+    items: [
+      { n: 'Encontrá tu trabajo', d: 'Subís tu CV, contás qué querés hacer y en qué condiciones, y Maru te ordena búsquedas reales con los motivos, las brechas y lo que falta confirmar.' },
+      { n: 'Todo a medida del aviso', bullets: [
+        'CV optimizado para los filtros automáticos, con 24 plantillas de una columna.',
+        'Carta de presentación, asunto del mail y mensaje corto para LinkedIn.',
+        'Video de presentación con teleprompter y devolución de cada toma: ritmo, muletillas, luz y mirada.',
+        'Entrevista simulada por voz, con informe y una respuesta más fuerte para cada pregunta.'
+      ]},
+      { n: 'Una extensión de Chrome', d: 'Cargás el CV una vez y en cualquier formulario de postulación un clic completa los campos. Vos revisás y mandás.' }
+    ],
+    nota: 'Hecho junto con Facundo Gregorini. Los commits, los tokens y el equivalente en API son del proyecto entero, no solo de la parte de Axel.',
+    link: 'https://www.marucoach.com/'
+  },
+  {
+    titulo: 'Encendé una huellita',
+    modelos: [{ n:'Opus 5.5', p:100 }],
+    tech: ['Three.js', 'WebGL', 'Animación procedural'],
+    ritmo: '92 commits en 6 días',
+    tokens: '~900 M',
+    costo: '~US$ 300',
+    metodo: METODO_COMMITS,
+    pitch: 'Un jardín en 3D para recordar a tu mascota.',
+    art: 'huellita',
+    lead: 'Un jardín memorial en 3D, con estética de Día de Muertos, para encenderle una vela a la mascota que se fue. En el centro está Luca, el perro de Axel.',
+    items: [
+      { n: 'Se llega caminando', d: 'Arrancás del otro lado del río, cruzás el Puente del Arcoíris y entrás por un arco de cempasúchil. Adentro hay un muro de ventanitas, una por mascota, y una ofrenda en el medio.' },
+      { n: 'Los espíritus juegan', d: 'Cada mascota tiene su espíritu de luz: corre, se sienta, persigue la pelota que le tirás y sale a pasear con vos. También ves a los otros visitantes que están en el jardín en ese momento.' },
+      { n: 'Todo sale del código', bullets: [
+        'Ni un modelo 3D ni una textura bajada: el papel picado, las flores, las calaveritas y los 36 regalitos se arman con geometría.',
+        'La música y los sonidos se sintetizan en el navegador.',
+        'Un ascensor sube 99 pisos, hasta el cielo.'
+      ]}
+    ],
+    link: 'https://encende-una-huellita.vercel.app/'
+  },
+  {
+    titulo: 'GTA XI · Conurbano',
+    modelos: [{ n:'Opus 5.5' }, { n:'Haiku 4.5' }, { n:'GPT-6.1-Sol' }, { n:'GPT-5.6-Terra' }, { n:'GPT-6-Astra' }],
+    usoRegistrado: true,
+    fuenteUso: 'Suma de los 7 registros de Claude y Codex aportados por Axel, del 1 al 5 de octubre de 2026: 1.902.898.900 tokens y US$ 627,29 de equivalente en API. Las filas con varios modelos no desglosan su participación; por eso no se asignan porcentajes. Los volúmenes originales están redondeados.',
+    tech: ['Three.js', 'Mapa real de OSM', 'WebGL'],
+    ritmo: '195 commits en 6 días activos',
+    tokens: '1.902,9 M',
+    costo: 'US$ 627,29',
+    pitch: 'El GTA VI pero versión conurbano bonae\u00ADrense.',
+    art: 'gta',
+    lead: 'Juego de mundo abierto en el navegador, alrededor de la estación Temperley. Nada de motor ni assets comprados: las casas, los trenes y la gente se generan por código.',
+    items: [
+      { n: 'El mapa es Temperley de verdad', d: '1,2 km alrededor de la estación bajados de Overture Maps y OpenStreetMap: las calles con su nombre y su ancho, las vías, los andenes y casi 3.000 edificios con su forma real. Los negocios que existen tienen su cartel.' },
+      { n: 'Lo que pasa en la calle', bullets: [
+        'Trapitos que te cobran por dejar el auto, y te lo rayan si no pagás.',
+        'Motochorros que te piden el celular: se lo das, te resistís o salís corriendo.',
+        'Cortes de calle con gomas quemándose y marchas que traban el tránsito.',
+        'Los trenes del Roca pasan de verdad, con barrera y campana. Si te agarra, perdiste.'
+      ]},
+      { n: 'Corre en el celular', d: 'Se instala como app en iPhone y Android con service worker, y arranca en calidad baja si detecta un teléfono. La rueda del mouse acerca y aleja la cámara.' }
+    ],
+    nota: 'Juego propio en la rama main de axellaban/GTA, iniciado desde cero. Commits y días activos verificados al 06/10/2026; uso de Claude y Codex registrado del 01 al 05/10.',
+    link: 'https://gta-6-conurba.vercel.app/'
+  },
+  {
+    titulo: 'Almost Real Street Fighter',
+    tech: ['Computer Vision', 'MediaPipe Pose', 'Canvas 2D'],
+    pitch: 'Peleás contra Ryu moviendo el cuerpo frente a la cámara.',
+    art: 'fighter',
+    lead: 'Te parás de costado frente a la webcam y peleás contra Ryu con piñas, patadas y bloqueos de verdad. La cámara te lee el cuerpo y Ryu aparece dibujado al lado tuyo, escalado a tu altura.',
+    items: [
+      { n: 'Cómo te lee', d: 'MediaPipe Pose sigue los puntos del cuerpo en el navegador. Las piñas salen de la velocidad de la muñeca, las patadas del tobillo que levantás, y el bloqueo de cruzar los brazos.' },
+      { n: 'De dónde sale', d: 'Lo construyó Aviva Miraguttman en el hackathon de Anthropic por el lanzamiento de Claude Fable 5.1: una hora de trabajo, US$ 25 de tokens, y lo ganó. Cada round queda registrado cuadro por cuadro, y lo balanceó con esos registros a lo largo de diez rondas.' }
+    ],
+    nota: 'No es un proyecto propio: es un fork de avivamiraguttman/almost-real-street-fighter. Lo de Axel son 2 commits (20 líneas de configuración) para que deployara en Vercel. Está acá porque vale la pena jugarlo, con el crédito donde corresponde. Los sprites de Ryu son de Capcom.',
+    link: 'https://almost-real-street-fighter.vercel.app/'
+  },
+  {
+    titulo: 'Copiloto de Entrevistas',
+    modelos: [{ n:'Opus 5', p:50 }, { n:'Sonnet 5', p:35 }, { n:'Fable 5.1', p:15 }],
+    tech: ['Transcripción en vivo', 'Streaming LLM'],
+    ritmo: '171 commits en 20 días',
+    tokens: '~380 M',
+    costo: '~US$ 380',
+    familia: 'Universo Loro',
+    pitch: 'Te sopla qué responder mientras te hacen una entrevista.',
+    art: 'copiloto',
+    lead: 'Asistente de respuestas en tiempo real para entrevistas, discovery calls y reuniones: escucha lo que te preguntan y te tira la respuesta en pantalla, anclada a tu perfil.',
+    items: [
+      { n: 'Cómo funciona', bullets: [
+        'Transcripción en streaming con Deepgram Nova-2 en español, por WebSocket directo desde el navegador.',
+        'Corta por fin de frase y Gemini escribe la respuesta en bullets, mientras la llamada sigue.',
+        'De que termina la pregunta a que arranca la respuesta: entre 1,2 y 1,5 segundos.'
+      ]},
+      { n: 'Dos modos de escuchar', d: 'El micrófono del celular apoyado al lado de la notebook, o el audio directo de la pestaña de Meet o Zoom. Mobile-first, con wake lock para que no se apague la pantalla.' },
+      { n: 'Las claves no viajan', d: 'La API key de Deepgram nunca llega al navegador: el server emite un token efímero de 60 segundos. La de Gemini vive solo del lado del servidor.' }
+    ],
+    link: 'https://loreado.vercel.app/copiloto'
+  },
+  {
+    titulo: 'Simulacro de Entrevistas',
+    modelos: [{ n:'Opus 5', p:60 }, { n:'Sonnet 5', p:40 }],
+    tech: ['Transcripción en vivo', 'Voz sintética', 'Visión'],
+    ritmo: '137 commits en 12 días',
+    tokens: '~300 M',
+    costo: '~US$ 300',
+    familia: 'Universo Loro',
+    pitch: 'Practicás una entrevista con una IA y te corrige después.',
+    art: 'simulacro',
+    lead: 'Entrevista simulada con un entrevistador de IA que te ve, te escucha y te aprieta. Al final te arma el informe.',
+    items: [
+      { n: 'El entrevistador', d: 'Le pasás la empresa, el puesto, tu CV y el tipo de entrevista (técnica, comportamiento, HR o general). Pregunta de a una, y si la respuesta sale vaga no la deja pasar: pide el ejemplo concreto, el número, qué habrías hecho distinto.' },
+      { n: 'El informe', bullets: [
+        'Puntaje de 0 a 100, nivel y veredicto: si en esa entrevista avanzabas de ronda o no.',
+        'Cinco indicadores: claridad, estructura, fit con el puesto, confianza y comunicación.',
+        'Pregunta por pregunta, qué faltó y una respuesta ideal escrita en primera persona con tu perfil real, lista para decir en voz alta.',
+        'Como es hablada, también mide la entrega: muletillas, divagues y respuestas que se cortan.'
+      ]}
+    ],
+    link: 'https://loreado.vercel.app/mock'
+  },
+  {
+    titulo: 'Envía un Lorito',
+    modelos: [{ n:'Opus 5', p:50 }, { n:'Sonnet 5', p:35 }, { n:'Fable 5.1', p:15 }],
+    tech: ['Geolocalización', 'Mapas', 'Notificaciones push'],
+    ritmo: '84 commits en 10 días',
+    tokens: '~240 M',
+    costo: '~US$ 240',
+    familia: 'Universo Loro',
+    pitch: 'Mandás un mensaje y un pájaro lo lleva volando, lento.',
+    art: 'lorito',
+    lead: 'El ave despega desde tu ubicación real y hasta que no aterriza en el nido de la otra persona, el mensaje no existe del otro lado.',
+    items: [
+      { n: 'Seis aves, un canje', d: 'Cuanto más rápido vuela, menos le entra en la cabeza. El perico hace 90 km/h pero solo 120 caracteres; el guacamayo, 25 km/h y 2000. Elegir el ave es parte del mensaje.' },
+      { n: 'Tarda en serio', d: 'Cruzar la ciudad son entre 5 y 21 minutos. Buenos Aires a Montevideo, entre 2 y 8 horas. A Dublín, entre 5 y 18 días. Esa es la idea.' },
+      { n: 'Y no siempre llega lo que escribiste', bullets: [
+        'La cotorra va repitiendo el mensaje en voz alta todo el viaje y se le mezcla: teléfono descompuesto con alas.',
+        'El perico se enamora a mitad de camino, se queda dando vueltas y llega tarde, con el mensaje retocado por ella, firma incluida.',
+        'La paloma explota en confeti. El cuervo apaga la pantalla y le tira plumas encima.',
+        'El 0,2% de los loros no llega nunca. Es poco. No es cero.'
+      ]}
+    ],
+    link: 'https://enviaunlorito.vercel.app/'
+  },
+  {
+    titulo: 'Loro Run',
+    modelos: [{ n:'GPT-6-Astra', p:100 }],
+    tech: ['Computer Vision', 'Pose estimation', '3D en el navegador'],
+    ritmo: '4 commits en 2 días',
+    tokens: '~11 M',
+    prompts: '1',
+    familia: 'Universo Loro',
+    pitch: 'Jugás moviendo el cuerpo: la cámara te lee los movi\u00ADmientos.',
+    art: 'fitness',
+    lead: 'Runner en primera persona: la carrera avanza sola y vos seguís al guacamayo por el templo de las alas moviendo el cuerpo.',
+    items: [
+      { n: 'Cuatro gestos', d: 'Izquierda, derecha, agacharse y salto, leídos de la cámara. Modo sin impacto: levantar una rodilla reemplaza el salto.' },
+      { n: 'Se calibra antes de arrancar', d: 'Un asistente chequea que estés entero en el encuadre, la altura, el centro y que estés quieto. Las alas se anclan a tus hombros y van ganando color con cada repetición confirmada.' },
+      { n: 'Todo corre en tu máquina', d: 'MediaPipe Pose Landmarker con 33 puntos, en el navegador con WASM y GPU. El video de la cámara no se graba ni sale para ningún servidor.' }
+    ],
+    link: 'https://el-loro-corre.vercel.app/'
+  },
+  {
+    titulo: 'Dashboard eCommerce Day 2026',
+    modelos: [{ n:'Opus 5', p:60 }, { n:'Sonnet 5', p:40 }],
+    tech: ['Transcripción en vivo', 'Tiempo real', 'Fact checking'],
+    ritmo: '67 commits en 13 días',
+    tokens: '~200 M',
+    costo: '~US$ 200',
+    pitch: 'Una IA escucha a quien presenta y lo puntúa.',
+    art: 'eday',
+    items: [
+      { n: 'Human Judge', d: 'Los jurados puntuaban a cada equipo por criterio de cada competición en un formulario, y eso se reflejaba en el tablero: indicadores, radar chart y podio. 🏎️🏆' },
+      { n: 'AI Judge', bullets: [
+        'Transcript en tiempo real, con menos de 1 segundo de latencia.',
+        'Fact checking en vivo, con heatmap sobre el transcript: datos fundados, de dudosa procedencia y muy subjetivados.',
+        'Indicadores y radar chart moviéndose a medida que se desarrollaba el pitch.',
+        'Preguntas idóneas generadas en tiempo real para hacerle al presentador.',
+        'Al terminar cada pitch, la ficha completa: puntaje, fortalezas, debilidades y veredicto.'
+      ]}
+    ],
+    link: 'https://eday-2026-argentina-demo-day.vercel.app/ai-unified-commerce'
+  },
+  {
+    titulo: 'Arquitectura Transformer',
+    modelos: [{ n:'GPT-6-Astra', p:100 }],
+    tech: ['3D / WebGL', 'Blender'],
+    ritmo: '7 commits en 1 día',
+    tokens: '~17 M',
+    nota: 'Fork del proyecto de Peter Gostev, construido con GPT-6-Astra en Codex — esa sesión registró 83,7 M de tokens medidos hasta publicarse. Lo de acá encima es la traducción al español, la narración y una página de diagnóstico.',
+    pitch: 'En 3D: cómo cambió la IA por dentro desde 2018.',
+    art: 'astra',
+    lead: 'Render 3D que compara el paper de DeepSeek v4.1 Flash con el modelo origen de los transformers de 2018.',
+    link: 'https://transformer-architecture.vercel.app/'
+  }
+];
+
+/* ── Render ──────────────────────────────────────────────────── */
+const esc = (v) => String(v == null ? '' : v)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+const urlLabel = (u) => esc(String(u).replace(/^https?:\/\//, '').replace(/\/$/, ''));
+
+function itemHTML(it){
+  const bullets = (it.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('');
+  return '<li>' +
+    (it.n ? '<span class="n">' + esc(it.n) + '</span>' : '') +
+    (it.d ? '<span class="d">' + esc(it.d) + '</span>' : '') +
+    (bullets ? '<ul class="bullets">' + bullets + '</ul>' : '') +
+  '</li>';
+}
+
+function cardHTML(p, i){
+  const art = p.imagen
+    ? '<img src="' + esc(p.imagen) + '" alt="" loading="lazy">'
+    : (ART[p.art] || '');
+
+  return '<article class="card">' +
+    '<button class="face" type="button" aria-expanded="false" aria-controls="ov" data-i="' + i + '">' +
+      '<span class="art">' +
+        '<span class="art-inner">' + art + '</span>' +
+        '<span class="plus" aria-hidden="true">+</span>' +
+      '</span>' +
+      '<span class="body"><span class="pitch">' + esc(p.pitch) + '</span></span>' +
+    '</button>' +
+  '</article>';
+}
+
+/* Ficha tecnica del detalle: con que se construyo, con que esta hecho y
+   cuanto costo. Los tres son aproximados y la pagina lo dice: el reparto
+   de modelos es de memoria de Axel y los tokens salen del tamano del
+   repo por un multiplicador segun como se construyo. */
+const MODELO_COLORES = ['#D4612A', '#E9A57A', '#F0CDB0'];
+
+function barraModelos(modelos, registrado){
+  const conReparto = modelos.every(m => Number.isFinite(m.p));
+  const barra = modelos.map((m, k) =>
+    '<i style="width:' + m.p + '%;background:' + MODELO_COLORES[k % 3] + '"></i>'
+  ).join('');
+  const leyenda = modelos.map((m, k) =>
+    '<span><em style="background:' + MODELO_COLORES[k % 3] + '"></em>' +
+    '<b>' + esc(m.n) + '</b>' + (conReparto ? ' ' + m.p + '%' : '') + '</span>'
+  ).join('');
+  return '<div class="tech-modelos">' +
+    '<span class="tech-l">Modelos <span class="mt-aprox">' + (registrado ? 'registrados' : 'aprox.') + '</span></span>' +
+    (conReparto ? '<span class="mbar">' + barra + '</span>' : '') +
+    '<span class="mleg">' + leyenda + '</span>' +
+  '</div>';
+}
+
+function fichaTecnica(p){
+  /* De lo medido a lo estimado. La credibilidad se gana en ese orden:
+     primero lo que sale de git, despues lo que se infiere de eso. */
+  const celdas = [];
+  if(p.tech && p.tech.length) celdas.push({ l:'Tecnología', v:p.tech.join(' · ') });
+  if(p.ritmo) celdas.push({ l:'Ritmo', v:p.ritmo });
+  if(p.prompts) celdas.push({ l:'Prompts', v:p.prompts });
+  if(p.tokens) celdas.push({
+    l:'Tokens <span class="mt-aprox">' + (p.usoRegistrado ? 'registrados' : 'estimados') + '</span>' +
+      '<button class="info" type="button" aria-expanded="false" aria-controls="bench"' +
+      ' aria-label="De dónde sale este número">i</button>', v:p.tokens });
+  if(p.costo) celdas.push({ l:'Equivalente <span class="mt-aprox">en API</span>', v:p.costo });
+
+  const modelos = (p.modelos && p.modelos.length) ? barraModelos(p.modelos, p.usoRegistrado) : '';
+  const fila = celdas.length
+    ? '<div class="tech-row">' + celdas.map(c =>
+        '<span class="tech-cel"><span class="tech-l">' + c.l + '</span>' +
+        '<span class="tech-v">' + esc(c.v) + '</span></span>').join('') + '</div>'
+    : '';
+  const nota = p.nota ? '<p class="tech-nota">' + esc(p.nota) + '</p>' : '';
+
+  /* La referencia publica contra la que se contrasta la estimacion. Sale de
+     la "i" de la celda de Tokens; se explica en CLAUDE.md. */
+  const bench = p.tokens
+    ? '<div class="bench" id="bench" role="note" hidden>' +
+        (p.fuenteUso ? '<span><span class="bl">Fuente del registro</span>' + esc(p.fuenteUso) + '</span>' :
+        '<span><span class="bl">Cómo se estima</span>' +
+        (p.metodo ? esc(p.metodo) :
+        'Las horas de trabajo salen de los timestamps de git. La tasa de consumo, ' +
+        'del panel de uso de Claude Code.') + '</span>' +
+        '<span><span class="bl">Para comparar</span>' +
+        'El caso público más citado de 2026: un desarrollador midió ' +
+        '<b>10.000 M de tokens en 8 meses</b> — US$ 15.000 a precio de API, ' +
+        'US$ 800 pagados con suscripción. Son ~1.250 M por mes; el proyecto ' +
+        'Copiloto de Entrevistas se estima en 380 M.</span>') +
+      '</div>'
+    : '';
+
+  return (modelos || fila || nota) ? '<div class="tech">' + bench + modelos + fila + nota + '</div>' : '';
+}
+
+function overlayHTML(p, i){
+  const art = p.imagen
+    ? '<img src="' + esc(p.imagen) + '" alt="">'
+    : (ART[p.art] || '');
+  const items = (p.items || []).map(itemHTML).join('');
+
+  return '<div class="ov-art">' + art + '</div>' +
+    '<div class="ov-body">' +
+      '<div class="ov-head">' +
+        '<div>' +
+          '<span class="meta ov-meta">' +
+            '<span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
+            (p.familia ? '<span class="familia">' + esc(p.familia) + '</span>' : '') +
+          '</span>' +
+          '<h3>' + esc(p.titulo) + '</h3>' +
+        '</div>' +
+        '<button class="close" type="button" aria-label="Cerrar detalle">&#10005;</button>' +
+      '</div>' +
+      (p.lead ? '<p class="lead">' + esc(p.lead) + '</p>' : '') +
+      (items ? '<ul class="items">' + items + '</ul>' : '') +
+      '<div class="ov-foot">' +
+        fichaTecnica(p) +
+        (p.link
+          ? '<a class="visit" href="' + esc(p.link) + '" target="_blank" rel="noopener">' +
+            urlLabel(p.link) + '<span class="ar" aria-hidden="true">&#8599;</span></a>'
+          : '') +
+      '</div>' +
+    '</div>';
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EL MEME — el gif del laboratorio de Dexter.
+   Dos formas de ponerlo, cualquiera de las dos sirve:
+
+   1. Dejar el archivo en el repo:  assets/loquesea.gif
+   2. Pegar acá la URL directa del gif (Giphy, Tenor, donde sea).
+      Tiene que terminar en .gif y ser el archivo, no la pagina:
+      'https://media.giphy.com/media/xxxxx/giphy.gif'
+
+   Si no carga ninguna de las dos, la ficha muestra el dibujo de
+   matraces y la pagina no se ve rota.
+   ═══════════════════════════════════════════════════════════════ */
+const MEME_SRC = '/assets/lab/exploding-chemicals-dexter.gif';
+
+(function(){
+  const fig = document.getElementById('meme');
+  const img = document.getElementById('memeImg');
+  if(!fig || !img) return;
+  const fallback = () => fig.classList.add('is-fb');
+  img.addEventListener('error', fallback);
+  if(MEME_SRC && img.getAttribute('src') !== MEME_SRC) img.src = MEME_SRC;
+  if(img.complete && img.naturalWidth === 0) fallback();
+})();
+
+const grid = document.getElementById('grid');
+grid.innerHTML = PROYECTOS.map(cardHTML).join('');
+
+const backdrop = document.createElement('div');
+backdrop.className = 'backdrop';
+document.body.appendChild(backdrop);
+
+const overlay = document.createElement('div');
+overlay.className = 'overlay';
+overlay.id = 'ov';
+overlay.setAttribute('role', 'dialog');
+overlay.setAttribute('aria-modal', 'true');
+overlay.setAttribute('aria-hidden', 'true');
+document.body.appendChild(overlay);
+
+/* ── Abrir / cerrar el detalle ───────────────────────────────── */
+let abierta = -1;
+
+/* Si el detalle no entra en el panel, baja --so hasta que entre.
+   Nunca aparece scroll: escala, no recorta. */
+function fitOverlay(){
+  const bodyEl = overlay.querySelector('.ov-body');
+  if(!bodyEl) return;
+  const entra = () => bodyEl.scrollHeight <= bodyEl.clientHeight + 1;
+  overlay.style.setProperty('--so', '1');
+  if(entra()) return;
+  let lo = 0.5, hi = 1, best = 0.5;
+  for(let k = 0; k < 12; k++){
+    const mid = (lo + hi) / 2;
+    overlay.style.setProperty('--so', mid.toFixed(4));
+    if(entra()){ best = mid; lo = mid; } else { hi = mid; }
+  }
+  overlay.style.setProperty('--so', best.toFixed(4));
+}
+
+/* El detalle entra en el historial. En mobile ocupa toda la pantalla y el
+   gesto natural para volver es el boton atras del navegador: sin esto te
+   sacaba del sitio en vez de cerrar la ficha. De paso cada proyecto queda
+   con su propia URL, asi se puede compartir el link a uno solo. */
+const slug = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+let enHistorial = false;
+
+function abrirUI(i){
+  const p = PROYECTOS[i];
+  overlay.innerHTML = overlayHTML(p, i);
+  overlay.classList.add('is-on');
+  backdrop.classList.add('is-on');
+  overlay.setAttribute('aria-hidden', 'false');
+  grid.querySelectorAll('.face').forEach((f, k) => f.setAttribute('aria-expanded', String(k === i)));
+  abierta = i;
+  screenEl.setAttribute('inert', '');
+  screenEl.setAttribute('aria-hidden', 'true');
+  fitOverlay();
+  const c = overlay.querySelector('.close');
+  if(c) c.focus();
+}
+
+function cerrarUI(){
+  if(abierta < 0) return;
+  overlay.classList.remove('is-on');
+  backdrop.classList.remove('is-on');
+  overlay.setAttribute('aria-hidden', 'true');
+  screenEl.removeAttribute('inert');
+  screenEl.removeAttribute('aria-hidden');
+  const face = grid.querySelectorAll('.face')[abierta];
+  grid.querySelectorAll('.face').forEach(f => f.setAttribute('aria-expanded', 'false'));
+  abierta = -1;
+  if(face) face.focus();
+}
+
+function abrir(i){
+  const p = PROYECTOS[i];
+  if(!p) return;
+  /* Cambiar de ficha con una ya abierta reemplaza la entrada, no apila otra:
+     si no, atras te haria recorrer todas las que miraste. */
+  const url = '#' + slug(p.titulo);
+  try{
+    if(enHistorial) history.replaceState({ lab: i }, '', url);
+    else { history.pushState({ lab: i }, '', url); enHistorial = true; }
+  }catch(e){ /* file:// y casos raros: sigue andando sin historial */ }
+  abrirUI(i);
+  trackApertura(p, 'ficha');
+}
+
+/* Una sola puerta para el evento, porque hay dos formas de abrir un detalle:
+   clickeando la ficha y entrando por el link directo del proyecto. La segunda
+   no pasaba por aca y no se registraba ninguna — que son justamente las que
+   llegan de compartir el link. `origen` distingue una de otra. */
+function trackApertura(p, origen){
+  if(window.gtag) gtag('event', 'lab_proyecto_abierto', { proyecto: p.titulo, origen: origen });
+}
+
+function cerrar(){
+  if(abierta < 0) return;
+  if(enHistorial){
+    enHistorial = false;
+    history.back();   // el popstate hace el cierre visual
+    return;
+  }
+  cerrarUI();
+}
+
+window.addEventListener('popstate', (e) => {
+  const i = e.state && typeof e.state.lab === 'number' ? e.state.lab : -1;
+  if(i >= 0 && PROYECTOS[i]){
+    /* Volvio con "adelante" a una ficha */
+    enHistorial = true;
+    abrirUI(i);
+  } else {
+    enHistorial = false;
+    cerrarUI();
+  }
+});
+
+/* La nota del benchmark. Se cierra tocando afuera, con la "i" de nuevo o con
+   Escape — y Escape la cierra a ella primero, no al detalle entero. */
+function cerrarBench(){
+  const b = overlay.querySelector('.bench'), i = overlay.querySelector('.info');
+  if(!b || b.hidden) return false;
+  b.hidden = true;
+  if(i) i.setAttribute('aria-expanded', 'false');
+  return true;
+}
+
+overlay.addEventListener('click', (e) => {
+  if(e.target.closest('.close')){ cerrar(); return; }
+  const i = e.target.closest('.info');
+  if(i){
+    const b = overlay.querySelector('.bench');
+    if(!b) return;
+    const abrir = b.hidden;
+    b.hidden = !abrir;
+    i.setAttribute('aria-expanded', String(abrir));
+    return;
+  }
+  if(!e.target.closest('.bench')) cerrarBench();
+});
+
+grid.addEventListener('click', (e) => {
+  const face = e.target.closest('.face');
+  if(!face) return;
+  const i = Number(face.dataset.i);
+  if(i === abierta) cerrar(); else abrir(i);
+});
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape'){ if(!cerrarBench()) cerrar(); return; }
+  /* Con el detalle abierto el Tab se escapaba al fondo, que esta tapado:
+     dos tabs y estabas navegando fichas invisibles. Lo devuelve al modal. */
+  if(e.key !== 'Tab' || abierta < 0) return;
+  const f = [...overlay.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetParent !== null || el === document.activeElement);
+  if(!f.length) return;
+  const primero = f[0], ultimo = f[f.length - 1];
+  const a = document.activeElement;
+  if(e.shiftKey && (a === primero || !overlay.contains(a))){ e.preventDefault(); ultimo.focus(); }
+  else if(!e.shiftKey && (a === ultimo || !overlay.contains(a))){ e.preventDefault(); primero.focus(); }
+});
+document.addEventListener('click', (e) => {
+  if(abierta >= 0 && !e.target.closest('#ov') && !e.target.closest('.face')) cerrar();
+});
+
+/* ── Que entre todo en una pantalla ──────────────────────────────
+   Todo el layout esta en em sobre el font-size de .screen, asi que
+   alcanza con bajar --s para que la pagina entera escale. */
+const screenEl = document.querySelector('.screen');
+const innerEl  = document.querySelector('.inner');
+const setS = (v) => document.documentElement.style.setProperty('--s', String(v));
+
+function alto(){
+  const cs = getComputedStyle(screenEl);
+  return innerEl.getBoundingClientRect().height
+       + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+}
+
+/* Piso de legibilidad, no de geometria. Con 0.45 el fit siempre "entraba",
+   pero a 8 fichas en un 375x667 el pitch terminaba en 5px: ilegible. Por
+   debajo de esto se prefiere scrollear, que es lo que manda la regla de
+   CLAUDE.md — cortar o achicar el contenido es peor que scrollear. */
+const S_MIN = 0.62;
+
+function fit(){
+  setS(1);
+  screenEl.style.overflowY = 'hidden';
+  if(alto() <= screenEl.clientHeight) return;
+
+  let lo = S_MIN, hi = 1, best = S_MIN;
+  for(let i = 0; i < 14; i++){
+    const mid = (lo + hi) / 2;
+    setS(mid.toFixed(4));
+    if(alto() <= screenEl.clientHeight){ best = mid; lo = mid; } else { hi = mid; }
+  }
+  setS(best.toFixed(4));
+
+  /* Si ni al piso de escala entra (una pantalla rarisima, o muchos
+     proyectos), que scrollee. Cortar contenido siempre es peor. */
+  if(alto() > screenEl.clientHeight + 1) screenEl.style.overflowY = 'auto';
+}
+
+/* ── Subrayado y resaltado del H1 ────────────────────────────────
+   Portado del hero de a13i-accelerator, que no usa rough-notation sino
+   roughjs directo: el subrayado son dos pasadas de linea (ida y vuelta)
+   y el resaltado es UNA linea del grosor del renglon, en naranja al 22%,
+   dibujada detras del texto. Se marcan con data-hl en el HTML.
+   Si el CDN no carga, no pasa nada: el texto queda legible igual. */
+const NS = 'http://www.w3.org/2000/svg';
+
+function hlSvg(el){
+  if(el.__hlsvg) return el.__hlsvg;
+  const svg = document.createElementNS(NS, 'svg');
+  Object.assign(svg.style, {
+    position:'absolute', top:'0', left:'0', width:'100px', height:'100px',
+    overflow:'visible', pointerEvents:'none'
+  });
+  el.style.display = 'inline';
+  if(el.getAttribute('data-hl') === 'highlight'){
+    /* antes del span, asi el trazo queda debajo del texto */
+    const pos = getComputedStyle(el).position;
+    if(!pos || pos === 'static') el.style.position = 'relative';
+    el.insertAdjacentElement('beforebegin', svg);
+  } else {
+    el.insertAdjacentElement('afterend', svg);
+  }
+  el.__hlsvg = svg;
+  return svg;
+}
+
+function hlDrawOne(el){
+  const svg = el.__hlsvg;
+  if(!svg || !window.rough) return;
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const rc    = rough.svg(svg);
+  const base  = svg.getBoundingClientRect();
+  const tipo  = el.getAttribute('data-hl');
+  const color = el.getAttribute('data-hl-color') || '#D4612A';
+  const fs    = parseFloat(getComputedStyle(el).fontSize) || 24;
+  const rects = el.getClientRects();
+
+  for(let i = 0; i < rects.length; i++){
+    const r = rects[i];
+    if(r.width < 2) continue;
+    const x = r.left - base.left, w = r.width;
+
+    if(tipo === 'highlight'){
+      const ym = (r.top - base.top) + r.height / 2;
+      svg.appendChild(rc.line(x - 2, ym, x + w + 2, ym, {
+        stroke:color, strokeWidth:r.height * 0.88,
+        roughness:2.4, bowing:0.5, disableMultiStroke:true
+      }));
+    } else {
+      /* El trazo va en la zona del descendente, no al pie de la caja del
+         span: con line-height ajustado esa caja ya invade la linea de
+         abajo y el subrayado terminaba encima del texto siguiente.
+         El grosor y el temblor acompanian al tamano de letra: los valores
+         fijos de accelerator son para un titulo de 50px y a los 23px de
+         mobile quedan gruesos y se van de linea. */
+      const y   = (r.top - base.top) + r.height * 0.87;
+      const sw  = Math.max(1.5, Math.min(2.5, fs / 15));
+      const bow = fs < 28 ? 0.7 : 1.2;
+      const o   = { stroke:color, strokeWidth:sw, roughness:1.3, bowing:bow, disableMultiStroke:true };
+      svg.appendChild(rc.line(x, y, x + w, y, o));
+      svg.appendChild(rc.line(x + w, y, x, y, o));
+    }
+  }
+}
+
+function hlSetup(){
+  if(!window.rough) return;
+  document.querySelectorAll('[data-hl]').forEach(el => { hlSvg(el); hlDrawOne(el); });
+}
+
+function hlDraw(){
+  document.querySelectorAll('[data-hl]').forEach(el => { if(el.__hlsvg) hlDrawOne(el); });
+}
+
+let raf;
+function relayout(){
+  if(raf) cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => { fit(); hlDraw(); if(abierta >= 0) fitOverlay(); });
+}
+
+function boot(){
+  fit();
+  hlSetup();
+  /* Si el link venia apuntando a un proyecto, se abre solo */
+  const h = decodeURIComponent((location.hash || '').slice(1));
+  if(h){
+    const i = PROYECTOS.findIndex(p => slug(p.titulo) === h);
+    if(i >= 0){
+      /* Entrando por link, replaceState solo no alcanza: no deja entrada a la
+         cual volver, y la X terminaba sacandote del sitio. Se arma el par
+         base -> detalle, asi cerrar vuelve al lab y no al sitio anterior. */
+      try{
+        history.replaceState(null, '', location.pathname + location.search);
+        history.pushState({ lab: i }, '', '#' + h);
+        enHistorial = true;
+      }catch(e){ enHistorial = false; }
+      abrirUI(i);
+      trackApertura(PROYECTOS[i], 'link');
+    }
+  }
+}
+
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve())
+  .then(() => setTimeout(boot, 30));
+window.addEventListener('load', relayout);
+window.addEventListener('resize', relayout, { passive:true });
+</script>
+
+</body>
+</html>

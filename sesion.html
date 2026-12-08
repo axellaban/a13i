@@ -15,16 +15,16 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A13I — Implementación de IA para operaciones de eCommerce</title>
-<meta name="description" content="Casos reales de automatización con IA en operaciones de eCommerce. Sesión de Mapeo Operativo con Axel Laban Arzubi. Cupo: 4 operaciones por mes.">
-<meta property="og:title" content="A13I — Implementación de IA para operaciones de eCommerce">
-<meta property="og:description" content="Casos reales de automatización con IA en operaciones de eCommerce. Sesión de Mapeo Operativo con Axel Laban Arzubi. Cupo: 4 operaciones por mes.">
+<title>A13I — Implementación de IA para negocios y operaciones</title>
+<meta name="description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13I. Cupo: 4 operaciones por mes.">
+<meta property="og:title" content="A13I — Implementación de IA para negocios y operaciones">
+<meta property="og:description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13I. Cupo: 4 operaciones por mes.">
 <meta property="og:image" content="/assets/og-image.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -100,38 +100,91 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
   @keyframes shimmer { 0%{background-position:0% 50%;} 100%{background-position:200% 50%;} }
 
-  /* ── TOPBAR / LOGO (alineado a a13i-accelerator) ── */
+  /* ── TOPBAR UNIFICADA (alineada a todo el sitio A13I) ── */
   .topbar {
-    position: sticky; top: 0; z-index: 50;
+    position: sticky; top: 0; z-index: 60;
     background: rgba(254, 251, 242, 0.96);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
     height: 60px;
+  }
+  .topbar-in {
+    max-width: 1200px; height: 100%; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 32px;
+    gap: 20px; padding: 0 32px; position: relative;
   }
   .logo {
-    display: flex; align-items: center; gap: 8px;
-    text-decoration: none; user-select: none;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700; font-size: 21px;
+    letter-spacing: -0.02em; line-height: 1;
+    color: #111111; white-space: nowrap;
+    display: inline-block; text-decoration: none; user-select: none; flex-shrink: 0;
   }
-  .logo-mark {
-    font-family: 'Inter', sans-serif;
-    font-weight: 800; font-size: 19px;
-    letter-spacing: -0.01em; color: var(--text);
+  .logo .o { color: #D44B2A; }
+  .logo .it { font-style: italic; font-size: 0.92em; }
+  .topnav { display: flex; align-items: center; gap: 24px; }
+  .topnav a {
+    font-size: 13.5px; font-weight: 500; color: var(--muted);
+    text-decoration: none; position: relative; padding: 6px 0;
+    transition: color 0.18s;
   }
-  .logo-mark .num { color: var(--accent); }
-  .logo-mark .cursor { color: var(--accent); }
-  .logo-dot {
-    width: 4px; height: 4px; border-radius: 50%;
-    background: var(--accent); flex-shrink: 0;
+  .topnav a:hover, .topnav a.active { color: var(--text); }
+  .topnav a.active { font-weight: 700; }
+  .topnav a.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 2px; border-radius: 2px; background: var(--accent);
   }
-  .logo-sub {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; font-weight: 700;
-    letter-spacing: 0.22em; color: var(--dim);
+  .topnav .nav-cta-mobile { display: none; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 7px 7px 14px; border-radius: 9px;
+    background: #2E1A0E; color: #FFFFFF;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(20,12,6,0.18);
+    transition: background 0.18s, transform 0.15s;
   }
-  .topbar-right { display: flex; align-items: center; gap: 8px; }
-  @media(max-width:600px) { .topbar { padding: 0 20px; } }
+  .nav-cta:hover { background: #3e2515; transform: translateY(-1px); }
+  .nav-cta-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--accent-2); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+  }
+  .menu-btn {
+    display: none; flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 38px; height: 38px; border-radius: 8px;
+    background: none; border: 1px solid var(--border); cursor: pointer; color: var(--text);
+  }
+  .menu-btn span {
+    display: block; width: 18px; height: 1.5px; background: currentColor;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+  @media (max-width: 900px) {
+    .topbar-in { padding: 0 20px; }
+    .nav-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .topnav {
+      position: absolute; top: 60px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 20px 18px; display: none;
+      box-shadow: 0 16px 36px rgba(26, 20, 16, 0.12);
+    }
+    .topnav.open { display: flex; }
+    .topnav a { padding: 13px 4px; font-size: 15px; color: var(--text); border-top: 1px solid var(--border); }
+    .topnav a:first-child { border-top: none; }
+    .topnav a.active { color: var(--accent); }
+    .topnav a.active::after { display: none; }
+    .topnav .nav-cta-mobile {
+      display: block; margin-top: 10px; text-align: center;
+      background: var(--accent); color: #fff; border-radius: 10px;
+      padding: 13px 16px; font-weight: 700; border-top: none;
+    }
+  }
 
   /* ── MAIN WRAP ── */
   .wrap {
@@ -293,29 +346,49 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     animation: border-beam-rotate 3.5s linear infinite;
   }
 
-  /* ── ABOUT / CRED ── */
+  /* ── ABOUT / CRED (ubicado al cierre de la página) ── */
+  .founder-footer {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .founder-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 16px;
+  }
   .about-card {
     display: flex; align-items: center; gap: 16px;
-    margin: 36px 0 0; max-width: 480px;
+    margin: 0; max-width: 100%;
     text-align: left;
   }
   .about-av {
-    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
     overflow: hidden; border: 2px solid var(--border-2);
     background: var(--ui-2);
   }
   .about-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .about-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
-  .about-bio  { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .about-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+  .about-bio  { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
   .cred-block {
     background: var(--card-2); border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     border-radius: 0 12px 12px 0;
-    padding: 16px 20px; margin: 14px 0 0; max-width: 480px;
+    padding: 18px 22px; margin: 16px 0 0; max-width: 100%;
     text-align: left;
   }
-  .cred-text { font-size: 13px; color: var(--muted); line-height: 1.75; }
+  .cred-text { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
   .cred-text strong { color: var(--text); font-weight: 600; }
+  .cred-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 12px;
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(212, 97, 42, 0.35);
+    padding-bottom: 1px; transition: border-color 0.18s;
+  }
+  .cred-link:hover { border-color: var(--accent); }
 
 
   /* ── STATS BAR ── */
@@ -341,17 +414,18 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     margin-bottom: 12px;
   }
   .stats-bar .stat-num {
-    font-size: clamp(22px, 4vw, 32px);
-    font-weight: 900; letter-spacing: -0.02em;
+    font-size: clamp(20px, 3.4vw, 29px);
+    font-weight: 900; letter-spacing: -0.025em;
     background: linear-gradient(135deg, #ffffff 40%, #ffa47a 100%);
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
-    line-height: 1;
+    line-height: 1.05;
     margin-bottom: 8px;
+    white-space: nowrap;
   }
   .stats-bar .stat-label {
-    font-size: 12px; color: rgba(255,255,255,0.62);
-    line-height: 1.4;
+    font-size: 12px; color: rgba(255,255,255,0.68);
+    line-height: 1.45;
   }
 
   @media(max-width:600px){
@@ -744,15 +818,26 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   /* ── FOOTER ── */
   footer {
     border-top: 1px solid var(--border);
-    padding: 20px 32px;
+    padding: 24px 32px;
     position: relative; z-index: 2;
-    text-align: center;
   }
-  footer span {
+  .foot-in {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .foot-copy {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--faint);
+    text-transform: uppercase; color: var(--dim);
   }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+  }
+  .foot-links a:hover { color: var(--accent); }
 
   /* ── VERTICAL LINES ── */
   .vline {
@@ -962,12 +1047,29 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 <body>
 
 <header class="topbar">
-  <a class="logo" href="/" aria-label="A13I Partner">
-    <span class="logo-mark">A<span class="num">13</span>I<span class="cursor">_</span></span>
-    <span class="logo-dot" aria-hidden="true"></span>
-    <span class="logo-sub">PARTNER</span>
-  </a>
-  <div class="topbar-right"></div>
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="A13I Partner — Inicio">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></a>
+
+    <nav class="topnav" id="topNav" aria-label="Navegación principal">
+      <a href="/laboratorio" data-page="laboratorio">Laboratorio</a>
+      <a href="/soluciones" data-page="soluciones">Soluciones</a>
+      <a href="/trayectoria" data-page="trayectoria">Trayectoria</a>
+      <a href="/equity" data-page="equity">Equity</a>
+      <a href="/tesis" data-page="tesis">Tesis</a>
+      <a class="nav-cta-mobile" href="#appForm" onclick="document.getElementById('appForm').scrollIntoView({behavior:'smooth',block:'start'});return false;">Llamada estratégica →</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a class="nav-cta" href="#appForm" onclick="document.getElementById('appForm').scrollIntoView({behavior:'smooth',block:'start'});return false;">
+        <span>Llamada estratégica</span>
+        <span class="nav-cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
 </header>
 
 <main class="wrap">
@@ -976,7 +1078,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   <div class="page-header">
     <h1>
       Implementamos <span id="hlUnderline" class="hl-orange">IA</span> que<br>
-      <span id="hlHighlight">mueve la aguja</span> en tu eCommerce
+      <span id="hlHighlight">mueve la aguja</span> en tu negocio
     </h1>
     <p class="page-sub">Ayudamos a empresas a identificar oportunidades de IA que realmente van a transformar tu negocio; después, las desarrollamos, las implementamos y capacitamos a tu equipo para que las use.</p>
 
@@ -984,22 +1086,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       Dejá de pagar por el experimento. <strong>Empezá a pagar por resultados.</strong>
     </div>
 
-    <a href="#appForm" class="hero-cta" onclick="document.getElementById('appForm').scrollIntoView({behavior:'smooth',block:'start'});return false;"><span class="beam" aria-hidden="true"></span>Agendá sesión de mapeo operativo →</a>
-
-    <div class="about-card">
-      <div class="about-av">
-        <img src="/assets/axel.jpg" alt="Axel Laban Arzubi">
-      </div>
-      <div class="about-body">
-        <div class="about-name">Axel Laban Arzubi</div>
-        <div class="about-bio">3x emprendedor · docente en la Maestría en Negocios Digitales e IA de la UBA</div>
-      </div>
-    </div>
-    <div class="cred-block">
-      <p class="cred-text">
-        Bootstrapeé <strong>HolaVeggie hasta $2M</strong> sin inversión. Antes armé equipos de eCommerce y el BI que los hacía correr, y los llevé a <strong>+$15M/año</strong>. Hoy armo esos mismos sistemas, ahora con IA, en operaciones reales.
-      </p>
-    </div>
+    <a href="#appForm" class="hero-cta" onclick="document.getElementById('appForm').scrollIntoView({behavior:'smooth',block:'start'});return false;"><span class="beam" aria-hidden="true"></span>Agendá tu Sesión de Llamada Estratégica →</a>
   </div>
 
   <!-- STATS BAR -->
@@ -1007,41 +1094,18 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     <span class="beam" aria-hidden="true"></span>
     <div class="stat">
       <div class="stat-line"></div>
-      <div class="stat-num">+15 Años</div>
-      <div class="stat-label">Trayectoria operativa</div>
+      <div class="stat-num">+$15M/año</div>
+      <div class="stat-label">eCommerce y BI escalados (+450% YoY)</div>
     </div>
     <div class="stat">
       <div class="stat-line"></div>
-      <div class="stat-num">+$650K</div>
-      <div class="stat-label">Ahorro generado a clientes</div>
+      <div class="stat-num">$0 → $2M+</div>
+      <div class="stat-label">Operación propia bootstrapped con IA</div>
     </div>
     <div class="stat">
       <div class="stat-line"></div>
-      <div class="stat-num">4</div>
-      <div class="stat-label">Cupo mensual de proyectos</div>
-    </div>
-  </div>
-
-  <!-- SISTEMAS QUE CONSTRUIMOS -->
-  <div class="solutions-section">
-    <div class="solutions-eyebrow"><span class="dot"></span>Sistemas que construimos</div>
-    <div class="solutions-title">Identificá tu dolor al instante</div>
-    <div class="solutions-grid">
-      <div class="sol-card">
-        <div class="sol-icon-badge">🤖</div>
-        <div class="sol-name">Agentes de Soporte Posventa</div>
-        <div class="sol-desc">Resolución automática de consultas por WhatsApp, con datos vivos de cada pedido. Solo lo que necesita criterio llega a humano.</div>
-      </div>
-      <div class="sol-card">
-        <div class="sol-icon-badge">🛒</div>
-        <div class="sol-name">Flujos de Recupero 24/7</div>
-        <div class="sol-desc">Detección de abandono y seguimiento automático por WhatsApp. Cada lead que se cae recibe un recupero sin intervención manual.</div>
-      </div>
-      <div class="sol-card">
-        <div class="sol-icon-badge">📊</div>
-        <div class="sol-name">Conciliación Financiera Automatizada</div>
-        <div class="sol-desc">Cruce automático de órdenes, pagos y comisiones por canal. Solo las excepciones llegan al equipo de finanzas.</div>
-      </div>
+      <div class="stat-num">+30 Marcas</div>
+      <div class="stat-label">Empresas y operaciones lideradas</div>
     </div>
   </div>
 
@@ -1134,6 +1198,27 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
           <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>18 hs/semana del equipo de finanzas (≈72 hs/mes) conciliando a mano.</strong></p>
         </div>
       </div>
+
+      <div class="vline-2" style="margin:16px auto;"></div>
+
+      <!-- Caso 05: Desarrolladora inmobiliaria Mindlin Developers -->
+      <div class="proof-card">
+        <div class="proof-card-hd">
+          <div class="proof-tag">Caso 05</div>
+          <div class="proof-title">Mindlin Developers — Desarrolladora inmobiliaria: hub conversacional y facturas con IA</div>
+        </div>
+        <div class="proof-body">
+          <p class="proof-context">Cada proyecto inmobiliario atendía consultas por canales separados y administración cargaba el 100% de las facturas y recibos a mano.</p>
+          <div class="proof-number">98%<span class="proof-unit">menos carga manual (del 100% al 2%)</span></div>
+          <p class="proof-mechanism">Armamos un hub que integró toda su operación de canales conversacionales — chatbots de IA conectados a la knowledge base de cada proyecto inmobiliario — y automatizamos con IA el ingreso de facturas y recibos a través de WhatsApp, reduciendo la carga manual a solo un Human in the Loop para casos grises.</p>
+          <div class="proof-result">
+            <span class="proof-pill">Hub conversacional + knowledge base por proyecto</span>
+            <span class="proof-pill neutral">Facturas y recibos por WhatsApp con IA</span>
+            <span class="proof-pill neutral">HITL solo para el 2% de casos grises</span>
+          </div>
+          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>100% de carga manual de facturas y recibos, y consultas dispersas por proyecto.</strong></p>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -1181,13 +1266,13 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
         <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Ya operás.</strong>Tenés facturación real y equipo haciendo el trabajo manual, no una idea en papel.</span></div>
         <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Querés implementación, no un curso.</strong>Buscás que alguien construya el sistema con vos, no aprender a hacerlo solo.</span></div>
         <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Te importa el número.</strong>Horas ahorradas, errores reducidos, plata recuperada — no una demo linda.</span></div>
-        <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Estás dispuesto a mostrar cómo opera tu negocio hoy</strong>, con sus problemas reales, sin filtro.</span></div>
+        <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Estás dispuesto a abrir tu operación hoy.</strong>Con sus problemas reales, sin filtro.</span></div>
       </div>
       <div class="fit-card no">
         <span class="fit-col-label no">No, si...</span>
         <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Buscás aprender a construirlo vos mismo.</strong>Esto es implementación 1:1, no un programa de builders.</span></div>
         <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Todavía no tenés operación corriendo.</strong>Sin proceso real en marcha, no hay qué automatizar todavía.</span></div>
-        <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Buscás algo genérico de estante.</strong>Lo que armo es a medida de cómo opera tu negocio, no una app prearmada.</span></div>
+        <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Buscás algo genérico de estante.</strong>Lo que armamos es a medida de cómo opera tu negocio, no una app prearmada.</span></div>
         <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>No estás dispuesto a revisar cómo funciona tu negocio hoy.</strong>Si no hay apertura a mirar el proceso real, hay poco para mejorar.</span></div>
       </div>
     </div>
@@ -1196,10 +1281,10 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 
   <!-- Guarantee -->
   <div class="guarantee">
-    <div class="g-title">Garantía de la Sesión de Mapeo Operativo</div>
+    <div class="g-title">Garantía de la Sesión de Llamada Estratégica</div>
     <p class="g-text">
-      Cansado de ver expertos explicar resultados que nunca consiguieron. Por eso, trabajo 1:1 con cada dueño/líder de operación
-      <strong>solo si hay resultados concretos; si no hay caso de aplicación, te lo digo en la llamada.</strong>
+      Cansados de ver expertos explicar resultados que nunca consiguieron. Por eso, trabajamos 1:1 con cada dueño/líder de operación
+      <strong>solo si hay resultados concretos; si no hay caso de aplicación, te lo decimos en la llamada.</strong>
       0 compromiso.
     </p>
   </div>
@@ -1240,7 +1325,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       </div>
     </div>
 
-    <button class="submit-btn" id="submitBtn" onclick="submitApp()"><span class="beam" aria-hidden="true"></span>Preparar mi Sesión de Mapeo Operativo →</button>
+    <button class="submit-btn" id="submitBtn" onclick="submitApp()"><span class="beam" aria-hidden="true"></span>Preparar mi Sesión de Llamada Estratégica →</button>
     <p id="form-err" style="display:none;color:var(--accent);margin-top:10px;font-size:.9rem;font-family:'JetBrains Mono',monospace;text-align:center;"></p>
 
   </div>
@@ -1248,20 +1333,50 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   <!-- Calendly (post-submit) -->
   <div id="calendly-section">
     <div class="cal-banner">
-      <div class="cal-h">Agendá tu Sesión<br>de Mapeo Operativo.</div>
+      <div class="cal-h">Agendá tu Sesión<br>de Llamada Estratégica.</div>
     </div>
     <div class="cal-body">
       <p class="cal-friction">Valoramos tu tiempo y el nuestro. Si agendás, asistí.</p>
-      <p class="cal-sub">Trabajo con cuatro operaciones por mes. Es lo que permite estar adentro de cada una.</p>
+      <p class="cal-sub">Trabajamos con cuatro operaciones por mes. Es lo que nos permite estar adentro de cada una.</p>
       <div id="calendly-inline" style="width:100%;min-width:0;height:700px;overflow:hidden;border-radius:10px;"></div>
     </div>
   </div>
+
+  <!-- QUIÉN LIDERA A13I (al cierre de la página) -->
+  <section class="founder-footer" aria-label="Quién lidera A13i">
+    <div class="founder-eyebrow">Quién lidera A13i</div>
+    <div class="about-card">
+      <div class="about-av">
+        <img src="/assets/axel.jpg" alt="Axel Laban Arzubi">
+      </div>
+      <div class="about-body">
+        <div class="about-name">Axel Laban Arzubi</div>
+        <div class="about-bio">3x emprendedor · docente en la Maestría en Negocios Digitales e IA de la UBA</div>
+      </div>
+    </div>
+    <div class="cred-block">
+      <p class="cred-text">
+        Bootstrapeé <strong>HolaVeggie hasta $2M</strong> sin inversión. Antes armé equipos de eCommerce y el BI que los hacía correr, y los llevé a <strong>+$15M/año</strong>. Hoy armamos esos mismos sistemas, ahora con IA, en operaciones reales.
+      </p>
+      <a class="cred-link" href="/trayectoria">Ver trayectoria completa →</a>
+    </div>
+  </section>
 
 
 </main>
 
 <footer>
-  <span>© 2026 A13I</span>
+  <div class="foot-in">
+    <span class="foot-copy">© 2026 A13I · Implementación de IA para operaciones</span>
+    <div class="foot-links">
+      <a href="/">Partner</a>
+      <a href="/laboratorio">Laboratorio</a>
+      <a href="/soluciones">Soluciones</a>
+      <a href="/trayectoria">Trayectoria</a>
+      <a href="/equity">Equity</a>
+      <a href="/tesis">Tesis</a>
+    </div>
+  </div>
 </footer>
 
 <script data-cfasync="false">
@@ -1280,33 +1395,31 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     const btn = document.getElementById('submitBtn');
     const errEl = document.getElementById('form-err');
     btn.disabled = true;
-    btn.textContent = 'Enviando…';
+    btn.textContent = 'Abriendo calendario…';
     errEl.style.display = 'none';
 
     const name = sessionStorage.getItem('a13i_name') || '';
     const proceso = sessionStorage.getItem('a13i_proceso') || '';
     console.log('A13I aplicación:', { q1, q2, q3, wa, proceso });
-    fbq('trackCustom', 'FormularioEnviado');
+    if (window.fbq) fbq('trackCustom', 'FormularioEnviado');
 
-    try {
-      const res = await fetch('https://n8n-n8n.fu6abb.easypanel.host/webhook/kona-form', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          wa: wa,
-          nombre: name,
-          proceso: proceso,
-          q1: q1,
-          q2: q2,
-          q3: q3,
-          fuente: 'formulario',
-          timestamp: new Date().toISOString()
-        })
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-    } catch(e) {
-      console.error('Webhook formulario error:', e);
-    }
+    const webhookPromise = fetch('https://n8n-n8n.fu6abb.easypanel.host/webhook/kona-form', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        wa: wa,
+        nombre: name,
+        proceso: proceso,
+        q1: q1,
+        q2: q2,
+        q3: q3,
+        fuente: 'formulario',
+        timestamp: new Date().toISOString()
+      })
+    }).catch(e => console.error('Webhook formulario error:', e));
+
+    await Promise.race([webhookPromise, new Promise(r => setTimeout(r, 1200))]);
 
     document.getElementById('appForm').style.display = 'none';
     document.getElementById('calendly-section').style.display = 'block';
@@ -1318,7 +1431,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
         parentElement: document.getElementById('calendly-inline'),
         prefill: { name: name, customAnswers: { a1: wa } }
       });
-      fbq('trackCustom', 'CalendarioMostrado');
+      if (window.fbq) fbq('trackCustom', 'CalendarioMostrado');
     }
 
     document.getElementById('calendly-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1444,6 +1557,39 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       document.fonts.ready.then(draw);
     } else {
       draw();
+    }
+  })();
+
+  // ── Menú móvil + compatibilidad con preview local (.html) ──
+  (function initTopNav() {
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('topNav');
+    if (btn && nav) {
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    if (location.pathname.endsWith('.html')) {
+      var map = {
+        '/': '/sesion.html',
+        '/#appForm': '/sesion.html#appForm',
+        '/laboratorio': '/laboratorio.html',
+        '/soluciones': '/soluciones.html',
+        '/trayectoria': '/trayectoria.html',
+        '/equity': '/equity.html',
+        '/tesis': '/tesis.html'
+      };
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (map[href]) a.setAttribute('href', map[href]);
+      });
     }
   })();
 </script>

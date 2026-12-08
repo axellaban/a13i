@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FV5WCTFBC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FV5WCTFBC3');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A13I — Laboratorio</title>
+<meta name="description" content="Experimentos, MVP funcionales y productos digitales de A13I Lab. Réplica sincronizada en tiempo real con a13i-lab.vercel.app.">
+<meta property="og:title" content="A13I — Laboratorio">
+<meta property="og:description" content="Experimentos, MVP funcionales y productos digitales. Todo vibecoding con cabeza, para aprender y divertirse.">
+<meta property="og:image" content="/assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1274224524679737');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></noscript>
+
+<style>
+  :root {
+    --bg: #FEFBF2;
+    --card: #FFFFFF;
+    --card-2: #FDFAF3;
+    --ui: #F7F0E4;
+    --ui-2: #F3E7D6;
+    --border: #EAD9C8;
+    --border-2: #EAD9C8;
+    --text: #1A1410;
+    --muted: #6B5A4A;
+    --dim: #8C7A68;
+    --faint: #B7A692;
+    --accent: #D4612A;
+    --accent-2: #E15E3F;
+    --green: #1E8E5A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOPBAR UNIFICADA ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(254, 251, 242, 0.96);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 60px; flex-shrink: 0;
+  }
+  .topbar-in {
+    max-width: 1200px; height: 100%; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; padding: 0 32px; position: relative;
+  }
+  .logo {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700; font-size: 21px;
+    letter-spacing: -0.02em; line-height: 1;
+    color: #111111; white-space: nowrap;
+    display: inline-block; text-decoration: none; user-select: none; flex-shrink: 0;
+  }
+  .logo .o { color: #D44B2A; }
+  .logo .it { font-style: italic; font-size: 0.92em; }
+
+  .topnav {
+    display: flex; align-items: center; gap: 24px;
+  }
+  .topnav a {
+    font-size: 13.5px; font-weight: 500; color: var(--muted);
+    text-decoration: none; position: relative; padding: 6px 0;
+    transition: color 0.18s;
+  }
+  .topnav a:hover, .topnav a.active { color: var(--text); }
+  .topnav a.active { font-weight: 700; }
+  .topnav a.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 2px; border-radius: 2px; background: var(--accent);
+  }
+  .topnav .nav-cta-mobile { display: none; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 7px 7px 14px; border-radius: 9px;
+    background: #2E1A0E; color: #FFFFFF;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(20,12,6,0.18);
+    transition: background 0.18s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #3e2515; transform: translateY(-1px); }
+  .nav-cta-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--accent-2); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+  }
+
+  .menu-btn {
+    display: none; flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 38px; height: 38px; border-radius: 8px;
+    background: none; border: 1px solid var(--border); cursor: pointer;
+    color: var(--text);
+  }
+  .menu-btn span {
+    display: block; width: 18px; height: 1.5px; background: currentColor;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+
+  @media (max-width: 900px) {
+    .topbar-in { padding: 0 20px; }
+    .nav-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .topnav {
+      position: absolute; top: 60px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 20px 18px;
+      display: none;
+      box-shadow: 0 16px 36px rgba(26, 20, 16, 0.12);
+    }
+    .topnav.open { display: flex; }
+    .topnav a {
+      padding: 13px 4px; font-size: 15px; color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+    .topnav a:first-child { border-top: none; }
+    .topnav a.active { color: var(--accent); }
+    .topnav a.active::after { display: none; }
+    .topnav .nav-cta-mobile {
+      display: block; margin-top: 10px; text-align: center;
+      background: var(--accent); color: #fff; border-radius: 10px;
+      padding: 13px 16px; font-weight: 700; border-top: none;
+    }
+  }
+
+  /* ── CONTENEDOR LIVE DE A13I-LAB ── */
+  .lab-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: calc(100dvh - 60px);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .lab-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: var(--bg);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .lab-frame.ready { opacity: 1; }
+
+  .lab-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--bg);
+    z-index: 5;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .lab-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .lab-spinner {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    animation: spin 0.75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .lab-loader-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--dim);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="A13I Partner — Inicio">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></a>
+
+    <nav class="topnav" id="topNav" aria-label="Navegación principal">
+      <a href="/laboratorio" data-page="laboratorio" class="active" aria-current="page">Laboratorio</a>
+      <a href="/soluciones" data-page="soluciones">Soluciones</a>
+      <a href="/trayectoria" data-page="trayectoria">Trayectoria</a>
+      <a href="/equity" data-page="equity">Equity</a>
+      <a href="/tesis" data-page="tesis">Tesis</a>
+      <a class="nav-cta-mobile" href="/#appForm">Llamada estratégica →</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a class="nav-cta" href="/#appForm">
+        <span>Llamada estratégica</span>
+        <span class="nav-cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="lab-stage">
+  <div class="lab-loader" id="labLoader" aria-live="polite">
+    <div class="lab-spinner" aria-hidden="true"></div>
+    <div class="lab-loader-text">Sincronizando A13I Lab…</div>
+  </div>
+  <iframe
+    id="labFrame"
+    class="lab-frame"
+    title="A13I Lab — Laboratorio impulsado por la curiosidad"
+    allow="fullscreen"
+  ></iframe>
+</main>
+
+<script>
+(function initTopNav() {
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('topNav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+  if (location.pathname.endsWith('.html')) {
+    var map = {
+      '/': '/sesion.html',
+      '/#appForm': '/sesion.html#appForm',
+      '/laboratorio': '/laboratorio.html',
+      '/soluciones': '/soluciones.html',
+      '/trayectoria': '/trayectoria.html',
+      '/equity': '/equity.html',
+      '/tesis': '/tesis.html'
+    };
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (map[href]) a.setAttribute('href', map[href]);
+    });
+  }
+})();
+
+/* ── Sincronización en vivo con https://a13i-lab.vercel.app/ ──
+   1. En Vercel: /lab-upstream hace reverse-proxy same-origin a a13i-lab.vercel.app
+      para traer siempre la última versión deployada sin CORS ni X-Frame-Options.
+   2. En local con red: fallback directo a raw.githubusercontent.com/axellaban/a13i-lab/HEAD.
+   3. Sin red / offline: fallback a /laboratorio-snapshot.html incluido en el repo.
+*/
+(async function syncLab() {
+  var frame = document.getElementById('labFrame');
+  var loader = document.getElementById('labLoader');
+  var UPSTREAM_ORIGIN = 'https://a13i-lab.vercel.app';
+
+  var sources = [
+    { url: '/lab-upstream', remote: true, label: 'vercel-proxy' },
+    { url: 'https://raw.githubusercontent.com/axellaban/a13i-lab/HEAD/index.html', remote: true, label: 'github-head' },
+    { url: '/laboratorio-snapshot.html', remote: false, label: 'local-snapshot' }
+  ];
+
+  var html = null;
+  var isRemote = false;
+
+  for (var i = 0; i < sources.length; i++) {
+    try {
+      var res = await fetch(sources[i].url, { cache: 'no-store' });
+      if (!res.ok) continue;
+      var txt = await res.text();
+      if (txt && txt.indexOf('PROYECTOS') !== -1 && txt.indexOf('A13I') !== -1) {
+        html = txt;
+        isRemote = sources[i].remote;
+        break;
+      }
+    } catch (err) {
+      /* intenta siguiente fuente */
+    }
+  }
+
+  if (!html) {
+    loader.innerHTML =
+      '<div class="lab-loader-text">No se pudo cargar el laboratorio en línea.</div>' +
+      '<a href="' + UPSTREAM_ORIGIN + '" target="_blank" rel="noopener" ' +
+      'style="margin-top:8px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;">' +
+      'Abrir a13i-lab.vercel.app ↗</a>';
+    return;
+  }
+
+  if (isRemote) {
+    /* Resuelve assets relativos (incluidos futuros screenshots) contra a13i-lab.vercel.app */
+    html = html
+      .replace(/(["'])\/assets\//g, '$1' + UPSTREAM_ORIGIN + '/assets/')
+      .replace(/(["'])\/favicon\//g, '$1' + UPSTREAM_ORIGIN + '/favicon/')
+      .replace(/<head([^>]*)>/i, '<head$1><base href="' + UPSTREAM_ORIGIN + '/">');
+  } else {
+    html = html.replace(/<head([^>]*)>/i, '<head$1><base href="' + location.origin + '/">');
+  }
+
+  /* Si llegó un hash (ej: /laboratorio#copiloto-de-entrevistas), abre esa ficha al cargar */
+  var parentHash = decodeURIComponent((location.hash || '').slice(1));
+  if (parentHash) {
+    var safeHash = JSON.stringify(parentHash);
+    var hashHelper =
+      '<script>window.addEventListener("load",function(){setTimeout(function(){' +
+      'var target=' + safeHash + ';if(typeof PROYECTOS==="undefined"||typeof slug==="undefined")return;' +
+      'var idx=PROYECTOS.findIndex(function(p){return slug(p.titulo)===target;});' +
+      'if(idx>=0&&typeof abrirUI==="function")abrirUI(idx);' +
+      '},160);});<\/script>';
+    html = html.replace(/<\/body>/i, hashHelper + '</body>');
+  }
+
+  frame.addEventListener('load', function () {
+    frame.classList.add('ready');
+    loader.classList.add('hidden');
+  }, { once: true });
+
+  frame.srcdoc = html;
+})();
+</script>
+</body>
+</html>

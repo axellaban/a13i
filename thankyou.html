@@ -15,17 +15,17 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A13I — Tu Sesión de Mapeo Operativo</title>
-<meta name="description" content="Casos reales de automatización con IA en operaciones de eCommerce. Sesión de Mapeo Operativo con Axel Laban Arzubi. Cupo: 4 operaciones por mes.">
-<meta property="og:title" content="A13I — Sesión de Mapeo Operativo">
-<meta property="og:description" content="Casos reales de automatización con IA en operaciones de eCommerce. Sesión de Mapeo Operativo con Axel Laban Arzubi. Cupo: 4 operaciones por mes.">
+<title>A13I — Tu Sesión de Llamada Estratégica</title>
+<meta name="description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13I. Cupo: 4 operaciones por mes.">
+<meta property="og:title" content="A13I — Sesión de Llamada Estratégica">
+<meta property="og:description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13I. Cupo: 4 operaciones por mes.">
 <meta property="og:image" content="/assets/og-image.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -98,44 +98,79 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
   @keyframes shimmer { 0%{background-position:0% 50%;} 100%{background-position:200% 50%;} }
 
-  /* ── TOPBAR ── */
+  /* ── TOPBAR UNIFICADA ── */
   .topbar {
-    position: sticky; top: 0; z-index: 50;
+    position: sticky; top: 0; z-index: 60;
     background: rgba(254, 251, 242, 0.96);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
     height: 60px;
+  }
+  .topbar-in {
+    max-width: 1200px; height: 100%; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 32px;
+    gap: 20px; padding: 0 32px; position: relative;
   }
-
-  /* Logo */
   .logo {
-    display: flex; align-items: center; gap: 10px;
-    text-decoration: none; user-select: none;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700; font-size: 21px;
+    letter-spacing: -0.02em; line-height: 1;
+    color: #111111; white-space: nowrap;
+    display: inline-block; text-decoration: none; user-select: none; flex-shrink: 0;
   }
-  .logo-text {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700; font-size: 18px;
-    letter-spacing: 0.06em; color: var(--text);
+  .logo .o { color: #D44B2A; }
+  .logo .it { font-style: italic; font-size: 0.92em; }
+  .topnav { display: flex; align-items: center; gap: 24px; }
+  .topnav a {
+    font-size: 13.5px; font-weight: 500; color: var(--muted);
+    text-decoration: none; position: relative; padding: 6px 0; transition: color 0.18s;
   }
-  .logo-text .num { color: var(--accent); }
-  .logo-text .cursor {
-    color: var(--accent);
-    animation: pulse 1.1s ease-in-out infinite;
+  .topnav a:hover, .topnav a.active { color: var(--text); }
+  .topnav .nav-cta-mobile { display: none; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 7px 7px 14px; border-radius: 9px;
+    background: #2E1A0E; color: #FFFFFF;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(20,12,6,0.18);
+    transition: background 0.18s, transform 0.15s;
   }
-
-  .topbar-right {
-    display: flex; align-items: center; gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--dim);
+  .nav-cta:hover { background: #3e2515; transform: translateY(-1px); }
+  .nav-cta-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--accent-2); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
   }
-  .topbar-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 6px var(--accent);
-    animation: pulse 2s ease-in-out infinite;
+  .menu-btn {
+    display: none; flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 38px; height: 38px; border-radius: 8px;
+    background: none; border: 1px solid var(--border); cursor: pointer; color: var(--text);
+  }
+  .menu-btn span { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+  @media (max-width: 900px) {
+    .topbar-in { padding: 0 20px; }
+    .nav-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .topnav {
+      position: absolute; top: 60px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 20px 18px; display: none;
+      box-shadow: 0 16px 36px rgba(26, 20, 16, 0.12);
+    }
+    .topnav.open { display: flex; }
+    .topnav a { padding: 13px 4px; font-size: 15px; color: var(--text); border-top: 1px solid var(--border); }
+    .topnav a:first-child { border-top: none; }
+    .topnav .nav-cta-mobile {
+      display: block; margin-top: 10px; text-align: center;
+      background: var(--accent); color: #fff; border-radius: 10px;
+      padding: 13px 16px; font-weight: 700; border-top: none;
+    }
   }
 
   /* ── MAIN WRAP ── */
@@ -580,7 +615,6 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   /* ── RESPONSIVE ── */
   @media(max-width:600px) {
     .wrap { padding: 48px 12px 80px; }
-    .topbar { padding: 0 20px; }
     h1 { font-size: 32px; }
     .cal-btn { display: block; text-align: center; width: 100%; white-space: normal; }
     .cal-banner { padding: 28px 16px; }
@@ -594,10 +628,28 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 
 <!-- TOPBAR -->
 <header class="topbar">
-  <a class="logo" href="#">
-    <span class="logo-text">A<span class="num">13</span>I<span class="cursor">_</span></span>
-  </a>
-  <div class="topbar-right">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="A13I Partner — Inicio">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></a>
+
+    <nav class="topnav" id="topNav" aria-label="Navegación principal">
+      <a href="/laboratorio" data-page="laboratorio">Laboratorio</a>
+      <a href="/soluciones" data-page="soluciones">Soluciones</a>
+      <a href="/trayectoria" data-page="trayectoria">Trayectoria</a>
+      <a href="/equity" data-page="equity">Equity</a>
+      <a href="/tesis" data-page="tesis">Tesis</a>
+      <a class="nav-cta-mobile" href="/#appForm">Llamada estratégica →</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a class="nav-cta" href="/#appForm">
+        <span>Llamada estratégica</span>
+        <span class="nav-cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -609,7 +661,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     <div class="bridge-card">
       <div class="bridge-eye">¿Llegaste sin pasar por la calculadora?</div>
       <div class="bridge-title">Calculá tu número exacto en 2 minutos.</div>
-      <p class="bridge-sub">La calculadora te muestra, con tus datos, cuánto te cuesta hoy operar a mano. Es el mejor punto de partida para la Sesión de Mapeo Operativo.</p>
+      <p class="bridge-sub">La calculadora te muestra, con tus datos, cuánto te cuesta hoy operar a mano. Es el mejor punto de partida para la Sesión de Llamada Estratégica.</p>
       <a class="bridge-btn" href="calculadora.html">Ir a la calculadora →</a>
       <div class="bridge-or">o dejanos tu WhatsApp y coordinamos igual</div>
       <div class="bridge-wa-row">
@@ -623,10 +675,10 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   <!-- PAGE HEADER -->
   <div class="page-header">
     <div class="eyebrow">
-      A13I · Sesión de Mapeo Operativo
+      A13I · Sesión de Llamada Estratégica
     </div>
     <h1>
-      Cuatro operaciones reales.
+      Cinco operaciones reales.
       <span class="accent">Mirá qué les sacamos de encima.</span>
     </h1>
     <p class="page-sub">Qué proceso era, qué rompía y qué resultado dio. Cuál se parece más a tu operación.</p>
@@ -721,6 +773,27 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
           <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>18 hs/semana del equipo de finanzas (≈72 hs/mes) conciliando a mano.</strong></p>
         </div>
       </div>
+
+      <div class="vline-2" style="margin:16px auto;"></div>
+
+      <!-- Caso 05: Desarrolladora inmobiliaria Mindlin Developers -->
+      <div class="proof-card">
+        <div class="proof-card-hd">
+          <div class="proof-tag">Caso 05</div>
+          <div class="proof-title">Mindlin Developers — Desarrolladora inmobiliaria: hub conversacional y facturas con IA</div>
+        </div>
+        <div class="proof-body">
+          <p class="proof-context">Cada proyecto inmobiliario atendía consultas por canales separados y administración cargaba el 100% de las facturas y recibos a mano.</p>
+          <div class="proof-number">98%<span class="proof-unit">menos carga manual (del 100% al 2%)</span></div>
+          <p class="proof-mechanism">Armamos un hub que integró toda su operación de canales conversacionales — chatbots de IA conectados a la knowledge base de cada proyecto inmobiliario — y automatizamos con IA el ingreso de facturas y recibos a través de WhatsApp, dejando un Human in the Loop solo para el 2% de casos grises.</p>
+          <div class="proof-result">
+            <span class="proof-pill">Hub conversacional + knowledge base por proyecto</span>
+            <span class="proof-pill neutral">Facturas y recibos por WhatsApp con IA</span>
+            <span class="proof-pill neutral">HITL solo para el 2% de casos grises</span>
+          </div>
+          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>100% de carga manual de facturas y recibos, y consultas dispersas por proyecto.</strong></p>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -729,10 +802,10 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 
   <!-- Guarantee -->
   <div class="guarantee">
-    <div class="g-title">Garantía de la Sesión de Mapeo Operativo</div>
+    <div class="g-title">Garantía de la Sesión de Llamada Estratégica</div>
     <p class="g-text">
-      Cansado de ver expertos explicar resultados que nunca consiguieron. Por eso, trabajo 1:1 con cada dueño/líder de operación
-      <strong>solo si hay resultados concretos; si no hay caso de aplicación, te lo digo en la llamada.</strong>
+      Cansados de ver expertos explicar resultados que nunca consiguieron. Por eso, trabajamos 1:1 con cada dueño/líder de operación
+      <strong>solo si hay resultados concretos; si no hay caso de aplicación, te lo decimos en la llamada.</strong>
       0 compromiso.
     </p>
   </div>
@@ -772,7 +845,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       </div>
     </div>
 
-    <button class="submit-btn" id="submitBtn" onclick="submitApp()">Preparar mi Sesión de Mapeo Operativo →</button>
+    <button class="submit-btn" id="submitBtn" onclick="submitApp()">Preparar mi Sesión de Llamada Estratégica →</button>
     <p id="form-err" style="display:none;color:var(--accent);margin-top:10px;font-size:.9rem;font-family:'JetBrains Mono',monospace;text-align:center;"></p>
 
   </div>
@@ -781,12 +854,12 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   <div id="calendly-section">
     <div class="cal-banner">
       <div class="cal-eye">✓ Aplicación recibida</div>
-      <div class="cal-h">Agendá tu Sesión<br>de Mapeo Operativo.</div>
+      <div class="cal-h">Agendá tu Sesión<br>de Llamada Estratégica.</div>
     </div>
     <div class="cal-body">
       <p class="cal-friction">Valoramos tu tiempo y el nuestro. Si agendás, asistí.</p>
-      <p class="cal-sub">Trabajo con cuatro operaciones por mes. Es lo que permite estar adentro de cada una.</p>
-      <p class="cal-sub" style="margin-top:-16px;font-size:13px;">La sesión es la primera fase del programa y la hago yo directamente.</p>
+      <p class="cal-sub">Trabajamos con cuatro operaciones por mes. Es lo que nos permite estar adentro de cada una.</p>
+      <p class="cal-sub" style="margin-top:-16px;font-size:13px;">La sesión es la primera fase del programa y la llevamos adelante directamente con nuestro equipo.</p>
       <div id="calendly-inline" style="width:100%;min-width:0;height:700px;overflow:hidden;border-radius:10px;"></div>
     </div>
   </div>
@@ -920,6 +993,38 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       }).catch(err => console.error('Error enviando webhook Calendly:', err));
     }
   });
+
+  (function initTopNav() {
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('topNav');
+    if (btn && nav) {
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    if (location.pathname.endsWith('.html')) {
+      var map = {
+        '/': '/sesion.html',
+        '/#appForm': '/sesion.html#appForm',
+        '/laboratorio': '/laboratorio.html',
+        '/soluciones': '/soluciones.html',
+        '/trayectoria': '/trayectoria.html',
+        '/equity': '/equity.html',
+        '/tesis': '/tesis.html'
+      };
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (map[href]) a.setAttribute('href', map[href]);
+      });
+    }
+  })();
 </script>
 </body>
 </html>

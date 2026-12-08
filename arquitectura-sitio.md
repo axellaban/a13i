@@ -5,11 +5,18 @@ Repo `axellaban/a13i`. Deploy `a13i-partner.vercel.app`. Rol: DFY + lead magnets
 ## Rutas
 
 ```
-/                → conversión: casos + bio + aplicación + Calendly (portada)
-/thankyou        → post-agenda
+/                → conversión A13i Partner: propuesta de valor + métricas de trayectoria + 5 casos reales (incluye Mindlin Developers) + método + test de encaje + aplicación + Calendly + bio al cierre (sesion.html)
+/laboratorio     → réplica sincronizada en vivo de a13i-lab.vercel.app (laboratorio.html + proxy /lab-upstream + fallback laboratorio-snapshot.html)
+/soluciones      → catálogo técnico de capacidades y formatos: 4 pilares del Sistema Operativo de IA + método en 4 fases + 3 formatos de trabajo (DFY 1:1, Fractional CAIO, Equity) + FAQs, redirigiendo a /#appForm (soluciones.html)
+/trayectoria     → trayectoria verificable de Axel Laban Arzubi (HolaVeggie, Grupo Marquez, The Fresh Agency, FCE-UBA, eCommerce Institute, YouTube, A13i) (trayectoria.html)
+/equity          → modelo de equity e incentivos alineados adaptado a A13i (Fractional CAIO + infraestructura core de IA + filtro de elegibilidad) (equity.html)
+/tesis           → tesis de A13i: demo con IA vs. operar en producción, 5 fallas operativas, Dirección × Fuerza (Humo vs. Caos vs. Apalancamiento) y ecosistema Partner + Lab (tesis.html)
+/thankyou        → post-agenda con los 5 casos reales y formulario (thankyou.html)
 optin.html       → stub de redirect legacy, apunta cross-domain a a13i-accelerator.vercel.app/calculadora
 /Jezabel/        → portfolio de Dalila Jezabel Arzubi (artista visual). Sitio independiente, sin relación con el funnel: sin Pixel/GA4, sin webhooks. Ver Jezabel/README.md
 ```
+
+`/laboratorio` se mantiene siempre actualizado contra `https://a13i-lab.vercel.app/` mediante un proxy same-origin en `vercel.json` (`/lab-upstream` → `https://a13i-lab.vercel.app/`), evitando bloqueos de `X-Frame-Options: SAMEORIGIN` y CORS, con fallback automático a `raw.githubusercontent.com/axellaban/a13i-lab/HEAD/index.html` y a un snapshot local (`laboratorio-snapshot.html` + `assets/lab/`) para uso offline.
 
 `/Jezabel/` es un sitio estático aparte (template "Portfolio for Creatives", GPL-3.0) que vive en su carpeta con sus propios `styles/`, `js/` e `includes/`. Usa rutas relativas, así que necesita la barra final: `Jezabel/index.html` redirige `/Jezabel` → `/Jezabel/` por JS. La ruta distingue mayúsculas: `/jezabel` en minúscula da 404. No mezclar sus assets con los de la raíz.
 
