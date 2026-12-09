@@ -818,14 +818,130 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   }
   @media (prefers-reduced-motion: reduce) { .beam { animation: none; } }
 
-  /* ── PROCESS (3 steps cards) ── */
+  /* ── HERO LIVE BLUEPRINT ── */
+  .hero-blueprint {
+    margin-top: 34px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 22px 16px;
+    box-shadow: 0 4px 20px rgba(31, 20, 16, 0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-blueprint::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(140, 122, 104, 0.22) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  .bp-head {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .bp-live {
+    display: inline-flex; align-items: center; gap: 6px; color: var(--accent);
+  }
+  .bp-live-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  .hero-blueprint svg {
+    position: relative; z-index: 1;
+    display: block; width: 100%; height: auto;
+  }
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -28; }
+  }
+  @keyframes softPulse {
+    0%, 100% { transform: scale(1); opacity: 0.35; }
+    50% { transform: scale(1.16); opacity: 0.1; }
+  }
+  .flow-line {
+    stroke-dasharray: 5 5;
+    animation: dashFlow 1.6s linear infinite;
+  }
+  .pulse-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: softPulse 2.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow-line, .pulse-ring { animation: none; }
+  }
+
+  /* ── PROOF CARD VISUALS (DATA-VIZ & MINI FLOWS) ── */
+  .proof-top-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .proof-top-row .proof-number { margin-bottom: 0; }
+  .proof-viz {
+    margin: 2px 0 16px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+  .viz-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 600; color: var(--dim);
+    margin-bottom: 8px; gap: 10px;
+  }
+  .viz-meta strong { color: var(--accent); font-weight: 700; }
+  .viz-track {
+    height: 10px; border-radius: 999px;
+    background: #EDE3D5; overflow: hidden;
+    display: flex; gap: 2px;
+  }
+  .viz-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    width: 0%;
+    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .viz-fill.dark { background: var(--text); }
+  .viz-fill.muted { background: #B8A794; border-radius: 0 999px 999px 0; }
+  .proof-card.visible .viz-fill { width: var(--w, 85%); }
+  .viz-svg { display: block; width: 100%; height: auto; }
+  .draw-curve {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .proof-card.visible .draw-curve { stroke-dashoffset: 0; }
+
+  .mini-pipe {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+  }
+  .mp-node {
+    padding: 5px 10px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .mp-node.ac {
+    background: rgba(212, 97, 42, 0.09);
+    border-color: rgba(212, 97, 42, 0.35);
+    color: var(--accent);
+  }
+  .mp-arr { color: var(--accent); font-weight: 700; }
+
+  /* ── PROCESS (3 illustrated cards in responsive grid) ── */
   .process-section { margin-bottom: 48px; }
   .process-eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px; font-weight: 600;
     letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--accent-2); margin-bottom: 18px;
+    color: var(--accent-2); margin-bottom: 14px;
   }
   .process-eyebrow .dot {
     width: 6px; height: 6px; border-radius: 50%;
@@ -835,26 +951,38 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   .process-title {
     font-size: clamp(22px, 3.2vw, 28px);
     font-weight: 900; letter-spacing: -0.02em;
-    color: var(--text); margin-bottom: 28px;
+    color: var(--text); margin-bottom: 24px;
   }
   .process-steps {
-    display: flex; flex-direction: column;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
   }
+  @media(max-width:720px){ .process-steps { grid-template-columns: 1fr; } }
 
   .ps-card {
     position: relative;
     background: var(--card);
     border: 1px solid var(--border-2);
-    border-radius: 20px;
-    padding: 32px 28px;
+    border-radius: 18px;
+    padding: 24px 20px;
     overflow: hidden;
     transition: border-color .25s, box-shadow .25s, transform .25s;
     box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .ps-card.phase-1 { border-left: 4px solid var(--accent); --c: var(--accent); }
-  .ps-card.phase-2 { border-left: 4px solid var(--accent-2); --c: var(--accent-2); }
-  .ps-card.phase-3 { border-left: 4px solid var(--text); --c: var(--text); }
+  .ps-card.phase-1 { border-top: 3px solid var(--accent); --c: var(--accent); }
+  .ps-card.phase-2 { border-top: 3px solid var(--accent-2); --c: var(--accent-2); }
+  .ps-card.phase-3 { border-top: 3px solid var(--text); --c: var(--text); }
+  .ps-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: color-mix(in oklab, var(--c) 9%, var(--card-2));
+    border: 1px solid color-mix(in oklab, var(--c) 22%, var(--border));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 4px;
+  }
+  .ps-icon svg { width: 26px; height: 26px; }
+  .ps-card:hover .ps-icon svg { transform: scale(1.08); transition: transform 0.25s ease; }
 
   .ps-card:hover {
     border-color: color-mix(in oklab, var(--c) 40%, var(--border-2));
@@ -960,13 +1088,68 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       Implementamos <span id="hlUnderline" class="hl-orange">IA</span> que<br>
       <span id="hlHighlight">mueve la aguja</span> en tu negocio
     </h1>
-    <p class="page-sub">Ayudamos a empresas a identificar oportunidades de IA que realmente van a transformar tu negocio; después, las desarrollamos, las implementamos y capacitamos a tu equipo para que las use.</p>
+    <p class="page-sub">Identificamos el 5% de procesos con mayor retorno, construimos los sistemas sobre tu operación real y capacitamos a tu equipo para que la IA sea adoptada.</p>
 
     <div class="hero-value-prop">
       Dejá de pagar por el experimento. <strong>Empezá a pagar por resultados.</strong>
     </div>
 
     <a href="#appForm" class="hero-cta" onclick="document.getElementById('appForm').scrollIntoView({behavior:'smooth',block:'start'});return false;"><span class="beam" aria-hidden="true"></span>Agendá tu Sesión de Llamada Estratégica →</a>
+
+    <!-- LIVE ANIMATED OPERATIONAL BLUEPRINT -->
+    <div class="hero-blueprint" aria-label="Cómo opera un Sistema de IA A13i">
+      <div class="bp-head">
+        <span>Sistema Operativo de IA · Vista en vivo</span>
+        <span class="bp-live"><span class="bp-live-dot" aria-hidden="true"></span>En producción</span>
+      </div>
+      <svg viewBox="0 0 680 186" font-family="Inter, sans-serif" role="img" aria-label="Canales del negocio conectados al núcleo A13i OS: 98% resuelto automáticamente y 2% casos grises con Human in the Loop">
+        <!-- Input connectors (animated dashed lines) -->
+        <path class="flow-line" d="M 152 38 C 210 38, 224 93, 272 93" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round"/>
+        <path class="flow-line" d="M 152 93 L 272 93" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round"/>
+        <path class="flow-line" d="M 152 148 C 210 148, 224 93, 272 93" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Output connectors -->
+        <path class="flow-line" d="M 408 93 C 454 93, 464 56, 504 56" fill="none" stroke="#D4612A" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="flow-line" d="M 408 93 C 454 93, 464 132, 504 132" fill="none" stroke="#8C7A68" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- Left input pills -->
+        <g>
+          <rect x="10" y="18" width="142" height="40" rx="10" fill="#FDFAF3" stroke="#EAD9C8" stroke-width="1.4"/>
+          <circle cx="28" cy="38" r="4" fill="#D4612A"/>
+          <text x="40" y="42" fill="#1A1410" font-size="12.5" font-weight="700">WhatsApp</text>
+
+          <rect x="10" y="73" width="142" height="40" rx="10" fill="#FDFAF3" stroke="#EAD9C8" stroke-width="1.4"/>
+          <circle cx="28" cy="93" r="4" fill="#D4612A"/>
+          <text x="40" y="97" fill="#1A1410" font-size="12.5" font-weight="700">CRM / Tienda</text>
+
+          <rect x="10" y="128" width="142" height="40" rx="10" fill="#FDFAF3" stroke="#EAD9C8" stroke-width="1.4"/>
+          <circle cx="28" cy="148" r="4" fill="#D4612A"/>
+          <text x="40" y="152" fill="#1A1410" font-size="12.5" font-weight="700">Facturas / ERP</text>
+        </g>
+
+        <!-- Center A13i OS core -->
+        <g>
+          <rect class="pulse-ring" x="266" y="44" width="148" height="98" rx="18" fill="none" stroke="#D4612A" stroke-width="2"/>
+          <rect x="272" y="50" width="136" height="86" rx="15" fill="#1A1410"/>
+          <text x="340" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700">A<tspan fill="#E15E3F">13</tspan>i OS</text>
+          <text x="340" y="106" text-anchor="middle" fill="#FFA47A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">DATOS VIVOS</text>
+          <text x="340" y="121" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="JetBrains Mono, monospace" font-size="9.5">+ AGENTES IA</text>
+        </g>
+
+        <!-- Right outcome cards -->
+        <g>
+          <rect x="504" y="20" width="166" height="72" rx="12" fill="rgba(212,97,42,0.08)" stroke="#D4612A" stroke-width="1.5"/>
+          <text x="520" y="50" fill="#D4612A" font-size="22" font-weight="900">85–98%</text>
+          <text x="520" y="70" fill="#1A1410" font-size="11.5" font-weight="700">Resuelto automático</text>
+          <text x="520" y="83" fill="#6B5A4A" font-family="JetBrains Mono, monospace" font-size="9">SIN HEADCOUNT EXTRA</text>
+
+          <rect x="504" y="102" width="166" height="64" rx="12" fill="#FDFAF3" stroke="#EAD9C8" stroke-width="1.4"/>
+          <text x="520" y="128" fill="#1A1410" font-size="16" font-weight="900">2–15% HITL</text>
+          <text x="520" y="145" fill="#6B5A4A" font-size="11" font-weight="600">Casos grises → Humano</text>
+          <text x="520" y="157" fill="#8C7A68" font-family="JetBrains Mono, monospace" font-size="9">CONTROL TOTAL</text>
+        </g>
+      </svg>
+    </div>
   </div>
 
   <!-- STATS BAR -->
@@ -1001,18 +1184,26 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="proof-card">
         <div class="proof-card-hd">
           <div class="proof-tag">Caso 01</div>
-          <div class="proof-title">Mindlin Developers — Desarrolladora inmobiliaria: hub conversacional y facturas con IA</div>
+          <div class="proof-title">Mindlin Developers — Hub conversacional y facturas con IA</div>
         </div>
         <div class="proof-body">
-          <p class="proof-context">Cada proyecto inmobiliario atendía consultas por canales separados y administración cargaba el 100% de las facturas y recibos a mano.</p>
           <div class="proof-number">98%<span class="proof-unit">menos carga manual (del 100% al 2%)</span></div>
-          <p class="proof-mechanism">Armamos un hub que integró toda su operación de canales conversacionales — chatbots de IA conectados a la knowledge base de cada proyecto inmobiliario — y automatizamos con IA el ingreso de facturas y recibos a través de WhatsApp, reduciendo la carga manual a solo un Human in the Loop para casos grises.</p>
-          <div class="proof-result">
-            <span class="proof-pill">Hub conversacional + knowledge base por proyecto</span>
-            <span class="proof-pill neutral">Facturas y recibos por WhatsApp con IA</span>
-            <span class="proof-pill neutral">HITL solo para el 2% de casos grises</span>
+          <div class="proof-viz">
+            <div class="viz-meta">
+              <span><strong>98% automatizado</strong> por WhatsApp + IA</span>
+              <span>2% HITL casos grises</span>
+            </div>
+            <div class="viz-track">
+              <div class="viz-fill" style="--w:98%"></div>
+              <div class="viz-fill muted" style="--w:2%"></div>
+            </div>
           </div>
-          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>100% de carga manual de facturas y recibos, y consultas dispersas por proyecto.</strong></p>
+          <p class="proof-mechanism">Integramos toda su operación conversacional en un hub (chatbots + knowledge base por proyecto) y automatizamos el ingreso de facturas y recibos por WhatsApp.</p>
+          <div class="proof-result">
+            <span class="proof-pill">Hub + KB por proyecto inmobiliario</span>
+            <span class="proof-pill neutral">Facturas y recibos vía WhatsApp</span>
+            <span class="proof-pill neutral">HITL solo para el 2%</span>
+          </div>
         </div>
       </div>
 
@@ -1022,18 +1213,26 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="proof-card">
         <div class="proof-card-hd">
           <div class="proof-tag">Caso 02</div>
-          <div class="proof-title">Colchones y Sommiers top 3 en ventas de Mercado Libre</div>
+          <div class="proof-title">Colchones y Sommiers top 3 en Mercado Libre — Posventa WhatsApp</div>
         </div>
         <div class="proof-body">
-          <p class="proof-context">El equipo tenía 50 consultas de posventa por WhatsApp. Todo manual, todo a persona.</p>
           <div class="proof-number">85%<span class="proof-unit">sin intervención humana</span></div>
-          <p class="proof-mechanism">Conectamos una base de conocimiento a los datos vivos de operación. Cada cliente recibía info de su pedido específico. El 15% que necesitaba criterio fue a humano.</p>
-          <div class="proof-result">
-            <span class="proof-pill">1.550 consultas resueltas automáticamente/mes</span>
-            <span class="proof-pill neutral">Sin agregar headcount</span>
-            <span class="proof-pill neutral">Sin alucinaciones de la IA</span>
+          <div class="proof-viz">
+            <div class="viz-meta">
+              <span><strong>85% IA con datos vivos</strong> (1.550/mes)</span>
+              <span>15% criterio humano</span>
+            </div>
+            <div class="viz-track">
+              <div class="viz-fill" style="--w:85%"></div>
+              <div class="viz-fill muted" style="--w:15%"></div>
+            </div>
           </div>
-          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>1.550 consultas absorbidas a mano por el equipo, mes tras mes.</strong></p>
+          <p class="proof-mechanism">Conectamos la base de conocimiento al estado vivo de cada pedido. Cada cliente recibe info exacta; solo el 15% complejo escala al equipo.</p>
+          <div class="proof-result">
+            <span class="proof-pill">1.550 consultas/mes resueltas</span>
+            <span class="proof-pill neutral">Sin headcount extra</span>
+            <span class="proof-pill neutral">Cero alucinaciones</span>
+          </div>
         </div>
       </div>
 
@@ -1043,17 +1242,28 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="proof-card own">
         <div class="proof-card-hd">
           <div class="proof-tag">Caso 03</div>
-          <div class="proof-title">HolaVeggie ebook con ventas 24/7 100% por WhatsApp</div>
+          <div class="proof-title">HolaVeggie — Ventas 24/7 y recupero automático por WhatsApp</div>
         </div>
         <div class="proof-body">
-          <p class="proof-context">El chatbot tenía más de 600 ventas pero estaba ciego: no podía medir nada de lo que pasaba adentro.</p>
-          <div class="proof-number">+40%<span class="proof-unit">conversión</span></div>
-          <p class="proof-mechanism">Incorporamos Human in the Loop para ver qué pasaba adentro. Mapeamos los puntos exactos de abandono y activamos recupero automático para los que cortaban sin comprar.</p>
-          <div class="proof-result">
-            <span class="proof-pill">Ventas recuperadas que se perdían en silencio</span>
-            <span class="proof-pill neutral">Probado en producción propia primero</span>
+          <div class="proof-number">+40%<span class="proof-unit">conversión en ventas</span></div>
+          <div class="proof-viz">
+            <div class="viz-meta">
+              <span>Chatbot ciego → HITL + recupero automático</span>
+              <strong style="color:var(--text);">+40% cierre</strong>
+            </div>
+            <svg class="viz-svg" viewBox="0 0 420 56" aria-hidden="true">
+              <line x1="8" y1="44" x2="412" y2="44" stroke="#EAD9C8" stroke-width="1" stroke-dasharray="3 3"/>
+              <path class="draw-curve" d="M 8 42 C 90 40, 150 38, 200 32 C 260 24, 320 14, 404 10" fill="none" stroke="#1A1410" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="200" cy="32" r="4" fill="#D4612A"/>
+              <text x="200" y="52" text-anchor="middle" fill="#8C7A68" font-family="JetBrains Mono, monospace" font-size="9">ACTIVAMOS HITL + RECUPERO</text>
+              <circle cx="404" cy="10" r="5" fill="#D4612A"/>
+            </svg>
           </div>
-          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>cada abandono caía en silencio, sin recupero, mes tras mes.</strong></p>
+          <p class="proof-mechanism">Sumamos visibilidad Human in the Loop sobre un bot con +600 ventas, detectamos los cortes exactos y activamos recupero automático 24/7.</p>
+          <div class="proof-result">
+            <span class="proof-pill">Abandonos recuperados 24/7</span>
+            <span class="proof-pill neutral">Probado en operación propia</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1066,17 +1276,26 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="proof-card">
         <div class="proof-card-hd">
           <div class="proof-tag">Caso 04</div>
-          <div class="proof-title">eCommerce multicanal, Finanzas y Administración — conciliación de pagos y órdenes</div>
+          <div class="proof-title">Finanzas &amp; Admin multicanal — Conciliación automática</div>
         </div>
         <div class="proof-body">
-          <p class="proof-context">El equipo de finanzas cruzaba a mano cada orden contra los pagos de cada pasarela y marketplace, todos los días del mes.</p>
-          <div class="proof-number">18 hs<span class="proof-unit">/ semana recuperadas</span></div>
-          <p class="proof-mechanism">Construimos un flujo que concilia automáticamente órdenes, pagos y comisiones de cada canal, y deja marcado solo lo que no cierra para revisión humana.</p>
-          <div class="proof-result">
-            <span class="proof-pill">Órdenes y pagos cruzados automáticamente por canal</span>
-            <span class="proof-pill neutral">Solo las excepciones llegan a un humano</span>
+          <div class="proof-number">18 hs<span class="proof-unit">/ semana recuperadas (≈72 hs/mes)</span></div>
+          <div class="proof-viz">
+            <div class="mini-pipe">
+              <span class="mp-node">Órdenes</span>
+              <span class="mp-arr">↔</span>
+              <span class="mp-node">Pasarelas &amp; ML</span>
+              <span class="mp-arr">→</span>
+              <span class="mp-node ac">Cruce automático IA</span>
+              <span class="mp-arr">→</span>
+              <span class="mp-node">Solo excepciones</span>
+            </div>
           </div>
-          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>18 hs/semana del equipo de finanzas (≈72 hs/mes) conciliando a mano.</strong></p>
+          <p class="proof-mechanism">Cruce automático diario de órdenes, pagos y comisiones por canal. Finanzas dejó de puntear planillas y solo revisa lo que no cierra.</p>
+          <div class="proof-result">
+            <span class="proof-pill">Cruce diario sin planillas</span>
+            <span class="proof-pill neutral">Solo excepciones a humano</span>
+          </div>
         </div>
       </div>
 
@@ -1086,17 +1305,26 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="proof-card">
         <div class="proof-card-hd">
           <div class="proof-tag">Caso 05</div>
-          <div class="proof-title">Marketing eCommerce para adquisición de usuarios y generación de contenido</div>
+          <div class="proof-title">Marketing &amp; Adquisición — Pipeline agéntico de contenido</div>
         </div>
         <div class="proof-body">
-          <p class="proof-context">El equipo de contenido tenía cinco herramientas distintas y nadie sabía bien lo que hacía el otro.</p>
-          <div class="proof-number">12 hs<span class="proof-unit">/ semana recuperadas</span></div>
-          <p class="proof-mechanism">Construimos un flujo agéntico que integró research, calendarización y generación de contenido por canal. Cada paso le pasaba el contexto al siguiente. El equipo publicó con revisión humana.</p>
-          <div class="proof-result">
-            <span class="proof-pill">Research + calendario + creación por canal</span>
-            <span class="proof-pill neutral">Un solo flujo integrado</span>
+          <div class="proof-number">12 hs<span class="proof-unit">/ semana recuperadas (≈48 hs/mes)</span></div>
+          <div class="proof-viz">
+            <div class="mini-pipe">
+              <span class="mp-node">Research</span>
+              <span class="mp-arr">→</span>
+              <span class="mp-node">Calendario</span>
+              <span class="mp-arr">→</span>
+              <span class="mp-node ac">Piezas por canal</span>
+              <span class="mp-arr">→</span>
+              <span class="mp-node">Revisión humana</span>
+            </div>
           </div>
-          <p class="proof-cost">Lo que se seguía perdiendo cada mes antes de tocarlo: <strong>12 hs/semana del equipo (≈48 hs/mes) en coordinación manual.</strong></p>
+          <p class="proof-mechanism">Reemplazamos 5 herramientas sueltas por un solo flujo agéntico donde cada etapa pasa contexto a la siguiente, con aprobación humana final.</p>
+          <div class="proof-result">
+            <span class="proof-pill">De 5 apps a 1 solo flujo</span>
+            <span class="proof-pill neutral">Revisión humana antes de publicar</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1105,31 +1333,44 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   <!-- CÓMO TRABAJAMOS -->
   <div class="process-section">
     <div class="process-eyebrow"><span class="dot"></span>Cómo trabajamos</div>
-    <div class="process-title">Nuestro día a día se resume en tres cosas...</div>
+    <div class="process-title">Tres fases, del diagnóstico a la adopción</div>
     <div class="process-steps">
       <div class="ps-card phase-1">
-        <div class="ps-bg-num">01</div>
-        <div class="ps-body">
-          <div class="ps-badge">FASE 01 · DIAGNÓSTICO</div>
-          <div class="ps-label">Identificar</div>
-          <p class="ps-desc">Todo empieza con claridad. Primero entendemos cómo trabaja tu equipo de verdad — dónde se pierde tiempo, qué frena las cosas, por qué se apila el trabajo. A partir de ahí, encontramos el 5% de oportunidades que vale la pena construir.</p>
+        <div class="ps-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="8"/>
+            <circle cx="12" cy="12" r="3" fill="rgba(212,97,42,0.18)"/>
+            <line x1="18" y1="18" x2="25" y2="25"/>
+          </svg>
         </div>
+        <div class="ps-badge">FASE 01 · DIAGNÓSTICO</div>
+        <div class="ps-label">Identificar</div>
+        <p class="ps-desc">Auditamos tu operación real y separamos el 5% de oportunidades con mayor retorno en horas y margen.</p>
       </div>
       <div class="ps-card phase-2">
-        <div class="ps-bg-num">02</div>
-        <div class="ps-body">
-          <div class="ps-badge">FASE 02 · ARQUITECTURA &amp; BUILD</div>
-          <div class="ps-label">Desarrollar</div>
-          <p class="ps-desc">Una vez que sabemos qué importa, nos movemos rápido y nos ponemos a construir. Planificamos y desarrollamos soluciones que se integran a tus sistemas actuales — hechas bien, para que funcionen exactamente como tienen que funcionar desde el día uno.</p>
+        <div class="ps-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#E15E3F" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="4" width="8" height="8" rx="2"/>
+            <rect x="17" y="4" width="8" height="8" rx="2"/>
+            <rect x="10" y="17" width="8" height="8" rx="2" fill="rgba(225,94,63,0.16)"/>
+            <path d="M11 8h6M7 12v3l5 2M21 12v3l-5 2"/>
+          </svg>
         </div>
+        <div class="ps-badge">FASE 02 · BUILD</div>
+        <div class="ps-label">Desarrollar</div>
+        <p class="ps-desc">Construimos e integramos agentes y flujos con Human in the Loop directo sobre tu stack actual.</p>
       </div>
       <div class="ps-card phase-3">
-        <div class="ps-bg-num">03</div>
-        <div class="ps-body">
-          <div class="ps-badge">FASE 03 · ADOPCIÓN</div>
-          <div class="ps-label">Adoptar</div>
-          <p class="ps-desc">Después lo hacemos real. Capacitamos a líderes y equipos y ajustamos sobre uso diario — para que la IA no sea adaptada, sino adoptada. Cuando nos corremos, ya no es un proyecto: es simplemente cómo se trabaja.</p>
+        <div class="ps-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#1A1410" stroke-width="2" stroke-linecap="round">
+            <circle cx="14" cy="9" r="4" fill="rgba(26,20,16,0.1)"/>
+            <path d="M6 23c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+            <path d="M20 7l2 2 4-4" stroke="#D4612A"/>
+          </svg>
         </div>
+        <div class="ps-badge">FASE 03 · ADOPCIÓN</div>
+        <div class="ps-label">Adoptar</div>
+        <p class="ps-desc">Capacitamos a líderes y equipos sobre uso diario para que la IA no sea adaptada, sino adoptada.</p>
       </div>
     </div>
   </div>

@@ -273,6 +273,35 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     font-size: 15.5px; color: var(--muted); line-height: 1.65;
   }
 
+  /* ── ARCHITECTURAL BLUEPRINT (ANIMATED) ── */
+  .arch-wrap {
+    margin-top: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 26px 18px;
+    box-shadow: 0 4px 20px rgba(31, 20, 16, 0.05);
+    position: relative; overflow: hidden;
+  }
+  .arch-wrap::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(140, 122, 104, 0.22) 1px, transparent 1px);
+    background-size: 20px 20px; opacity: 0.55; pointer-events: none;
+  }
+  .arch-hd {
+    position: relative; z-index: 1;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 12px;
+  }
+  .arch-hd .live { color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+  .arch-hd .live i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 1.8s infinite; display: inline-block; }
+  .arch-wrap svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+  @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+  .aflow { stroke-dasharray: 5 5; animation: dashFlow 1.7s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .aflow { animation: none; } }
+
   /* ── 01 · PILARES DEL SISTEMA OPERATIVO DE IA ── */
   .sys-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
@@ -285,7 +314,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     border: 1px solid var(--border);
     border-top: 3px solid var(--accent);
     border-radius: 18px;
-    padding: 28px 26px;
+    padding: 26px 24px;
     box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
     display: flex; flex-direction: column; gap: 10px;
     transition: transform 0.18s, box-shadow 0.18s;
@@ -294,6 +323,13 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   .sys-top {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
+  .sys-ico-row { display: flex; align-items: center; gap: 12px; }
+  .sys-ico {
+    width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+    background: rgba(212, 97, 42, 0.08); border: 1px solid rgba(212, 97, 42, 0.22);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sys-ico svg { width: 22px; height: 22px; }
   .sys-tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
@@ -308,25 +344,14 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   .sys-card h3 {
     font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
   }
-  .sys-card p { font-size: 14.5px; color: var(--muted); line-height: 1.65; }
-  .sys-list {
-    list-style: none; margin-top: 6px; padding-top: 12px;
-    border-top: 1px dashed var(--border);
-    display: flex; flex-direction: column; gap: 6px;
-  }
-  .sys-list li {
-    font-size: 13px; color: var(--dim);
-    display: flex; align-items: baseline; gap: 8px;
-  }
-  .sys-list li::before { content: '→'; color: var(--accent); font-weight: 700; font-size: 11px; }
+  .sys-card p { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
 
-  /* ── 02 · EL MÉTODO EN 4 FASES ── */
+  /* ── 02 · EL MÉTODO ── */
   .method-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
     margin-top: 28px;
   }
-  @media (max-width: 960px) { .method-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .method-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 780px) { .method-grid { grid-template-columns: 1fr; } }
 
   .mstep {
     background: var(--card);
@@ -354,7 +379,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 28px 24px;
+    padding: 26px 24px;
     display: flex; flex-direction: column; gap: 12px;
     box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
   }
@@ -376,20 +401,23 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     font-size: 13.5px; color: var(--text); font-weight: 600;
     padding: 10px 12px; border-radius: 10px;
     background: var(--card-2); border: 1px solid var(--border);
-    line-height: 1.5;
+    line-height: 1.48;
   }
-  .fcard p { font-size: 14px; color: var(--muted); line-height: 1.65; }
-  .fcard-ul {
-    list-style: none; display: flex; flex-direction: column; gap: 8px;
-    margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border);
+  .fcard p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .fmeters {
+    display: grid; gap: 8px;
+    padding-top: 10px; border-top: 1px solid var(--border);
   }
-  .fcard-ul li {
-    font-size: 13.5px; color: var(--muted); line-height: 1.5;
-    display: flex; align-items: baseline; gap: 8px;
+  .fmeter-row { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 10px; }
+  .fmeter-lbl {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim);
   }
-  .fcard-ul li::before { content: '✓'; color: var(--accent); font-weight: 800; font-size: 12px; flex-shrink: 0; }
+  .fmeter-bar { height: 6px; border-radius: 999px; background: #EDE3D5; overflow: hidden; }
+  .fmeter-bar span { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .fmeter-bar.dark span { background: var(--text); }
   .fcard-link {
-    margin-top: auto; padding-top: 10px;
+    margin-top: auto; padding-top: 8px;
     font-size: 13.5px; font-weight: 700; color: var(--accent);
     display: inline-flex; align-items: center; gap: 6px;
   }
@@ -528,65 +556,126 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
         <a class="hero-cta-btn" href="/#appForm">Agendá tu Sesión de Llamada Estratégica →</a>
         <a class="hero-sec-link" href="/">Ver 5 casos reales implementados →</a>
       </div>
+
+      <!-- ANIMATED SYSTEM ARCHITECTURE BLUEPRINT -->
+      <div class="arch-wrap" aria-label="Arquitectura del Sistema Operativo de IA">
+        <div class="arch-hd">
+          <span>Arquitectura · Sistema Operativo de IA</span>
+          <span class="live"><i aria-hidden="true"></i>Conectado a tu stack</span>
+        </div>
+        <svg viewBox="0 0 920 200" font-family="Inter, sans-serif" role="img" aria-label="Tus canales y sistemas conectados a la capa A13i (Base de conocimiento viva, Agentes y Human in the Loop) generando impacto directo en P&L">
+          <!-- Left connectors -->
+          <path class="aflow" d="M 190 36 C 248 36, 260 100, 314 100" fill="none" stroke="#D4612A" stroke-width="2"/>
+          <path class="aflow" d="M 190 100 L 314 100" fill="none" stroke="#D4612A" stroke-width="2"/>
+          <path class="aflow" d="M 190 164 C 248 164, 260 100, 314 100" fill="none" stroke="#D4612A" stroke-width="2"/>
+
+          <!-- Right connectors -->
+          <path class="aflow" d="M 606 100 C 660 100, 672 46, 720 46" fill="none" stroke="#D4612A" stroke-width="2.2"/>
+          <path class="aflow" d="M 606 100 L 720 100" fill="none" stroke="#D4612A" stroke-width="2.2"/>
+          <path class="aflow" d="M 606 100 C 660 100, 672 154, 720 154" fill="none" stroke="#8C7A68" stroke-width="1.8"/>
+
+          <!-- Left column: Existing Stack -->
+          <text x="10" y="12" fill="#8C7A68" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">TU STACK ACTUAL</text>
+          <rect x="8" y="20" width="182" height="34" rx="9" fill="#FDFAF3" stroke="#EAD9C8"/>
+          <circle cx="24" cy="37" r="3.5" fill="#D4612A"/>
+          <text x="36" y="41" fill="#1A1410" font-size="12" font-weight="700">WhatsApp &amp; Canales</text>
+
+          <rect x="8" y="83" width="182" height="34" rx="9" fill="#FDFAF3" stroke="#EAD9C8"/>
+          <circle cx="24" cy="100" r="3.5" fill="#D4612A"/>
+          <text x="36" y="104" fill="#1A1410" font-size="12" font-weight="700">CRM, Tienda &amp; ERP</text>
+
+          <rect x="8" y="146" width="182" height="34" rx="9" fill="#FDFAF3" stroke="#EAD9C8"/>
+          <circle cx="24" cy="163" r="3.5" fill="#D4612A"/>
+          <text x="36" y="167" fill="#1A1410" font-size="12" font-weight="700">Pasarelas &amp; Docs</text>
+
+          <!-- Center: A13i OS Layer -->
+          <rect x="314" y="16" width="292" height="168" rx="18" fill="#1A1410"/>
+          <text x="460" y="44" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700">A<tspan fill="#E15E3F">13</tspan>i · AI OPERATING SYSTEM</text>
+          <rect x="334" y="58" width="252" height="32" rx="8" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+          <text x="460" y="78" text-anchor="middle" fill="#FFA47A" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">01 · BASE DE CONOCIMIENTO VIVA</text>
+          <rect x="334" y="98" width="252" height="32" rx="8" fill="rgba(212,97,42,0.22)" stroke="#D4612A"/>
+          <text x="460" y="118" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">02 · AGENTES &amp; WORKFLOWS</text>
+          <rect x="334" y="138" width="252" height="32" rx="8" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+          <text x="460" y="158" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">03 · HUMAN IN THE LOOP (HITL)</text>
+
+          <!-- Right column: Outcomes -->
+          <text x="722" y="12" fill="#D4612A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">IMPACTO EN P&amp;L</text>
+          <rect x="720" y="24" width="192" height="44" rx="10" fill="rgba(212,97,42,0.08)" stroke="#D4612A"/>
+          <text x="736" y="44" fill="#D4612A" font-size="13.5" font-weight="900">–98% carga manual</text>
+          <text x="736" y="59" fill="#6B5A4A" font-size="10.5">Comprobantes y backoffice</text>
+
+          <rect x="720" y="78" width="192" height="44" rx="10" fill="rgba(212,97,42,0.08)" stroke="#D4612A"/>
+          <text x="736" y="98" fill="#D4612A" font-size="13.5" font-weight="900">+40% conversión</text>
+          <text x="736" y="113" fill="#6B5A4A" font-size="10.5">Recupero automático 24/7</text>
+
+          <rect x="720" y="132" width="192" height="44" rx="10" fill="#FDFAF3" stroke="#EAD9C8"/>
+          <text x="736" y="152" fill="#1A1410" font-size="13.5" font-weight="900">IA adoptada</text>
+          <text x="736" y="167" fill="#6B5A4A" font-size="10.5">Tu equipo opera con autonomía</text>
+        </svg>
+      </div>
     </header>
 
     <!-- 01 · QUÉ CONSTRUIMOS -->
     <section>
       <div class="slab"><span class="snum">01</span> Qué construimos</div>
       <h2>Cuatro pilares, conectados a tus datos reales</h2>
-      <p class="sec-sub">En lugar de apps genéricas de estante, diseñamos cada flujo sobre tus canales, tus sistemas y las reglas de tu negocio. Referencias reales de sistemas ya en producción:</p>
+      <p class="sec-sub">Sistemas construidos sobre tus canales y reglas de negocio — con resultados probados en producción:</p>
 
       <div class="sys-grid">
         <article class="sys-card">
           <div class="sys-top">
-            <span class="sys-tag">Atención &amp; Hub Conversacional</span>
-            <span class="sys-ref">Ref.: 85% sin intervención humana</span>
+            <div class="sys-ico-row">
+              <div class="sys-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.1-1L3 20l1.2-4.8A8.5 8.5 0 1 1 21 11.5z"/><circle cx="9.5" cy="11.5" r="1" fill="#D4612A"/><circle cx="14.5" cy="11.5" r="1" fill="#D4612A"/></svg>
+              </div>
+              <span class="sys-tag">Atención &amp; Hub</span>
+            </div>
+            <span class="sys-ref">Ref.: 85% sin humano</span>
           </div>
           <h3>Agentes de soporte y hubs multicanal</h3>
-          <p>Centralizamos canales conversacionales (WhatsApp, web, redes) con chatbots de IA conectados a la base de conocimiento viva de tus pedidos, productos o proyectos.</p>
-          <ul class="sys-list">
-            <li>Respuestas con datos vivos de cada cliente, sin alucinaciones</li>
-            <li>Derivación inteligente al equipo solo cuando hace falta criterio</li>
-          </ul>
+          <p>Centralizamos WhatsApp, web y redes con chatbots conectados a datos vivos de pedidos o proyectos. Solo lo complejo escala al equipo.</p>
         </article>
 
         <article class="sys-card">
           <div class="sys-top">
-            <span class="sys-tag">Ventas &amp; Conversión</span>
+            <div class="sys-ico-row">
+              <div class="sys-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>
+              </div>
+              <span class="sys-tag">Ventas &amp; Conversión</span>
+            </div>
             <span class="sys-ref">Ref.: +40% conversión</span>
           </div>
-          <h3>Flujos de calificación y recupero 24/7</h3>
-          <p>Mapeamos exactamente dónde se caen las conversaciones y carritos, activamos seguimiento automático por WhatsApp y sumamos visibilidad Human in the Loop sobre el embudo.</p>
-          <ul class="sys-list">
-            <li>Recupero automático de leads que cortaban en silencio</li>
-            <li>Métricas reales de conversación para iterar el cierre</li>
-          </ul>
+          <h3>Calificación y recupero 24/7</h3>
+          <p>Detectamos cortes en conversaciones y carritos, activamos seguimiento automático por WhatsApp y sumamos métricas HITL sobre el cierre.</p>
         </article>
 
         <article class="sys-card">
           <div class="sys-top">
-            <span class="sys-tag">Finanzas &amp; Backoffice</span>
-            <span class="sys-ref">Ref.: 98% menos carga manual</span>
+            <div class="sys-ico-row">
+              <div class="sys-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 16l1.5 1.5L19 15"/></svg>
+              </div>
+              <span class="sys-tag">Finanzas &amp; Backoffice</span>
+            </div>
+            <span class="sys-ref">Ref.: 98% menos carga</span>
           </div>
-          <h3>Comprobantes, conciliación y administración con HITL</h3>
-          <p>Automatizamos el ingreso de facturas y recibos vía WhatsApp y el cruce diario de órdenes, pagos y comisiones entre pasarelas y marketplaces.</p>
-          <ul class="sys-list">
-            <li>De 100% carga manual a solo un 2% de casos grises para revisión</li>
-            <li>Hasta 18 hs/semana liberadas en equipos de finanzas y admin</li>
-          </ul>
+          <h3>Comprobantes y conciliación con HITL</h3>
+          <p>Ingreso automático de facturas y recibos vía WhatsApp y cruce diario de órdenes y pagos. Tu equipo solo revisa el 2% de casos grises.</p>
         </article>
 
         <article class="sys-card">
           <div class="sys-top">
-            <span class="sys-tag">Operación &amp; Conocimiento</span>
+            <div class="sys-ico-row">
+              <div class="sys-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M9 6h6M7.5 8.5l3.5 7M16.5 8.5l-3.5 7"/></svg>
+              </div>
+              <span class="sys-tag">Operación &amp; Conocimiento</span>
+            </div>
             <span class="sys-ref">Ref.: 12 hs/sem ahorradas</span>
           </div>
-          <h3>Capa de conocimiento y workflows internos</h3>
-          <p>Unimos CRM, documentación interna, research, generación de contenido y reportes ejecutivos en flujos agénticos donde cada paso le pasa contexto al siguiente.</p>
-          <ul class="sys-list">
-            <li>Un solo flujo conectado en vez de 5 herramientas aisladas</li>
-            <li>Revisión humana en los puntos críticos de publicación o decisión</li>
-          </ul>
+          <h3>Capa de conocimiento y workflows</h3>
+          <p>Unimos CRM, documentación interna, research y contenido en un solo flujo agéntico integrado, con aprobación humana en puntos críticos.</p>
         </article>
       </div>
     </section>
@@ -595,23 +684,23 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     <section>
       <div class="slab"><span class="snum">02</span> El método A13i</div>
       <h2>De herramientas dispersas a operación autónoma</h2>
-      <p class="sec-sub">Empezamos por las victorias rápidas que devuelven la inversión primero y construimos sobre tus sistemas actuales, sin obligarte a tirar lo que ya funciona.</p>
+      <p class="sec-sub">Empezamos por las victorias rápidas que devuelven la inversión primero y construimos sobre tus sistemas actuales.</p>
 
-      <div class="method-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <div class="method-grid">
         <article class="mstep">
           <div class="mstep-num">FASE 01 · DIAGNÓSTICO</div>
           <h3>Identificar</h3>
-          <p>Auditamos cómo trabaja tu equipo hoy, detectamos los cuellos de botella reales y separamos el 5% de oportunidades con mayor retorno inmediato.</p>
+          <p>Auditamos tu operación real y separamos el 5% de oportunidades con mayor retorno inmediato.</p>
         </article>
         <article class="mstep">
-          <div class="mstep-num">FASE 02 · ARQUITECTURA &amp; BUILD</div>
+          <div class="mstep-num">FASE 02 · BUILD</div>
           <h3>Desarrollar</h3>
-          <p>Diseñamos el Sistema Operativo de IA sobre tus datos vivos y canales actuales (WhatsApp, CRM, ERP, pasarelas) y desplegamos agentes con Human in the Loop en producción.</p>
+          <p>Diseñamos el Sistema Operativo de IA sobre tus datos vivos y desplegamos agentes con Human in the Loop.</p>
         </article>
         <article class="mstep">
           <div class="mstep-num">FASE 03 · ADOPCIÓN</div>
           <h3>Adoptar</h3>
-          <p>Capacitamos a líderes y equipos y ajustamos sobre uso real — para que la IA no sea adaptada, sino adoptada en el trabajo diario.</p>
+          <p>Capacitamos a líderes y equipos sobre uso diario — para que la IA no sea adaptada, sino adoptada.</p>
         </article>
       </div>
     </section>
@@ -620,43 +709,43 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     <section>
       <div class="slab"><span class="snum">03</span> Cómo se contrata</div>
       <h2>Tres formatos de trabajo, según tu etapa</h2>
-      <p class="sec-sub">No encajamos todas las empresas en la misma caja. En la Sesión de Llamada Estratégica definimos qué esquema tiene más sentido para tu equipo y tu retorno.</p>
+      <p class="sec-sub">En la Sesión de Llamada Estratégica definimos qué esquema tiene más sentido para tu equipo y retorno.</p>
 
       <div class="format-grid">
         <article class="fcard featured">
           <div class="fcard-kicker">Formato 01 · Más elegido</div>
           <h3>Implementación 1:1 (Done-For-You)</h3>
-          <div class="fcard-for">Para empresas que quieren el sistema funcionando en producción sin armar equipo técnico interno.</div>
-          <p>Entramos a tu operación, diseñamos la arquitectura, desarrollamos las automatizaciones y agentes a medida y capacitamos a tu equipo para operarlos.</p>
-          <ul class="fcard-ul">
-            <li>Alcance cerrado por proceso con retorno medible</li>
-            <li>Integración directa sobre tu stack actual</li>
-            <li>Transferencia, documentación y adopción real</li>
-          </ul>
+          <div class="fcard-for">Querés el sistema corriendo en producción sin armar equipo técnico interno.</div>
+          <p>Diseñamos, desarrollamos e integramos sobre tu stack actual y capacitamos al equipo.</p>
+          <div class="fmeters" aria-label="Perfil del formato">
+            <div class="fmeter-row"><span class="fmeter-lbl">Build 1:1</span><div class="fmeter-bar"><span style="width:100%"></span></div></div>
+            <div class="fmeter-row"><span class="fmeter-lbl">Velocidad</span><div class="fmeter-bar"><span style="width:92%"></span></div></div>
+            <div class="fmeter-row"><span class="fmeter-lbl">Largo plazo</span><div class="fmeter-bar dark"><span style="width:55%"></span></div></div>
+          </div>
         </article>
 
         <article class="fcard">
           <div class="fcard-kicker">Formato 02 · Dirección + Equipo</div>
           <h3>Fractional Chief AI Officer</h3>
-          <div class="fcard-for">Para empresas que ya tienen equipo interno (o quieren construirlo) y necesitan dirección y criterio técnico-comercial.</div>
-          <p>Nos sentamos en tu mesa de dirección para definir el roadmap de IA, priorizar iniciativas por P&amp;L, revisar arquitecturas y acelerar a tu equipo.</p>
-          <ul class="fcard-ul">
-            <li>Priorización de quick wins vs. apuestas estructurales</li>
-            <li>Acompañamiento semanal y revisión técnica</li>
-            <li>Criterio independiente, sin vender licencias de terceros</li>
-          </ul>
+          <div class="fcard-for">Ya tenés equipo interno y necesitás criterio, arquitectura y velocidad.</div>
+          <p>Roadmap por P&amp;L, revisión técnica semanal y acompañamiento continuo a tu equipo.</p>
+          <div class="fmeters" aria-label="Perfil del formato">
+            <div class="fmeter-row"><span class="fmeter-lbl">Dirección</span><div class="fmeter-bar"><span style="width:100%"></span></div></div>
+            <div class="fmeter-row"><span class="fmeter-lbl">Capacitación</span><div class="fmeter-bar"><span style="width:90%"></span></div></div>
+            <div class="fmeter-row"><span class="fmeter-lbl">Largo plazo</span><div class="fmeter-bar dark"><span style="width:80%"></span></div></div>
+          </div>
         </article>
 
         <article class="fcard">
           <div class="fcard-kicker">Formato 03 · Incentivos alineados</div>
           <h3>Co-inversión / Equity</h3>
-          <div class="fcard-for">Para compañías con facturación y operación consolidada donde la IA puede mover el EBITDA o la escala.</div>
-          <p>Combinamos nuestra dirección e implementación core con un esquema variable por resultados o participación societaria de largo plazo.</p>
-          <ul class="fcard-ul">
-            <li>Incentivos 100% del mismo lado de la mesa</li>
-            <li>Acompañamiento continuo en cada etapa de escala</li>
-            <li>Evaluado caso a caso sobre números reales</li>
-          </ul>
+          <div class="fcard-for">Operación consolidada donde la IA mueve el EBITDA o destraba escala.</div>
+          <p>Dirección e infraestructura core atadas a variable por resultados o participación societaria.</p>
+          <div class="fmeters" aria-label="Perfil del formato">
+            <div class="fmeter-row"><span class="fmeter-lbl">Alineación</span><div class="fmeter-bar"><span style="width:100%"></span></div></div>
+            <div class="fmeter-row"><span class="fmeter-lbl">Infra core</span><div class="fmeter-bar"><span style="width:95%"></span></div></div>
+            <div class="fmeter-row"><span class="fmeter-lbl">Largo plazo</span><div class="fmeter-bar dark"><span style="width:100%"></span></div></div>
+          </div>
           <a class="fcard-link" href="/equity">Ver cómo funciona nuestro modelo de equity →</a>
         </article>
       </div>
