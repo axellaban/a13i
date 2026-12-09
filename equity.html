@@ -478,45 +478,40 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
             <p style="margin-top:12px">Oliver Hart y Bengt Holmström ganaron el <a href="https://www.nobelprize.org/prizes/economic-sciences/2016/summary/" target="_blank" rel="noopener">Premio Nobel de Economía 2016</a> diseñando contratos donde el retorno de quien construye depende del resultado de quien contrata.</p>
           </div>
         </div>
-        <div class="inc" aria-label="Diagrama visual: Quién gana con qué">
+        <div class="inc" aria-label="Alineación de incentivos">
           <div class="lb">Alineación de incentivos</div>
-          <svg viewBox="0 0 420 278" font-family="Inter, sans-serif" role="img" aria-label="Consultora por hora y SaaS tienen vectores desalineados del margen; A13i alinea su retorno con el crecimiento del cliente" style="display:block;width:100%;height:auto;margin-top:8px;">
-            <!-- Row 1: Consultora -->
-            <rect x="0" y="6" width="420" height="74" rx="12" fill="#FDFAF3" stroke="#EAD9C8"/>
-            <text x="16" y="30" fill="#1A1410" font-size="13.5" font-weight="800">Consultora / dev por hora</text>
-            <text x="16" y="48" fill="#8C7A68" font-size="11.5">Gana más si el proyecto tarda más</text>
-            <!-- Diverging arrows -->
-            <path d="M 272 44 L 392 26" stroke="#8C7A68" stroke-width="2" stroke-dasharray="4 3"/>
-            <path d="M 392 26 l-9 -2 3 8 z" fill="#8C7A68"/>
-            <path d="M 272 44 L 392 62" stroke="#C9B7A2" stroke-width="2"/>
-            <path d="M 392 62 l-9 2 3 -8 z" fill="#C9B7A2"/>
-            <text x="394" y="20" text-anchor="end" fill="#8C7A68" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">HORAS</text>
-            <text x="394" y="74" text-anchor="end" fill="#B7A692" font-family="JetBrains Mono, monospace" font-size="8.5">TU MARGEN</text>
-
-            <!-- Row 2: SaaS / Prompts -->
-            <rect x="0" y="94" width="420" height="74" rx="12" fill="#FDFAF3" stroke="#EAD9C8"/>
-            <text x="16" y="118" fill="#1A1410" font-size="13.5" font-weight="800">SaaS / agencia de prompts</text>
-            <text x="16" y="136" fill="#8C7A68" font-size="11.5">Cobra licencias aunque nadie adopte</text>
-            <path d="M 272 132 L 392 114" stroke="#8C7A68" stroke-width="2" stroke-dasharray="4 3"/>
-            <path d="M 392 114 l-9 -2 3 8 z" fill="#8C7A68"/>
-            <path d="M 272 132 L 392 150" stroke="#C9B7A2" stroke-width="2"/>
-            <path d="M 392 150 l-9 2 3 -8 z" fill="#C9B7A2"/>
-            <text x="394" y="108" text-anchor="end" fill="#8C7A68" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">LICENCIAS</text>
-            <text x="394" y="162" text-anchor="end" fill="#B7A692" font-family="JetBrains Mono, monospace" font-size="8.5">ADOPCIÓN</text>
-
-            <!-- Row 3: A13i aligned -->
-            <rect x="0" y="182" width="420" height="88" rx="12" fill="rgba(212,97,42,0.07)" stroke="#D4612A" stroke-width="1.6"/>
-            <text x="16" y="209" fill="#D4612A" font-size="15" font-weight="900">A13i</text>
-            <text x="16" y="229" fill="#1A1410" font-size="11.5" font-weight="600">Mismo vector: margen, horas y escala</text>
-            <text x="16" y="249" fill="#6B5A4A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">INCENTIVOS 100% ALINEADOS</text>
-            <!-- Parallel orange vectors -->
-            <line x1="272" y1="216" x2="390" y2="216" stroke="#D4612A" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M 398 216 l-10 -5 v10 z" fill="#D4612A"/>
-            <line x1="272" y1="238" x2="390" y2="238" stroke="#1A1410" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M 398 238 l-10 -5 v10 z" fill="#1A1410"/>
-            <text x="394" y="207" text-anchor="end" fill="#D4612A" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">TU CRECIMIENTO</text>
-            <text x="394" y="256" text-anchor="end" fill="#1A1410" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">RETORNO A13i</text>
-          </svg>
+          <div style="display:grid;gap:10px;margin-top:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:12px;background:#FDFAF3;border:1px solid #EAD9C8;">
+              <div>
+                <b style="display:block;font-size:14.5px;font-weight:800;color:#1A1410;">Consultora / dev por hora</b>
+                <span style="display:block;font-size:12.5px;color:#8C7A68;margin-top:2px;">Gana más si el proyecto tarda más</span>
+              </div>
+              <svg viewBox="0 0 64 42" width="58" height="38" style="flex-shrink:0;" aria-hidden="true">
+                <path d="M4 21 L54 7" stroke="#8C7A68" stroke-width="2" stroke-dasharray="4 3"/><path d="M54 7 l-8 -2 3 7 z" fill="#8C7A68"/>
+                <path d="M4 21 L54 35" stroke="#C9B7A2" stroke-width="2"/><path d="M54 35 l-8 2 3 -7 z" fill="#C9B7A2"/>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:12px;background:#FDFAF3;border:1px solid #EAD9C8;">
+              <div>
+                <b style="display:block;font-size:14.5px;font-weight:800;color:#1A1410;">SaaS / agencia de prompts</b>
+                <span style="display:block;font-size:12.5px;color:#8C7A68;margin-top:2px;">Cobra licencias aunque nadie adopte</span>
+              </div>
+              <svg viewBox="0 0 64 42" width="58" height="38" style="flex-shrink:0;" aria-hidden="true">
+                <path d="M4 21 L54 7" stroke="#8C7A68" stroke-width="2" stroke-dasharray="4 3"/><path d="M54 7 l-8 -2 3 7 z" fill="#8C7A68"/>
+                <path d="M4 21 L54 35" stroke="#C9B7A2" stroke-width="2"/><path d="M54 35 l-8 2 3 -7 z" fill="#C9B7A2"/>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:12px;background:rgba(212,97,42,0.08);border:1.5px solid #D4612A;">
+              <div>
+                <b style="display:block;font-size:15.5px;font-weight:900;color:#D4612A;">A13i</b>
+                <span style="display:block;font-size:13px;color:#1A1410;font-weight:600;margin-top:2px;">Mismo vector: tu margen y nuestro retorno</span>
+              </div>
+              <svg viewBox="0 0 64 42" width="58" height="38" style="flex-shrink:0;" aria-hidden="true">
+                <line x1="4" y1="13" x2="50" y2="13" stroke="#D4612A" stroke-width="2.6" stroke-linecap="round"/><path d="M58 13 l-9 -5 v10 z" fill="#D4612A"/>
+                <line x1="4" y1="29" x2="50" y2="29" stroke="#1A1410" stroke-width="2.4" stroke-linecap="round"/><path d="M58 29 l-9 -5 v10 z" fill="#1A1410"/>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -566,37 +561,38 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="intro">
         <p>Conseguir capital o herramientas es fácil. Lo escaso es conectar negocio, arquitectura de IA y adopción real en el orden correcto.</p>
       </div>
-      <!-- 3-to-1 Visual Convergence Card -->
-      <div style="margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 24px;box-shadow:0 2px 14px rgba(31,20,16,0.04);">
-        <svg viewBox="0 0 760 132" font-family="Inter, sans-serif" role="img" aria-label="Arquitectura de IA, Criterio de negocio y Adopción del equipo convergen en EBITDA y escala" style="display:block;width:100%;height:auto;">
-          <rect x="4" y="8" width="210" height="32" rx="8" fill="#FDFAF3" stroke="#EAD9C8"/>
-          <circle cx="20" cy="24" r="3.5" fill="#D4612A"/>
-          <text x="32" y="28" fill="#1A1410" font-size="12" font-weight="700">Arquitectura de IA</text>
-
-          <rect x="4" y="50" width="210" height="32" rx="8" fill="#FDFAF3" stroke="#EAD9C8"/>
-          <circle cx="20" cy="66" r="3.5" fill="#D4612A"/>
-          <text x="32" y="70" fill="#1A1410" font-size="12" font-weight="700">Criterio de negocio &amp; P&amp;L</text>
-
-          <rect x="4" y="92" width="210" height="32" rx="8" fill="#FDFAF3" stroke="#EAD9C8"/>
-          <circle cx="20" cy="108" r="3.5" fill="#D4612A"/>
-          <text x="32" y="112" fill="#1A1410" font-size="12" font-weight="700">Capacitación → Adopción</text>
-
-          <path d="M 218 24 C 280 24, 300 66, 360 66" fill="none" stroke="#D4612A" stroke-width="2" stroke-dasharray="5 4"/>
-          <path d="M 218 66 L 360 66" fill="none" stroke="#D4612A" stroke-width="2" stroke-dasharray="5 4"/>
-          <path d="M 218 108 C 280 108, 300 66, 360 66" fill="none" stroke="#D4612A" stroke-width="2" stroke-dasharray="5 4"/>
-
-          <rect x="364" y="22" width="150" height="88" rx="14" fill="#1A1410"/>
-          <text x="439" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="700">A<tspan fill="#E15E3F">13</tspan>i</text>
-          <text x="439" y="81" text-anchor="middle" fill="#FFA47A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">SOCIO OPERATIVO</text>
-
-          <line x1="518" y1="66" x2="574" y2="66" stroke="#D4612A" stroke-width="2.5"/>
-          <path d="M 582 66 l-10 -5 v10 z" fill="#D4612A"/>
-
-          <rect x="586" y="22" width="170" height="88" rx="14" fill="rgba(212,97,42,0.08)" stroke="#D4612A" stroke-width="1.5"/>
-          <text x="671" y="57" text-anchor="middle" fill="#D4612A" font-size="16" font-weight="900">EBITDA &amp; Escala</text>
-          <text x="671" y="77" text-anchor="middle" fill="#1A1410" font-size="11.5" font-weight="600">IA adoptada, no</text>
-          <text x="671" y="92" text-anchor="middle" fill="#6B5A4A" font-size="11.5">solo adaptada</text>
-        </svg>
+      <!-- Responsive 3-to-1 Convergence Card -->
+      <style>
+        .eq-conv{margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 2px 14px rgba(31,20,16,.04);display:grid;grid-template-columns:minmax(0,1.15fr) 32px minmax(0,.85fr) 32px minmax(0,1fr);align-items:center;gap:10px;}
+        .eq-pills{display:flex;flex-direction:column;gap:8px;}
+        .eq-pill{display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:10px;background:var(--card-2);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--text);}
+        .eq-pill::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+        .eq-core{background:var(--text);color:#fff;border-radius:14px;padding:22px 16px;text-align:center;}
+        .eq-core b{display:block;font-family:'Space Grotesk','Inter',sans-serif;font-size:22px;font-weight:700;line-height:1;}
+        .eq-core b span{color:var(--accent-2);}
+        .eq-core small{display:block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;color:#FFA47A;}
+        .eq-out{background:rgba(212,97,42,.08);border:1.5px solid var(--accent);border-radius:14px;padding:20px 16px;text-align:center;}
+        .eq-out b{display:block;font-size:17px;font-weight:900;color:var(--accent);}
+        .eq-out span{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.45;}
+        .eq-arr{display:flex;align-items:center;justify-content:center;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;}
+        .eq-arr .v{display:none;}
+        .btn-primary{justify-content:center;text-align:center;}
+        @media(max-width:780px){
+          .eq-conv{grid-template-columns:1fr;padding:18px 16px;gap:10px;}
+          .eq-arr .h{display:none;}
+          .eq-arr .v{display:inline;}
+        }
+      </style>
+      <div class="eq-conv" aria-label="Arquitectura de IA, Criterio de negocio y Adopción convergen en EBITDA y escala">
+        <div class="eq-pills">
+          <div class="eq-pill">Arquitectura de IA</div>
+          <div class="eq-pill">Criterio de negocio &amp; P&amp;L</div>
+          <div class="eq-pill">Capacitación → Adopción</div>
+        </div>
+        <div class="eq-arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>
+        <div class="eq-core"><b>A<span>13</span>i</b><small>SOCIO OPERATIVO</small></div>
+        <div class="eq-arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>
+        <div class="eq-out"><b>EBITDA &amp; Escala</b><span>IA adoptada, no solo adaptada</span></div>
       </div>
       <p class="punch">Por eso en A13i operamos como un socio estratégico que, en vez de capital, aporta <b>arquitectura de IA, criterio de negocio y ejecución en producción</b>. Además, capacitamos a líderes y equipos para que la IA no sea adaptada, sino <b>adoptada</b>.</p>
       <div class="more"><a href="/soluciones">Ver qué construimos y cómo trabajamos <span class="aro">→</span></a></div>

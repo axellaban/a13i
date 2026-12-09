@@ -672,28 +672,43 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="slab"><span class="snum">02</span> Los capítulos</div>
       <h2>Cuatro etapas, de hoy hacia atrás</h2>
 
-      <!-- Visual Interactive Timeline -->
-      <div style="margin:22px 0 24px;padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow-x:auto;" aria-label="Línea de tiempo de trayectoria">
-        <div style="display:grid;grid-template-columns:repeat(4,minmax(145px,1fr));gap:12px;position:relative;">
-          <button type="button" onclick="openCap('cap-a13i')" style="text-align:left;background:rgba(212,97,42,0.08);border:1px solid rgba(212,97,42,0.4);border-radius:12px;padding:12px 14px;cursor:pointer;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#D4612A;letter-spacing:.1em;">2022–HOY</div>
-            <div style="font-size:14px;font-weight:800;color:#1A1410;margin-top:3px;">A13i + UBA</div>
-            <div style="font-size:11.5px;color:#6B5A4A;margin-top:2px;">Fractional CAIO &amp; Lab</div>
+      <!-- Visual Interactive Timeline (4 cols desktop, 2x2 mobile — zero horizontal scroll) -->
+      <style>
+        .tr-tl { margin: 22px 0 24px; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+        .tr-tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .tr-tl-btn { text-align: left; background: #FDFAF3; border: 1px solid #EAD9C8; border-radius: 12px; padding: 12px 13px; cursor: pointer; transition: border-color .18s, background .18s; }
+        .tr-tl-btn.active, .tr-tl-btn:hover { background: rgba(212,97,42,0.08); border-color: rgba(212,97,42,0.45); }
+        .tr-tl-yr { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #8C7A68; letter-spacing: .08em; }
+        .tr-tl-btn.active .tr-tl-yr { color: #D4612A; }
+        .tr-tl-t { font-size: 13.5px; font-weight: 800; color: #1A1410; margin-top: 3px; line-height: 1.2; }
+        .tr-tl-s { font-size: 11px; color: #6B5A4A; margin-top: 3px; line-height: 1.3; }
+        .btn-primary { justify-content: center; text-align: center; }
+        @media (max-width: 720px) {
+          .tr-tl-grid { grid-template-columns: repeat(2, 1fr); }
+          .portrait { margin: 0 auto; max-width: 210px !important; width: 100%; }
+        }
+      </style>
+      <div class="tr-tl" aria-label="Línea de tiempo de trayectoria">
+        <div class="tr-tl-grid">
+          <button type="button" class="tr-tl-btn active" onclick="openCap('cap-a13i', this)">
+            <div class="tr-tl-yr">2022–HOY</div>
+            <div class="tr-tl-t">A13i + UBA</div>
+            <div class="tr-tl-s">Fractional CAIO &amp; Lab</div>
           </button>
-          <button type="button" onclick="openCap('cap-hv')" style="text-align:left;background:#FDFAF3;border:1px solid #EAD9C8;border-radius:12px;padding:12px 14px;cursor:pointer;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#8C7A68;letter-spacing:.1em;">2020–2026</div>
-            <div style="font-size:14px;font-weight:800;color:#1A1410;margin-top:3px;">HolaVeggie</div>
-            <div style="font-size:11.5px;color:#6B5A4A;margin-top:2px;">$0 → $2M+ bootstrapped</div>
+          <button type="button" class="tr-tl-btn" onclick="openCap('cap-hv', this)">
+            <div class="tr-tl-yr">2020–2026</div>
+            <div class="tr-tl-t">HolaVeggie</div>
+            <div class="tr-tl-s">$0 → $2M+ bootstrapped</div>
           </button>
-          <button type="button" onclick="openCap('cap-gm')" style="text-align:left;background:#FDFAF3;border:1px solid #EAD9C8;border-radius:12px;padding:12px 14px;cursor:pointer;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#8C7A68;letter-spacing:.1em;">2017–2018</div>
-            <div style="font-size:14px;font-weight:800;color:#1A1410;margin-top:3px;">Grupo Marquez</div>
-            <div style="font-size:11.5px;color:#6B5A4A;margin-top:2px;">$15M/año (+450% YoY)</div>
+          <button type="button" class="tr-tl-btn" onclick="openCap('cap-gm', this)">
+            <div class="tr-tl-yr">2017–2018</div>
+            <div class="tr-tl-t">Grupo Marquez</div>
+            <div class="tr-tl-s">$15M/año (+450% YoY)</div>
           </button>
-          <button type="button" onclick="openCap('cap-fa')" style="text-align:left;background:#FDFAF3;border:1px solid #EAD9C8;border-radius:12px;padding:12px 14px;cursor:pointer;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#8C7A68;letter-spacing:.1em;">2009–2020</div>
-            <div style="font-size:14px;font-weight:800;color:#1A1410;margin-top:3px;">The Fresh Agency</div>
-            <div style="font-size:11.5px;color:#6B5A4A;margin-top:2px;">+30 marcas · 3 países</div>
+          <button type="button" class="tr-tl-btn" onclick="openCap('cap-fa', this)">
+            <div class="tr-tl-yr">2009–2020</div>
+            <div class="tr-tl-t">The Fresh Agency</div>
+            <div class="tr-tl-s">+30 marcas · 3 países</div>
           </button>
         </div>
       </div>
@@ -733,10 +748,13 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       </div>
     </section>
     <script>
-      function openCap(id) {
+      function openCap(id, btn) {
         var el = document.getElementById(id);
         if (!el) return;
         document.querySelectorAll('.sols details').forEach(function (d) { d.open = (d === el); });
+        if (btn) {
+          document.querySelectorAll('.tr-tl-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        }
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     </script>
@@ -746,11 +764,11 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <div class="slab"><span class="snum">03</span> Espacios públicos</div>
       <h2>YouTube, posgrado y laboratorio abierto</h2>
       <ul class="prl">
-        <li><span class="src">YouTube · Gratis</span><a href="https://www.youtube.com/@soyaxellaban" target="_blank" rel="noopener">Axel Laban | Crear con IA ↗</a><span class="ds">Material abierto y gratuito: tutoriales paso a paso, agentes, arquitecturas y casos reales de IA aplicada a negocios.</span></li>
-        <li><span class="src">Laboratorio · A13i</span><a href="/laboratorio">A13i Lab →</a><span class="ds">Experimentos, apps y automatizaciones vivas con modelos utilizados, ritmo de commits y costo equivalente publicado.</span></li>
-        <li><span class="src">Posgrado · FCE-UBA</span><a href="https://economicas.uba.ar/posgrado/mm-marketing-digital-y-negocios-por-internet/" target="_blank" rel="noopener">Maestría en Marketing Digital y Negocios por Internet ↗</a><span class="ds">Docente titular de Tendencias Tecnológicas desde 2022: impacto de la IA en estrategia e innovación.</span></li>
-        <li><span class="src">Formación · LatAm</span><a href="https://ecommerce.institute/programa-agentic/" target="_blank" rel="noopener">eCommerce Institute · Programa Agentic ↗</a><span class="ds">AI Personal Trainer y Academic Coach en programas de IA, Agentes de IA y Business Intelligence.</span></li>
-        <li><span class="src">Perfil · Red</span><a href="https://www.linkedin.com/in/arzubilaban" target="_blank" rel="noopener">LinkedIn · Axel Laban Arzubi ↗</a><span class="ds">Publicaciones semanales sobre operación real con IA, criterio de implementación y aprendizajes en producción.</span></li>
+        <li><span class="src">YouTube · Gratis</span><a href="https://www.youtube.com/@soyaxellaban" target="_blank" rel="noopener">Axel Laban | Crear con <span style="white-space:nowrap;">IA ↗</span></a><span class="ds">Material abierto y gratuito: tutoriales paso a paso, agentes, arquitecturas y casos reales de IA aplicada a negocios.</span></li>
+        <li><span class="src">Laboratorio · A13i</span><a href="/laboratorio">A13i <span style="white-space:nowrap;">Lab →</span></a><span class="ds">Experimentos, apps y automatizaciones vivas con modelos utilizados, ritmo de commits y costo equivalente publicado.</span></li>
+        <li><span class="src">Posgrado · FCE-UBA</span><a href="https://economicas.uba.ar/posgrado/mm-marketing-digital-y-negocios-por-internet/" target="_blank" rel="noopener">Maestría en Marketing Digital y Negocios por <span style="white-space:nowrap;">Internet ↗</span></a><span class="ds">Docente titular de Tendencias Tecnológicas desde 2022: impacto de la IA en estrategia e innovación.</span></li>
+        <li><span class="src">Formación · LatAm</span><a href="https://ecommerce.institute/programa-agentic/" target="_blank" rel="noopener">eCommerce Institute · Programa <span style="white-space:nowrap;">Agentic ↗</span></a><span class="ds">AI Personal Trainer y Academic Coach en programas de IA, Agentes de IA y Business Intelligence.</span></li>
+        <li><span class="src">Perfil · Red</span><a href="https://www.linkedin.com/in/arzubilaban" target="_blank" rel="noopener">LinkedIn · Axel Laban <span style="white-space:nowrap;">Arzubi ↗</span></a><span class="ds">Publicaciones semanales sobre operación real con IA, criterio de implementación y aprendizajes en producción.</span></li>
       </ul>
     </section>
 
