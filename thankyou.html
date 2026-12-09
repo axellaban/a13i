@@ -274,6 +274,32 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   }
   .foot-links a:hover { color: var(--accent); }
 </style>
+<style>
+/* ── Brillo naranja en los bordes (portado de a13i-accelerator) ── */
+@keyframes a13-edge-pulse { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
+html::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147483000;
+  box-shadow: inset 0 0 15px rgba(217,119,87,.7), inset 0 0 25px rgba(217,119,87,.5), inset 0 0 35px rgba(217,119,87,.2);
+  animation: a13-edge-pulse 2s ease-in-out infinite; will-change: opacity;
+}
+@media (prefers-reduced-motion: reduce) { html::after { animation: none; } }
+
+/* ── Border beam en todos los CTA (portado de a13i-accelerator) ── */
+@property --ba { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes border-beam-rotate { to { --ba: 360deg; } }
+.nav-cta, .nav-cta-mobile, .btn-primary, .hero-cta-btn { position: relative; isolation: isolate; overflow: hidden; }
+.nav-cta::before, .nav-cta-mobile::before, .btn-primary::before, .hero-cta-btn::before {
+  content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #FFB085 310deg, #FFFFFF 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: border-beam-rotate 4s linear infinite;
+}
+.nav-cta::before { background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #E15E3F 310deg, #FFB085 330deg, transparent 360deg); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-cta::before, .nav-cta-mobile::before, .btn-primary::before, .hero-cta-btn::before { animation: none; }
+}
+</style>
 </head>
 <body>
 

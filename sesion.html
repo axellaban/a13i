@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A13i Partner — Construimos y desplegamos sistemas de IA en tu negocio</title>
 <meta name="description" content="A13i diseña e instala sistemas de IA en operaciones reales: arquitectura a medida, agentes conectados a tus datos y adopción real en tu equipo.">
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
 <link rel="canonical" href="https://a13i-partner.vercel.app/">
 <meta property="og:title" content="A13i Partner — Sistemas de IA en tu negocio">
 <meta property="og:description" content="Implementamos IA que mueve la aguja en tu operación. Casos reales con 98% menos carga manual, 85% sin humano y +40% conversión.">
@@ -300,6 +304,7 @@ fbq('track', 'PageView');
   .home-h1 .line { display: block; }
   .home-h1 .hl-wrap { position: relative; display: inline; }
   .home-h1 .hl-nowrap { white-space: nowrap; }
+  .home-h1 .hl-orange { color: var(--accent); }
 
   /* ── PILL VERIFICABLE (estilo flotante idéntico a a13i-accelerator) ── */
   .proof-pill-hero {
@@ -560,6 +565,16 @@ fbq('track', 'PageView');
   }
   .home-foot-links a:hover { color: var(--accent); }
 </style>
+<style>
+/* ── Brillo naranja en los bordes (portado de a13i-accelerator) ── */
+@keyframes a13-edge-pulse { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
+html::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147483000;
+  box-shadow: inset 0 0 15px rgba(217,119,87,.7), inset 0 0 25px rgba(217,119,87,.5), inset 0 0 35px rgba(217,119,87,.2);
+  animation: a13-edge-pulse 2s ease-in-out infinite; will-change: opacity;
+}
+@media (prefers-reduced-motion: reduce) { html::after { animation: none; } }
+</style>
 </head>
 <body>
 
@@ -610,7 +625,7 @@ fbq('track', 'PageView');
       <span id="hlUnderline" class="hl-wrap">Construimos y desplegamos</span>
     </span>
     <span class="line">
-      sistemas de IA <span id="hlHighlight" class="hl-wrap hl-nowrap">en tu negocio.</span>
+      <span class="hl-orange">sistemas de IA</span> <span id="hlHighlight" class="hl-wrap hl-nowrap">en tu negocio.</span>
     </span>
   </h1>
 
