@@ -514,7 +514,130 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; white-space: nowrap;
   }
 
-  /* ── 04 · FAQ ── */
+  /* ── 02 · CASOS REALES (migrados desde Home) ── */
+  .proof-stack { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; max-width: 820px; }
+  .proof-card {
+    --c: var(--accent-2);
+    background: var(--card);
+    border: 1px solid var(--border-2);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.05);
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s, box-shadow 0.2s;
+  }
+  .proof-card.visible { opacity: 1; transform: translateY(0); }
+  .proof-card.visible:hover {
+    border-color: rgba(212, 97, 42, 0.42);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -8px rgba(212, 97, 42, 0.14);
+  }
+  .proof-card.own { --c: var(--text); border-left: 3px solid var(--text); border-color: rgba(26, 20, 16, 0.22); }
+  .proof-card-hd { display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+  .proof-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); padding: 12px 18px; border-right: 1px solid var(--border);
+    white-space: nowrap; background: rgba(212, 97, 42, 0.05);
+  }
+  .proof-card.own .proof-tag { color: var(--text); background: rgba(26, 20, 16, 0.05); }
+  .proof-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); padding: 12px 18px; flex: 1; }
+  .proof-body { padding: 20px 24px; }
+  .proof-number {
+    font-size: clamp(36px, 7vw, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+    color: var(--c); margin-bottom: 12px;
+  }
+  .proof-number .proof-unit { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 8px; }
+  .proof-viz {
+    margin: 2px 0 16px; background: var(--card-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px 16px;
+  }
+  .viz-meta {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; color: var(--dim); margin-bottom: 8px;
+  }
+  .viz-meta strong { color: var(--accent); font-weight: 700; white-space: nowrap; }
+  .viz-track { height: 10px; border-radius: 999px; background: #EDE3D5; overflow: hidden; display: flex; gap: 2px; }
+  .viz-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    width: 0%; transition: width 1.0s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .viz-fill.muted { background: #B8A794; border-radius: 0 999px 999px 0; }
+  .proof-card.visible .viz-fill { width: var(--w, 85%); }
+  .viz-svg { display: block; width: 100%; height: auto; }
+  .viz-cap {
+    margin-top: 6px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--dim);
+  }
+  .draw-curve { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+  .proof-card.visible .draw-curve { stroke-dashoffset: 0; }
+  .mini-pipe {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+  }
+  .mp-node { padding: 5px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); color: var(--text); }
+  .mp-node.ac { background: rgba(212, 97, 42, 0.09); border-color: rgba(212, 97, 42, 0.35); color: var(--accent); }
+  .mp-arr { color: var(--accent); font-weight: 700; }
+  .proof-mechanism { font-size: 14.5px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+  .proof-result { display: flex; gap: 6px; flex-wrap: wrap; }
+  .proof-pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.03em;
+    padding: 5px 10px 5px 8px; border-radius: 999px;
+    background: rgba(212, 97, 42, 0.09); border: 1px solid rgba(212, 97, 42, 0.28);
+    color: var(--accent); display: inline-flex; align-items: center; gap: 5px;
+  }
+  .proof-pill::before { content: '·'; opacity: 0.6; font-size: 14px; line-height: 1; }
+  .proof-card.own .proof-pill:not(.neutral) { background: rgba(26, 20, 16, 0.07); border-color: rgba(26, 20, 16, 0.22); color: var(--text); }
+  .proof-pill.neutral { background: var(--card-2); border-color: var(--border-2); color: var(--dim); }
+  @media (max-width: 600px) {
+    .proof-body { padding: 18px 16px; }
+    .proof-number .proof-unit { display: block; margin-left: 0; margin-top: 6px; font-size: 13px; }
+    .mini-pipe { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .mp-arr { display: none; }
+    .mp-node { display: flex; align-items: center; gap: 8px; padding: 7px 11px; }
+    .mp-node::before { content: '→'; color: var(--accent); font-weight: 700; }
+    .mp-node:first-child::before { content: '●'; font-size: 8px; }
+  }
+
+  /* ── 05 · FIT TEST & GARANTÍA ── */
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 26px; }
+  @media (max-width: 680px) { .fit-grid { grid-template-columns: 1fr; gap: 16px; } }
+  .fit-card {
+    background: var(--card); border: 1px solid var(--border-2); border-radius: 18px;
+    padding: 26px 24px; box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
+  }
+  .fit-card.yes { border-top: 3px solid var(--accent); }
+  .fit-card.no { border-top: 3px solid var(--gray); }
+  .fit-col-label {
+    display: inline-block; font-weight: 800; font-size: 13px;
+    padding: 4px 10px; border-radius: 6px; margin-bottom: 18px;
+  }
+  .fit-col-label.yes { background: rgba(212, 97, 42, 0.1); color: var(--accent); }
+  .fit-col-label.no { background: rgba(94, 86, 78, 0.1); color: var(--gray); }
+  .fit-item { display: flex; gap: 10px; margin-bottom: 14px; }
+  .fit-item:last-child { margin-bottom: 0; }
+  .fit-icon {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+  }
+  .fit-icon.yes { background: rgba(212, 97, 42, 0.14); color: var(--accent); }
+  .fit-icon.no { background: rgba(94, 86, 78, 0.12); color: var(--gray); }
+  .fit-text { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .fit-text strong { color: var(--text); font-weight: 700; display: block; margin-bottom: 2px; }
+  .guarantee {
+    margin-top: 22px; background: var(--card); border: 1px solid var(--border-2);
+    border-left: 3px solid var(--accent); border-radius: 0 14px 14px 0;
+    padding: 24px 28px;
+  }
+  .g-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  .g-text { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+  .g-text strong { color: var(--text); font-weight: 600; }
+
+  /* ── 06 · FAQ ── */
   .faq-list { display: grid; gap: 12px; max-width: 820px; margin-top: 24px; }
   .faq-item {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
@@ -603,12 +726,12 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <a href="/trayectoria" data-page="trayectoria">Trayectoria</a>
       <a href="/equity" data-page="equity">Equity</a>
       <a href="/tesis" data-page="tesis">Tesis</a>
-      <a class="nav-cta-mobile" href="/#appForm">Llamada estratégica →</a>
+      <a class="nav-cta-mobile" href="/agendar">Agendá una llamada →</a>
     </nav>
 
     <div class="topbar-right">
-      <a class="nav-cta" href="/#appForm">
-        <span>Llamada estratégica</span>
+      <a class="nav-cta" href="/agendar">
+        <span>Agendá una llamada</span>
         <span class="nav-cta-arrow" aria-hidden="true">→</span>
       </a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
@@ -627,8 +750,8 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       <h1>Construimos el <span id="solHlHighlight">Sistema Operativo de IA</span> sobre el que funciona <span id="solHlUnderline" class="hl-orange">tu negocio</span></h1>
       <p class="lede">No vendemos herramientas sueltas ni listas de prompts. Entramos a tu operación, definimos qué procesos mueven la aguja, construimos los sistemas sobre tu stack actual y acompañamos a tu equipo hasta que los adopta.</p>
       <div class="hero-actions">
-        <a class="hero-cta-btn" href="/#appForm">Agendá tu Sesión de Llamada Estratégica →</a>
-        <a class="hero-sec-link" href="/">Ver 5 casos reales implementados →</a>
+        <a class="hero-cta-btn" href="/agendar">Agendá tu Sesión de Llamada Estratégica →</a>
+        <a class="hero-sec-link" href="#casos">Ver 5 casos reales implementados ↓</a>
       </div>
 
       <!-- RESPONSIVE SYSTEM ARCHITECTURE BLUEPRINT -->
@@ -743,9 +866,155 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       </div>
     </section>
 
-    <!-- 02 · EL MÉTODO -->
+    <!-- 02 · RESULTADOS REALES EN PRODUCCIÓN -->
+    <section id="casos">
+      <div class="slab"><span class="snum">02</span> Resultados en producción</div>
+      <h2>Cinco implementaciones reales, con números medidos</h2>
+      <p class="sec-sub">Sin humo ni prototipos de PowerPoint. Sistemas corriendo hoy sobre operaciones reales en inmobiliaria, eCommerce, finanzas y marketing.</p>
+
+      <div class="proof-stack">
+        <!-- Caso 01: Mindlin Developers -->
+        <div class="proof-card">
+          <div class="proof-card-hd">
+            <div class="proof-tag">Caso 01</div>
+            <div class="proof-title">Mindlin Developers — Hub conversacional y facturas con IA</div>
+          </div>
+          <div class="proof-body">
+            <div class="proof-number">98%<span class="proof-unit">menos carga manual (del 100% al 2%)</span></div>
+            <div class="proof-viz">
+              <div class="viz-meta">
+                <span><strong>98% automatizado</strong> por WhatsApp + IA</span>
+                <span>2% HITL casos grises</span>
+              </div>
+              <div class="viz-track">
+                <div class="viz-fill" style="--w:98%"></div>
+                <div class="viz-fill muted" style="--w:2%"></div>
+              </div>
+            </div>
+            <p class="proof-mechanism">Integramos toda su operación conversacional en un hub (chatbots + knowledge base por proyecto) y automatizamos el ingreso de facturas y recibos por WhatsApp.</p>
+            <div class="proof-result">
+              <span class="proof-pill">Hub + KB por proyecto inmobiliario</span>
+              <span class="proof-pill neutral">Facturas y recibos vía WhatsApp</span>
+              <span class="proof-pill neutral">HITL solo para el 2%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 02: Posventa eCommerce -->
+        <div class="proof-card">
+          <div class="proof-card-hd">
+            <div class="proof-tag">Caso 02</div>
+            <div class="proof-title">Colchones y Sommiers top 3 en Mercado Libre — Posventa WhatsApp</div>
+          </div>
+          <div class="proof-body">
+            <div class="proof-number">85%<span class="proof-unit">sin intervención humana</span></div>
+            <div class="proof-viz">
+              <div class="viz-meta">
+                <span><strong>85% IA con datos vivos</strong> (1.550/mes)</span>
+                <span>15% criterio humano</span>
+              </div>
+              <div class="viz-track">
+                <div class="viz-fill" style="--w:85%"></div>
+                <div class="viz-fill muted" style="--w:15%"></div>
+              </div>
+            </div>
+            <p class="proof-mechanism">Conectamos la base de conocimiento al estado vivo de cada pedido. Cada cliente recibe info exacta; solo el 15% complejo escala al equipo.</p>
+            <div class="proof-result">
+              <span class="proof-pill">1.550 consultas/mes resueltas</span>
+              <span class="proof-pill neutral">Sin headcount extra</span>
+              <span class="proof-pill neutral">Cero alucinaciones</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 03: HolaVeggie (caso propio) -->
+        <div class="proof-card own">
+          <div class="proof-card-hd">
+            <div class="proof-tag">Caso 03</div>
+            <div class="proof-title">HolaVeggie — Ventas 24/7 y recupero automático por WhatsApp</div>
+          </div>
+          <div class="proof-body">
+            <div class="proof-number">+40%<span class="proof-unit">conversión en ventas</span></div>
+            <div class="proof-viz">
+              <div class="viz-meta">
+                <span>Chatbot ciego → HITL + recupero automático</span>
+                <strong style="color:var(--text);">+40% cierre</strong>
+              </div>
+              <svg class="viz-svg" viewBox="0 0 420 44" aria-hidden="true">
+                <line x1="8" y1="36" x2="412" y2="36" stroke="#EAD9C8" stroke-width="1" stroke-dasharray="3 3"/>
+                <path class="draw-curve" d="M 8 34 C 90 32, 150 30, 200 24 C 260 17, 320 10, 404 7" fill="none" stroke="#1A1410" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="200" cy="24" r="4.5" fill="#D4612A"/>
+                <circle cx="404" cy="7" r="5.5" fill="#D4612A"/>
+              </svg>
+              <div class="viz-cap">↑ ACTIVAMOS HITL + RECUPERO AUTOMÁTICO</div>
+            </div>
+            <p class="proof-mechanism">Sumamos visibilidad Human in the Loop sobre un bot con +600 ventas, detectamos los cortes exactos y activamos recupero automático 24/7.</p>
+            <div class="proof-result">
+              <span class="proof-pill">Abandonos recuperados 24/7</span>
+              <span class="proof-pill neutral">Probado en operación propia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 04: Conciliación Finanzas -->
+        <div class="proof-card">
+          <div class="proof-card-hd">
+            <div class="proof-tag">Caso 04</div>
+            <div class="proof-title">Finanzas &amp; Admin multicanal — Conciliación automática</div>
+          </div>
+          <div class="proof-body">
+            <div class="proof-number">18 hs<span class="proof-unit">/ semana recuperadas (≈72 hs/mes)</span></div>
+            <div class="proof-viz">
+              <div class="mini-pipe">
+                <span class="mp-node">Órdenes</span>
+                <span class="mp-arr">↔</span>
+                <span class="mp-node">Pasarelas &amp; ML</span>
+                <span class="mp-arr">→</span>
+                <span class="mp-node ac">Cruce automático IA</span>
+                <span class="mp-arr">→</span>
+                <span class="mp-node">Solo excepciones</span>
+              </div>
+            </div>
+            <p class="proof-mechanism">Cruce automático diario de órdenes, pagos y comisiones por canal. Finanzas dejó de puntear planillas y solo revisa lo que no cierra.</p>
+            <div class="proof-result">
+              <span class="proof-pill">Cruce diario sin planillas</span>
+              <span class="proof-pill neutral">Solo excepciones a humano</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 05: Marketing & Contenido -->
+        <div class="proof-card">
+          <div class="proof-card-hd">
+            <div class="proof-tag">Caso 05</div>
+            <div class="proof-title">Marketing &amp; Adquisición — Pipeline agéntico de contenido</div>
+          </div>
+          <div class="proof-body">
+            <div class="proof-number">12 hs<span class="proof-unit">/ semana recuperadas (≈48 hs/mes)</span></div>
+            <div class="proof-viz">
+              <div class="mini-pipe">
+                <span class="mp-node">Research</span>
+                <span class="mp-arr">→</span>
+                <span class="mp-node">Calendario</span>
+                <span class="mp-arr">→</span>
+                <span class="mp-node ac">Piezas por canal</span>
+                <span class="mp-arr">→</span>
+                <span class="mp-node">Revisión humana</span>
+              </div>
+            </div>
+            <p class="proof-mechanism">Reemplazamos 5 herramientas sueltas por un solo flujo agéntico donde cada etapa pasa contexto a la siguiente, con aprobación humana final.</p>
+            <div class="proof-result">
+              <span class="proof-pill">De 5 apps a 1 solo flujo</span>
+              <span class="proof-pill neutral">Revisión humana antes de publicar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · EL MÉTODO -->
     <section>
-      <div class="slab"><span class="snum">02</span> El método A13i</div>
+      <div class="slab"><span class="snum">03</span> El método A13i</div>
       <h2>De herramientas dispersas a operación autónoma</h2>
       <p class="sec-sub">Empezamos por las victorias rápidas que devuelven la inversión primero y construimos sobre tus sistemas actuales.</p>
 
@@ -768,9 +1037,9 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       </div>
     </section>
 
-    <!-- 03 · FORMATOS DE TRABAJO -->
+    <!-- 04 · FORMATOS DE TRABAJO -->
     <section>
-      <div class="slab"><span class="snum">03</span> Cómo se contrata</div>
+      <div class="slab"><span class="snum">04</span> Cómo se contrata</div>
       <h2>Tres formatos de trabajo, según tu etapa</h2>
       <p class="sec-sub">En la Sesión de Llamada Estratégica definimos qué esquema tiene más sentido para tu equipo y retorno.</p>
 
@@ -815,13 +1084,46 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
 
       <div class="format-note">
         <p><strong>¿No sabés cuál formato aplica hoy a tu empresa?</strong> No hace falta elegirlo antes. Lo evaluamos juntos en la Sesión de Llamada Estratégica — si no vemos un caso con retorno claro, te lo decimos de frente y no te ofrecemos nada.</p>
-        <a href="/#appForm">Agendar llamada estratégica →</a>
+        <a href="/agendar">Agendar llamada estratégica →</a>
       </div>
     </section>
 
-    <!-- 04 · PREGUNTAS FRECUENTES -->
+    <!-- 05 · TEST DE ENCAJE Y GARANTÍA -->
     <section>
-      <div class="slab"><span class="snum">04</span> Preguntas frecuentes</div>
+      <div class="slab"><span class="snum">05</span> Test de encaje</div>
+      <h2>¿Esto es para tu operación hoy?</h2>
+      <p class="sec-sub">Cuatro pruebas de cada lado. Si el "sí" te representa más, reservá la llamada.</p>
+
+      <div class="fit-grid">
+        <div class="fit-card yes">
+          <span class="fit-col-label yes">Sí, si...</span>
+          <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Ya operás.</strong>Tenés facturación real y equipo haciendo el trabajo manual, no una idea en papel.</span></div>
+          <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Querés implementación, no un curso.</strong>Buscás que alguien construya el sistema con vos, no aprender a hacerlo solo.</span></div>
+          <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Te importa el número.</strong>Horas ahorradas, errores reducidos, plata recuperada — no una demo linda.</span></div>
+          <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Estás dispuesto a abrir tu operación hoy.</strong>Con sus problemas reales, sin filtro.</span></div>
+        </div>
+        <div class="fit-card no">
+          <span class="fit-col-label no">No, si...</span>
+          <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Buscás aprender a construirlo vos mismo.</strong>Esto es implementación 1:1, no un programa de builders.</span></div>
+          <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Todavía no tenés operación corriendo.</strong>Sin proceso real en marcha, no hay qué automatizar todavía.</span></div>
+          <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Buscás algo genérico de estante.</strong>Lo que armamos es a medida de cómo opera tu negocio, no una app prearmada.</span></div>
+          <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>No estás dispuesto a revisar cómo funciona tu negocio hoy.</strong>Si no hay apertura a mirar el proceso real, hay poco para mejorar.</span></div>
+        </div>
+      </div>
+
+      <div class="guarantee">
+        <div class="g-title">Garantía de la Sesión de Llamada Estratégica</div>
+        <p class="g-text">
+          Cansados de ver expertos explicar resultados que nunca consiguieron. Por eso trabajamos 1:1 con cada dueño/líder de operación
+          <strong>solo si hay resultados concretos; si no hay caso de aplicación, te lo decimos en la llamada.</strong>
+          0 compromiso.
+        </p>
+      </div>
+    </section>
+
+    <!-- 06 · PREGUNTAS FRECUENTES -->
+    <section>
+      <div class="slab"><span class="snum">06</span> Preguntas frecuentes</div>
       <h2>Lo que más nos preguntan antes de la llamada</h2>
       <div class="faq-list">
         <details class="faq-item">
@@ -850,7 +1152,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
     <div class="endcta">
       <div class="endcta-box">
         <p>¿Querés ver qué parte de tu operación conviene automatizar primero? <b>Empecemos por una llamada.</b></p>
-        <a class="btn-primary" href="/#appForm">Agendá tu Sesión de Llamada Estratégica →</a>
+        <a class="btn-primary" href="/agendar">Agendá tu Sesión de Llamada Estratégica →</a>
       </div>
     </div>
   </div>
@@ -860,7 +1162,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   <div class="foot-in">
     <span class="foot-copy">© 2026 A13i · Implementación de IA para operaciones</span>
     <div class="foot-links">
-      <a href="/">Partner</a>
+      <a href="/">Inicio</a>
       <a href="/laboratorio">Laboratorio</a>
       <a href="/soluciones">Soluciones</a>
       <a href="/trayectoria">Trayectoria</a>
@@ -889,7 +1191,7 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   if (location.pathname.endsWith('.html')) {
     var map = {
       '/': '/sesion.html',
-      '/#appForm': '/sesion.html#appForm',
+      '/agendar': '/agendar.html',
       '/laboratorio': '/laboratorio.html',
       '/soluciones': '/soluciones.html',
       '/trayectoria': '/trayectoria.html',
@@ -901,6 +1203,58 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
       if (map[href]) a.setAttribute('href', map[href]);
     });
   }
+})();
+
+(function initProofReveal() {
+  var cards = document.querySelectorAll('.proof-card');
+  if (!('IntersectionObserver' in window)) {
+    cards.forEach(function (c) { c.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var delay = window.innerWidth < 680 ? 0 : (parseInt(el.dataset.revealDelay, 10) || 0);
+      if (delay > 0) setTimeout(function () { el.classList.add('visible'); }, delay);
+      else el.classList.add('visible');
+      io.unobserve(el);
+    });
+  }, { threshold: 0.02, rootMargin: '0px 0px -10px 0px' });
+  cards.forEach(function (card, i) {
+    card.dataset.revealDelay = Math.min(i * 40, 120);
+    io.observe(card);
+  });
+})();
+
+(function initProofCountUp() {
+  function parseNum(text) { var raw = text.replace(/[^0-9]/g, ''); return raw ? parseInt(raw, 10) : null; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  var nums = document.querySelectorAll('.proof-number');
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      io.unobserve(el);
+      var unit = el.querySelector('.proof-unit');
+      var unitHTML = unit ? unit.outerHTML : '';
+      var raw = el.textContent.replace(unit ? unit.textContent : '', '').trim();
+      var prefix = raw.match(/^[^0-9]*/)[0];
+      var suffix = raw.match(/[^0-9]*$/)[0];
+      var target = parseNum(raw);
+      if (!target) return;
+      var duration = 600, start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        el.innerHTML = prefix + Math.round(easeOut(progress) * target) + suffix + unitHTML;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.15 });
+  nums.forEach(function (n) { io.observe(n); });
 })();
 
 (function initHeroAnnotations() {

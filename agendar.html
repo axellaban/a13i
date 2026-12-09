@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendar Llamada Estratégica — A13i Partner</title>
+<meta name="description" content="Agendá tu Sesión de Llamada Estratégica 1:1 con A13i. Tres preguntas rápidas y elegís horario directo en calendario.">
+<link rel="canonical" href="https://a13i-partner.vercel.app/agendar">
+<meta property="og:title" content="Agendar Llamada Estratégica — A13i Partner">
+<meta property="og:description" content="Sesión estratégica de 30 minutos para diagnosticar tu operación y definir dónde la IA mueve la aguja.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a13i-partner.vercel.app/agendar">
+<meta property="og:image" content="https://a13i-partner.vercel.app/assets/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://a13i-partner.vercel.app/assets/og-image.jpg?v=2">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FV5WCTFBC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FV5WCTFBC3');
+</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1274224524679737');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></noscript>
+
+<!-- Calendly CSS & JS -->
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FEFBF2;
+    --card: #FFFFFF;
+    --card-2: #FDFAF3;
+    --border: #EAD9C8;
+    --border-2: #E5DDD5;
+    --text: #1A1410;
+    --muted: #5E564E;
+    --dim: #8C7A68;
+    --faint: #B0A090;
+    --accent: #D4612A;
+    --accent-2: #E15E3F;
+    --accent-glow: rgba(212, 97, 42, 0.22);
+    --ink: #2E1A0E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TOPBAR (idéntica a a13i-accelerator) ── */
+  @property --ba { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes border-beam-rotate { to { --ba: 360deg; } }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(254, 251, 242, 0.96);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid #E8E3DE;
+  }
+  .topbar-in {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 56px); height: 60px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .logo {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 23px; font-weight: 700; letter-spacing: -0.3px;
+    line-height: 1; color: #111111; text-decoration: none;
+    white-space: nowrap; flex-shrink: 0;
+    transition: opacity 0.15s;
+  }
+  .logo:hover { opacity: 0.8; }
+  .logo .o { color: #d44b2a; }
+  .logo .it { font-style: italic; font-size: 0.92em; color: #111111; }
+
+  .topnav { display: flex; align-items: center; gap: 2px; }
+  .topnav a {
+    padding: 8px 13px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500;
+    color: #6B6560; text-decoration: none;
+    transition: color 0.15s, background 0.15s; white-space: nowrap;
+  }
+  .topnav a:hover { color: #1A1410; background: rgba(26, 20, 16, 0.04); }
+  .topnav a.active { color: var(--accent); font-weight: 600; background: rgba(212, 97, 42, 0.08); }
+  .topnav a.nav-cta-mobile { display: none; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-cta {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 8px 8px 16px; border-radius: 9px;
+    background: #2E1A0E; color: #FFFFFF; text-decoration: none;
+    font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(20,12,6,0.25), 0 4px 8px rgba(20,12,6,0.20);
+    transition: background 0.15s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #3D2415; transform: translateY(-1px); }
+  .nav-cta .beam {
+    pointer-events: none; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #E15E3F 310deg, #FFB085 330deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: border-beam-rotate 4s linear infinite;
+  }
+  .nav-cta span { position: relative; z-index: 1; }
+  .nav-cta-arrow {
+    width: 22px; height: 22px; border-radius: 7px;
+    background: #E15E3F; color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; line-height: 1; padding-bottom: 1px;
+  }
+  @media (prefers-reduced-motion: reduce) { .nav-cta .beam, .submit-btn .beam { animation: none; } }
+
+  .menu-btn {
+    display: none; width: 38px; height: 38px; border-radius: 8px;
+    border: 1px solid var(--border-2); background: var(--card);
+    color: var(--text); cursor: pointer;
+    align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+  }
+  .menu-btn span { display: block; width: 17px; height: 1.8px; background: var(--text); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.4px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.4px) rotate(-45deg); }
+
+  @media (max-width: 960px) {
+    .menu-btn { display: inline-flex; }
+    .nav-cta { display: none; }
+    .topnav {
+      display: none; position: fixed; top: 60px; left: 0; right: 0;
+      background: rgba(254, 251, 242, 0.98);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px 20px; flex-direction: column; align-items: stretch; gap: 4px;
+      box-shadow: 0 16px 32px rgba(26, 20, 16, 0.08);
+    }
+    .topnav.open { display: flex; }
+    .topnav a { padding: 12px 14px; font-size: 15px; }
+    .topnav a.nav-cta-mobile {
+      display: flex; justify-content: center; margin-top: 8px;
+      background: #2E1A0E; color: #FFFFFF; font-weight: 600; border-radius: 10px;
+    }
+  }
+  @media (max-width: 600px) { .logo { font-size: 18px; } }
+
+  /* ── MAIN ── */
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 52px 24px 96px;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(212, 97, 42, 0.08);
+    border: 1px solid rgba(212, 97, 42, 0.24);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(28px, 4.6vw, 44px);
+    font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
+    color: var(--text); margin-bottom: 14px;
+  }
+  .lede {
+    font-size: 16px; color: var(--muted); line-height: 1.65;
+    max-width: 58ch; margin-bottom: 22px;
+  }
+
+  .meta-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px;
+  }
+  .meta-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600; color: var(--muted);
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 12px;
+  }
+  .meta-pill strong { color: var(--text); }
+
+  /* ── FORM ── */
+  .form-heading {
+    font-size: 18px; font-weight: 800; letter-spacing: -0.015em;
+    color: var(--text); margin-bottom: 14px;
+  }
+
+  .q-block {
+    background: var(--card);
+    border: 1px solid var(--border-2);
+    border-radius: 18px;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.05);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .q-hd {
+    display: flex; align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; color: var(--accent);
+    padding: 13px 18px; border-right: 1px solid var(--border);
+    min-width: 54px; text-align: center; font-weight: 700;
+  }
+  .q-label {
+    font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+    color: var(--text); padding: 13px 18px; flex: 1;
+  }
+  .q-body { padding: 18px; }
+  .q-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .q-two { grid-template-columns: 1fr; } }
+
+  input[type=text], input[type=tel], textarea {
+    width: 100%;
+    background: var(--card-2);
+    border: 1px solid var(--border-2);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Geist', 'Inter', sans-serif;
+    font-size: 15px;
+    padding: 13px 15px;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+    resize: none;
+    -webkit-appearance: none;
+  }
+  input:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(212, 97, 42, 0.12);
+  }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+
+  .submit-note {
+    font-size: 13px; color: var(--muted); line-height: 1.55;
+    margin: 14px 0 12px;
+  }
+
+  .submit-btn {
+    width: 100%; padding: 18px 24px;
+    background: var(--accent); border: none; border-radius: 12px;
+    color: #fff; font-family: 'Geist', 'Inter', sans-serif;
+    font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+    box-shadow: 0 4px 16px rgba(212, 97, 42, 0.28);
+    text-align: center;
+  }
+  .submit-btn:hover { background: var(--accent-2); transform: translateY(-1px); }
+  .submit-btn:disabled { background: var(--faint); cursor: not-allowed; transform: none; box-shadow: none; }
+  .submit-btn .beam {
+    pointer-events: none; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #fff 310deg, #ffcdb2 330deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: border-beam-rotate 3.5s linear infinite;
+  }
+
+  #form-err {
+    display: none; color: var(--accent); margin-top: 12px;
+    font-size: 13px; font-family: 'JetBrains Mono', monospace; text-align: center;
+  }
+
+  /* ── CALENDLY SECTION ── */
+  #calendly-section { display: none; margin-top: 8px; }
+  .cal-banner {
+    background: var(--accent); border-radius: 16px 16px 0 0;
+    padding: 32px; color: #fff;
+  }
+  .cal-h {
+    font-size: clamp(24px, 4.5vw, 36px); font-weight: 800;
+    letter-spacing: -0.025em; line-height: 1.08;
+  }
+  .cal-body {
+    background: var(--card); border: 1px solid var(--border-2); border-top: none;
+    border-radius: 0 0 16px 16px; padding: 28px;
+  }
+  .cal-friction {
+    font-size: 13.5px; color: var(--text); font-weight: 600;
+    line-height: 1.55; margin-bottom: 14px;
+    padding: 12px 15px; background: var(--card-2);
+    border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+  }
+  .cal-sub { font-size: 14.5px; color: var(--muted); line-height: 1.65; margin-bottom: 22px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 32px;
+  }
+  .foot-in {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .foot-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim);
+  }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+  }
+  .foot-links a:hover { color: var(--accent); }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 36px 18px 72px; }
+    .submit-btn .beam { display: none; }
+    .cal-banner, .cal-body { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="A13I Partner — Inicio">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></a>
+
+    <nav class="topnav" id="topNav" aria-label="Navegación principal">
+      <a href="/laboratorio">Laboratorio</a>
+      <a href="/soluciones">Soluciones</a>
+      <a href="/trayectoria">Trayectoria</a>
+      <a href="/equity">Equity</a>
+      <a href="/tesis">Tesis</a>
+      <a class="nav-cta-mobile" href="/agendar">Agendá una llamada →</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a class="nav-cta" href="/agendar" aria-current="page">
+        <span class="beam" aria-hidden="true"></span>
+        <span>Agendá una llamada</span>
+        <span class="nav-cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow"><span class="dot" aria-hidden="true"></span>A13i Partner · Llamada estratégica</div>
+  <h1>Agendá tu Sesión de Llamada Estratégica</h1>
+  <p class="lede">Una conversación enfocada de 30 minutos para revisar tu operación actual y detectar dónde la IA genera retorno real en horas y margen. Si no vemos un caso concreto, te lo decimos de frente y no te ofrecemos nada.</p>
+
+  <div class="meta-pills">
+    <span class="meta-pill"><strong>30 min</strong> 1:1 en vivo</span>
+    <span class="meta-pill"><strong>4 cupos/mes</strong> por capacidad operativa</span>
+    <span class="meta-pill"><strong>0 compromiso</strong> comercial</span>
+  </div>
+
+  <div id="appForm">
+    <div class="form-heading">Tres preguntas y tus datos. Menos de 2 minutos.</div>
+
+    <div class="q-block">
+      <div class="q-hd">
+        <div class="q-num">01</div>
+        <div class="q-label">¿A qué se dedica tu negocio?</div>
+      </div>
+      <div class="q-body">
+        <textarea id="q1" rows="3" placeholder="Describí brevemente qué hace tu empresa y cuál es tu rol…"></textarea>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-hd">
+        <div class="q-num">02</div>
+        <div class="q-label">¿Qué proceso repetitivo consume más horas en tu equipo hoy?</div>
+      </div>
+      <div class="q-body">
+        <textarea id="q2" rows="3" placeholder="Ej: seguimiento manual de leads, carga de facturas, atención al cliente por WhatsApp…"></textarea>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-hd">
+        <div class="q-num">03</div>
+        <div class="q-label">¿Tamaño del equipo y volumen de operación?</div>
+      </div>
+      <div class="q-body">
+        <textarea id="q3" rows="3" placeholder="Ej: 10 personas, facturamos ~$1M/año · o: equipo de 4, operamos 400 pedidos/mes"></textarea>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-hd">
+        <div class="q-num">04</div>
+        <div class="q-label">Tus datos para coordinar la llamada</div>
+      </div>
+      <div class="q-body">
+        <div class="q-two">
+          <input id="appName" type="text" autocomplete="name" placeholder="Tu nombre y apellido">
+          <input id="appWa" type="tel" autocomplete="tel" placeholder="Tu WhatsApp (ej: +54 9 11 5555-4444)">
+        </div>
+      </div>
+    </div>
+
+    <p class="submit-note">Al enviar se habilita el calendario acá mismo para elegir día y hora.</p>
+    <button class="submit-btn" id="submitBtn" type="button" onclick="submitApp()"><span class="beam" aria-hidden="true"></span>Elegir horario en el calendario →</button>
+    <p id="form-err"></p>
+  </div>
+
+  <!-- Calendly (post-submit) -->
+  <div id="calendly-section">
+    <div class="cal-banner">
+      <div class="cal-h">Elegí tu horario para la<br>Sesión de Llamada Estratégica.</div>
+    </div>
+    <div class="cal-body">
+      <p class="cal-friction">Valoramos tu tiempo y el nuestro. Si agendás, asistí.</p>
+      <p class="cal-sub">Trabajamos con cuatro operaciones por mes. Es lo que nos permite estar adentro de cada una.</p>
+      <div id="calendly-inline" style="width:100%;min-width:0;height:700px;overflow:hidden;border-radius:10px;"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span class="foot-copy">© 2026 A13i · Implementación de IA para operaciones</span>
+    <div class="foot-links">
+      <a href="/">Inicio</a>
+      <a href="/laboratorio">Laboratorio</a>
+      <a href="/soluciones">Soluciones</a>
+      <a href="/trayectoria">Trayectoria</a>
+      <a href="/equity">Equity</a>
+      <a href="/tesis">Tesis</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false">
+  (function prefillContact() {
+    try {
+      var savedName = sessionStorage.getItem('a13i_name');
+      var savedWa = sessionStorage.getItem('a13i_wa');
+      if (savedName && document.getElementById('appName')) document.getElementById('appName').value = savedName;
+      if (savedWa && document.getElementById('appWa')) document.getElementById('appWa').value = savedWa;
+    } catch (e) {}
+  })();
+
+  async function submitApp() {
+    const q1 = document.getElementById('q1').value.trim();
+    const q2 = document.getElementById('q2').value.trim();
+    const q3 = document.getElementById('q3').value.trim();
+    const name = document.getElementById('appName').value.trim();
+    const wa = document.getElementById('appWa').value.trim();
+    const errEl = document.getElementById('form-err');
+
+    if (!q1 || !q2 || !q3 || !name || !wa) {
+      errEl.textContent = 'Completá las tres preguntas y tus datos para continuar.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    try {
+      sessionStorage.setItem('a13i_name', name);
+      sessionStorage.setItem('a13i_wa', wa);
+    } catch (e) {}
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Abriendo calendario…';
+    errEl.style.display = 'none';
+
+    const proceso = sessionStorage.getItem('a13i_proceso') || '';
+    if (window.fbq) fbq('trackCustom', 'FormularioEnviado');
+
+    const webhookPromise = fetch('https://n8n-n8n.fu6abb.easypanel.host/webhook/kona-form', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        wa: wa,
+        nombre: name,
+        proceso: proceso,
+        q1: q1,
+        q2: q2,
+        q3: q3,
+        fuente: 'formulario',
+        timestamp: new Date().toISOString()
+      })
+    }).catch(e => console.error('Webhook formulario error:', e));
+
+    await Promise.race([webhookPromise, new Promise(r => setTimeout(r, 1200))]);
+
+    document.getElementById('appForm').style.display = 'none';
+    document.getElementById('calendly-section').style.display = 'block';
+
+    if (window.Calendly) {
+      Calendly.initInlineWidget({
+        url: 'https://calendly.com/axellaban/30min',
+        parentElement: document.getElementById('calendly-inline'),
+        prefill: { name: name, customAnswers: { a1: wa } }
+      });
+      if (window.fbq) fbq('trackCustom', 'CalendarioMostrado');
+    }
+
+    document.getElementById('calendly-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.event && e.data.event.indexOf('calendly.event_scheduled') !== -1) {
+      const wa = sessionStorage.getItem('a13i_wa') || '';
+      if (window.fbq) fbq('trackCustom', 'LlamadaAgendada');
+      fetch('https://n8n-n8n.fu6abb.easypanel.host/webhook/6032da9b-66c3-41f8-9d2b-c382970e47b5', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          wa: wa,
+          evento: 'calendly_agendado',
+          payload: e.data.payload,
+          timestamp: new Date().toISOString()
+        })
+      }).catch(err => console.error('Error enviando webhook Calendly:', err));
+    }
+  });
+
+  (function initTopNav() {
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('topNav');
+    if (btn && nav) {
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    if (location.pathname.endsWith('.html')) {
+      var map = {
+        '/': '/sesion.html',
+        '/agendar': '/agendar.html',
+        '/laboratorio': '/laboratorio.html',
+        '/soluciones': '/soluciones.html',
+        '/trayectoria': '/trayectoria.html',
+        '/equity': '/equity.html',
+        '/tesis': '/tesis.html'
+      };
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (map[href]) a.setAttribute('href', map[href]);
+      });
+    }
+  })();
+</script>
+</body>
+</html>

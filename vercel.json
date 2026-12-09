@@ -6,6 +6,7 @@
     { "source": "/trayectoria", "destination": "/trayectoria.html" },
     { "source": "/equity", "destination": "/equity.html" },
     { "source": "/tesis", "destination": "/tesis.html" },
+    { "source": "/agendar", "destination": "/agendar.html" },
     { "source": "/thankyou", "destination": "/thankyou.html" },
     { "source": "/lab-upstream", "destination": "https://a13i-lab.vercel.app/" },
     { "source": "/lab-upstream/:path*", "destination": "https://a13i-lab.vercel.app/:path*" }

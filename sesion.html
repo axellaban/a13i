@@ -1,10 +1,28 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<link rel="icon" href="/favicon/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon/favicon-192.png" type="image/png" sizes="192x192">
-<link rel="icon" href="/favicon/favicon-512.png" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A13i Partner — Construimos y desplegamos sistemas de IA en tu negocio</title>
+<meta name="description" content="A13i diseña e instala sistemas de IA en operaciones reales: arquitectura a medida, agentes conectados a tus datos y adopción real en tu equipo.">
+<link rel="canonical" href="https://a13i-partner.vercel.app/">
+<meta property="og:title" content="A13i Partner — Sistemas de IA en tu negocio">
+<meta property="og:description" content="Implementamos IA que mueve la aguja en tu operación. Casos reales con 98% menos carga manual, 85% sin humano y +40% conversión.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a13i-partner.vercel.app/">
+<meta property="og:image" content="https://a13i-partner.vercel.app/assets/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://a13i-partner.vercel.app/assets/og-image.jpg?v=2">
+
+<!-- Compatibilidad con enlaces viejos a /#appForm -->
+<script>
+  if (location.hash === '#appForm') {
+    location.replace(location.pathname.endsWith('.html') ? '/agendar.html' : '/agendar');
+  }
+</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FV5WCTFBC3"></script>
 <script>
@@ -13,1753 +31,727 @@
   gtag('js', new Date());
   gtag('config', 'G-FV5WCTFBC3');
 </script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A13i — Implementación de IA para negocios y operaciones</title>
-<meta name="description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13i. Cupo: 4 operaciones por mes.">
-<meta property="og:title" content="A13i — Implementación de IA para negocios y operaciones">
-<meta property="og:description" content="Casos reales de automatización con IA en operaciones reales. Sesión de Llamada Estratégica con el equipo de A13i. Cupo: 4 operaciones por mes.">
-<meta property="og:image" content="https://a13i-partner.vercel.app/assets/og-image.jpg?v=2">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://a13i-partner.vercel.app/assets/og-image.jpg?v=2">
-<meta property="og:url" content="https://a13i-partner.vercel.app/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://a13i-partner.vercel.app/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel Code -->
 <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1274224524679737');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></noscript>
 
-<!-- Calendly CSS & JS -->
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-
-<!-- rough-notation: subrayado/highlight del H1, igual que a13i-accelerator -->
+<!-- rough-notation: subrayado/highlight del H1, idéntico a a13i-accelerator -->
 <script src="https://unpkg.com/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
 <style>
-  :root {
-    --bg: #FEFBF2;
-    --card: #FFFFFF;
-    --card-2: #FDFAF3;
-    --ui: #F7F0E4;
-    --ui-2: #F3E7D6;
-    --border: #EAD9C8;
-    --border-2: #EAD9C8;
-    --text: #1A1410;
-    --muted: #6B5A4A;
-    --dim: #8C7A68;
-    --faint: #B7A692;
-    --accent: #D4612A;
-    --accent-2: #E15E3F;
-    --accent-glow: rgba(212, 97, 42, 0.22);
-    --gray: #5E564E;
-  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
-
-  body {
-    font-family: 'Inter', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    min-height: 100vh;
-    position: relative;
-  }
-
-  /* Noise overlay */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-    opacity: 0.022; pointer-events: none; z-index: 100; mix-blend-mode: overlay;
-  }
-
-  /* Radial glow */
-  body::after {
-    content: '';
-    position: fixed; inset: 0;
-    background:
-      radial-gradient(800px at 20% 0%, rgba(212, 97, 42, 0.07), transparent 60%),
-      radial-gradient(600px at 80% 100%, rgba(225, 94, 63, 0.04), transparent 60%);
-    pointer-events: none; z-index: 0;
-  }
-
-  @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-  @keyframes shimmer { 0%{background-position:0% 50%;} 100%{background-position:200% 50%;} }
-
-  /* ── TOPBAR UNIFICADA (alineada a todo el sitio A13I) ── */
-  .topbar {
-    position: sticky; top: 0; z-index: 60;
-    background: rgba(254, 251, 242, 0.96);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    height: 60px;
-  }
-  .topbar-in {
-    max-width: 1200px; height: 100%; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 20px; padding: 0 32px; position: relative;
-  }
-  .logo {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    font-weight: 700; font-size: 21px;
-    letter-spacing: -0.02em; line-height: 1;
-    color: #111111; white-space: nowrap;
-    display: inline-block; text-decoration: none; user-select: none; flex-shrink: 0;
-  }
-  .logo .o { color: #D44B2A; }
-  .logo .it { font-style: italic; font-size: 0.92em; }
-  .topnav { display: flex; align-items: center; gap: 24px; }
-  .topnav a {
-    font-size: 13.5px; font-weight: 500; color: var(--muted);
-    text-decoration: none; position: relative; padding: 6px 0;
-    transition: color 0.18s;
-  }
-  .topnav a:hover, .topnav a.active { color: var(--text); }
-  .topnav a.active { font-weight: 700; }
-  .topnav a.active::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
-    height: 2px; border-radius: 2px; background: var(--accent);
-  }
-  .topnav .nav-cta-mobile { display: none; }
-  .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .nav-cta {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 7px 7px 7px 14px; border-radius: 9px;
-    background: #2E1A0E; color: #FFFFFF;
-    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(20,12,6,0.18);
-    transition: background 0.18s, transform 0.15s;
-  }
-  .nav-cta:hover { background: #3e2515; transform: translateY(-1px); }
-  .nav-cta-arrow {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 22px; height: 22px; border-radius: 6px;
-    background: var(--accent-2); color: #fff;
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
-  }
-  .menu-btn {
-    display: none; flex-direction: column; justify-content: center; align-items: center;
-    gap: 5px; width: 38px; height: 38px; border-radius: 8px;
-    background: none; border: 1px solid var(--border); cursor: pointer; color: var(--text);
-  }
-  .menu-btn span {
-    display: block; width: 18px; height: 1.5px; background: currentColor;
-    transition: transform 0.2s, opacity 0.2s;
-  }
-  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
-  .menu-btn[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
-  @media (max-width: 900px) {
-    .topbar-in { padding: 0 20px; }
-    .nav-cta { display: none; }
-    .menu-btn { display: inline-flex; }
-    .topnav {
-      position: absolute; top: 60px; left: 0; right: 0;
-      flex-direction: column; align-items: stretch; gap: 0;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      padding: 6px 20px 18px; display: none;
-      box-shadow: 0 16px 36px rgba(26, 20, 16, 0.12);
-    }
-    .topnav.open { display: flex; }
-    .topnav a { padding: 13px 4px; font-size: 15px; color: var(--text); border-top: 1px solid var(--border); }
-    .topnav a:first-child { border-top: none; }
-    .topnav a.active { color: var(--accent); }
-    .topnav a.active::after { display: none; }
-    .topnav .nav-cta-mobile {
-      display: block; margin-top: 10px; text-align: center;
-      background: var(--accent); color: #fff; border-radius: 10px;
-      padding: 13px 16px; font-weight: 700; border-top: none;
-    }
-  }
-
-  /* ── MAIN WRAP ── */
-  .wrap {
-    position: relative; z-index: 2;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 60px 32px 100px;
-    animation: fadeInUp 0.8s ease-out;
-  }
-
-  /* ── PAGE HEADER (hero left-aligned) ── */
-  .page-header {
-    margin-bottom: 48px;
-    padding-bottom: 48px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-  }
-
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--accent-2);
-    padding: 6px 14px;
-    border: 1px solid rgba(212, 97, 42, 0.3);
-    border-radius: 100px;
-    background: rgba(212, 97, 42, 0.06);
-    margin-bottom: 24px;
-  }
-  .eyebrow .dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 8px var(--accent);
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  .kicker {
-    font-size: 13px; font-weight: 600; color: var(--dim);
-    letter-spacing: 0.01em; margin-bottom: 14px;
-  }
-
-  h1 {
-    font-size: clamp(32px, 5.5vw, 58px);
-    font-weight: 900; letter-spacing: -0.03em; line-height: 1.05;
-    color: var(--text); margin-bottom: 20px;
-  }
-  h1 .accent {
-    display: block;
-    background: linear-gradient(135deg, var(--accent-2), #ff8a65, var(--accent));
-    background-size: 200% 100%;
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 5s linear infinite;
-  }
-
-  /* Subrayado + highlight: mismo efecto que a13i-accelerator (librería rough-notation) */
-  #hlUnderline, #hlHighlight { position: relative; display: inline-block; }
-  #hlHighlight { color: var(--text); font-weight: 900; }
-  .hl-orange { color: var(--accent-2); font-weight: 900; }
-
-  .page-sub {
-    font-size: 17px; color: var(--muted); line-height: 1.7; max-width: 620px;
-  }
-
-  .hero-value-prop {
-    margin: 28px 0 0;
-    padding: 16px 20px;
-    background: var(--card-2);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 10px 10px 0;
-    font-size: 15px; color: var(--dim); line-height: 1.6;
-  }
-  .hero-value-prop strong {
-    color: var(--text); font-weight: 700;
-  }
-
-  .hero-cta {
-    display: inline-block; margin-top: 32px;
-    padding: 20px 36px;
-    background: var(--accent); border-radius: 13px;
-    color: #fff; font-family: 'Inter', sans-serif;
-    font-size: 16px; font-weight: 700; letter-spacing: 0.01em;
-    text-decoration: none; cursor: pointer;
-    position: relative; overflow: hidden;
-    transition: background .18s, transform .15s, box-shadow .18s;
-    box-shadow: 0 2px 4px rgba(212,97,42,0.25), 0 6px 16px rgba(212,97,42,0.18);
-  }
-  .hero-cta:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(212,97,42,0.3), 0 12px 28px rgba(212,97,42,0.22); }
-  .hero-cta:active { transform: translateY(0); }
-  .hero-cta .beam {
-    pointer-events: none;
-    position: absolute; inset: 0;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: conic-gradient(
-      from var(--ba, 0deg),
-      transparent 0deg, transparent 270deg,
-      #fff 310deg, #ffcdb2 330deg,
-      transparent 360deg
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: border-beam-rotate 3.5s linear infinite;
-  }
-
-  /* ── ABOUT / CRED (ubicado al cierre de la página) ── */
-  .founder-footer {
-    margin-top: 56px;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-  }
-  .founder-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px; font-weight: 700;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--dim); margin-bottom: 16px;
-  }
-  .about-card {
-    display: flex; align-items: center; gap: 16px;
-    margin: 0; max-width: 100%;
-    text-align: left;
-  }
-  .about-av {
-    width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
-    overflow: hidden; border: 2px solid var(--border-2);
-    background: var(--ui-2);
-  }
-  .about-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .about-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
-  .about-bio  { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-  .cred-block {
-    background: var(--card-2); border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 12px 12px 0;
-    padding: 18px 22px; margin: 16px 0 0; max-width: 100%;
-    text-align: left;
-  }
-  .cred-text { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
-  .cred-text strong { color: var(--text); font-weight: 600; }
-  .cred-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 12px;
-    font-size: 13px; font-weight: 700; color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1.5px solid rgba(212, 97, 42, 0.35);
-    padding-bottom: 1px; transition: border-color 0.18s;
-  }
-  .cred-link:hover { border-color: var(--accent); }
-
-
-  /* ── STATS BAR ── */
-  .stats-bar {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    background: var(--text);
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 48px;
-    border: 1px solid rgba(255,255,255,0.05);
-  }
-  .stats-bar .stat {
-    padding: 26px 22px;
-    border-right: 1px solid rgba(255,255,255,0.08);
-    position: relative; z-index: 2;
-  }
-  .stats-bar .stat:last-child { border-right: none; }
-  .stats-bar .stat-line {
-    width: 22px; height: 2px;
-    background: var(--accent-2);
-    margin-bottom: 12px;
-  }
-  .stats-bar .stat-num {
-    font-size: clamp(20px, 3.4vw, 29px);
-    font-weight: 900; letter-spacing: -0.025em;
-    background: linear-gradient(135deg, #ffffff 40%, #ffa47a 100%);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1.05;
-    margin-bottom: 8px;
-    white-space: nowrap;
-  }
-  .stats-bar .stat-label {
-    font-size: 12px; color: rgba(255,255,255,0.68);
-    line-height: 1.45;
-  }
-
-  @media(max-width:600px){
-    .stats-bar { grid-template-columns: 1fr; }
-    .stats-bar .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .stats-bar .stat:last-child { border-bottom: none; }
-  }
-
-  /* ── FIT TEST (¿esto es para vos?) ── */
-  .fit-test { margin-bottom: 40px; }
-  .fit-eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--accent-2);
-    padding: 6px 14px;
-    border: 1px solid rgba(212, 97, 42, 0.3);
-    border-radius: 100px;
-    background: rgba(212, 97, 42, 0.06);
-    margin-bottom: 18px;
-  }
-  .fit-title {
-    font-size: clamp(24px, 3.6vw, 32px);
-    font-weight: 900; letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .fit-sub { font-size: 14.5px; color: var(--muted); margin-bottom: 28px; }
-
-  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media(max-width:640px){ .fit-grid { grid-template-columns: 1fr; gap: 16px; } }
-  .fit-card {
-    background: var(--card);
-    border: 1px solid var(--border-2);
-    border-radius: 18px;
-    padding: 28px 24px;
-    box-shadow: 0 2px 12px #1f14100d;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  }
-  .fit-card:hover {
-    border-color: color-mix(in oklab, var(--c) 30%, var(--border-2));
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px -6px rgba(212,97,42,0.06);
-  }
-  .fit-card.yes { --c: var(--accent); border-top: 3px solid var(--accent); }
-  .fit-card.no { --c: var(--gray); border-top: 3px solid var(--gray); }
-  .fit-col-label {
-    display: inline-block;
-    font-weight: 800; font-size: 13px;
-    padding: 4px 10px; border-radius: 6px;
-    margin-bottom: 20px;
-  }
-  .fit-col-label.yes { background: rgba(212,97,42,0.1); color: var(--accent); }
-  .fit-col-label.no { background: rgba(94,86,78,0.1); color: var(--gray); }
-
-  .fit-item { display: flex; gap: 10px; margin-bottom: 16px; }
-  .fit-item:last-child { margin-bottom: 0; }
-  .fit-icon {
-    width: 20px; height: 20px; border-radius: 50%;
-    flex-shrink: 0; margin-top: 1px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700;
-  }
-  .fit-icon.yes { background: rgba(212,97,42,0.14); color: var(--accent); }
-  .fit-icon.no { background: rgba(94,86,78,0.12); color: var(--gray); }
-  .fit-text { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-  .fit-text strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
-
-  /* ── PROOF STACK ── */
-  .proof-stack { display: flex; flex-direction: column; gap: 24px; margin-bottom: 48px; }
-
-  /* Grupo (Operación / Equipo) */
-  .proof-group { display: flex; flex-direction: column; gap: 8px; }
-  .proof-group-head {
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 4px;
-  }
-  .proof-group-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--faint); white-space: nowrap;
-  }
-  .proof-group-line {
-    flex: 1; height: 1px;
-    background: linear-gradient(to right, var(--border-2), transparent);
-  }
-
-  /* Card base */
-  .proof-card {
-    --c: var(--accent-2);
-    background: var(--card);
-    border: 1px solid var(--border-2);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 2px 12px #1f14100d;
-    opacity: 0; transform: translateY(22px);
-    transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s, box-shadow 0.2s;
-    cursor: default;
-    will-change: opacity, transform;
-  }
-  .proof-card.visible {
-    opacity: 1; transform: translateY(0);
-  }
-  .proof-card:hover {
-    border-color: color-mix(in oklab, var(--c) 40%, var(--border-2));
-    transform: translateY(-3px);
-    box-shadow: 0 12px 32px -8px color-mix(in oklab, var(--c) 22%, transparent);
-  }
-  .proof-card.visible:hover { transform: translateY(-2px); }
-
-  /* Caso propio — borde izquierdo espresso */
-  .proof-card.own {
-    --c: var(--text);
-    border-left: 3px solid var(--text);
-    border-color: rgba(26,20,16,0.22);
-  }
-
-  .proof-card-hd {
-    display: flex; align-items: center;
-    border-bottom: 1px solid var(--border);
-  }
-  .proof-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent-2); padding: 12px 18px;
-    border-right: 1px solid var(--border); white-space: nowrap;
-    background: color-mix(in oklab, var(--accent-2) 5%, transparent);
-  }
-  .proof-card.own .proof-tag {
-    color: var(--text);
-    background: rgba(26,20,16,0.05);
-  }
-  .proof-title {
-    font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
-    color: var(--text); padding: 12px 18px; flex: 1;
-  }
-  .proof-body { padding: 20px 24px; }
-
-  /* Contexto — una línea */
-  .proof-context {
-    font-size: 12.5px; color: var(--dim);
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.02em; line-height: 1.55;
-    margin-bottom: 14px;
-  }
-
-  /* Número grande */
-  .proof-number {
-    font-size: clamp(38px, 8vw, 56px);
-    font-weight: 900; letter-spacing: -0.04em; line-height: 1;
-    color: var(--c); margin-bottom: 10px;
-  }
-  .proof-number .proof-unit {
-    font-size: 13px; font-weight: 500;
-    color: var(--muted); letter-spacing: 0; margin-left: 6px;
-  }
-
-  /* Mecanismo — una oración */
-  .proof-mechanism {
-    font-size: 14px; color: var(--muted); line-height: 1.65;
-    margin-bottom: 18px;
-  }
-
-  /* Pills */
-  .proof-result { display: flex; gap: 6px; flex-wrap: wrap; }
-  @keyframes pillShimmer {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  .proof-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px; letter-spacing: 0.03em;
-    padding: 5px 10px 5px 8px; border-radius: 999px;
-    background: linear-gradient(90deg, 
-      color-mix(in oklab, var(--c) 7%, transparent), 
-      color-mix(in oklab, var(--c) 16%, transparent), 
-      color-mix(in oklab, var(--c) 7%, transparent)
-    );
-    background-size: 200% 100%;
-    animation: pillShimmer 5s ease infinite;
-    border: 1px solid color-mix(in oklab, var(--c) 25%, transparent);
-    color: color-mix(in oklab, var(--c) 85%, var(--text));
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .proof-pill::before {
-    content: '·'; opacity: 0.6; font-size: 14px; line-height: 1;
-  }
-
-  .proof-pill.neutral {
-    --c: var(--faint);
-    background: var(--card-2);
-    border-color: var(--border-2);
-    color: var(--dim);
-  }
-
-  /* Costo de oportunidad — lo que seguía drenándose antes de actuar */
-  .proof-cost {
-    margin-top: 16px; padding-top: 14px;
-    border-top: 1px dashed var(--border);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px; letter-spacing: 0.02em; line-height: 1.6;
-    color: var(--dim);
-  }
-  .proof-cost strong { color: var(--accent-2); font-weight: 600; }
-  .proof-card.own .proof-cost strong { color: var(--text); }
-
-  /* ── FORM SECTION ── */
-  .form-heading {
-    font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
-    color: var(--text); margin-bottom: 18px;
-  }
-  .form-desc {
-    font-size: 15px; color: var(--muted); line-height: 1.65; margin-bottom: 28px;
-  }
-
-  /* Q Blocks */
-  .q-block {
-    background: var(--card);
-    border: 1px solid var(--border-2);
-    border-radius: 18px;
-    box-shadow: 0 2px 12px #1f14100d;
-    margin-bottom: 8px; overflow: hidden;
-    opacity: 0; animation: fadeInUp 0.4s ease forwards;
-  }
-  .q-block:nth-child(1){animation-delay:.05s}
-  .q-block:nth-child(2){animation-delay:.10s}
-  .q-block:nth-child(3){animation-delay:.15s}
-  .q-block:nth-child(4){animation-delay:.20s}
-
-  .q-hd {
-    display: flex; align-items: center;
-    border-bottom: 1px solid var(--border);
-  }
-  .q-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.12em; color: var(--accent);
-    padding: 14px 20px; border-right: 1px solid var(--border);
-    min-width: 56px; text-align: center; font-weight: 600;
-  }
-  .q-label {
-    font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
-    color: var(--text); padding: 14px 20px; flex: 1;
-  }
-  .q-body { padding: 20px; }
-  .q-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media(max-width:600px){ .q-two { grid-template-columns: 1fr; } }
-
-  /* Inputs */
-  input[type=text], input[type=tel], textarea, select {
-    width: 100%;
-    background: var(--card-2);
-    border: 1px solid var(--border-2);
-    border-radius: 10px;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    padding: 13px 16px;
-    outline: none;
-    transition: border-color .18s, box-shadow .18s;
-    resize: none;
-    -webkit-appearance: none;
-  }
-  input:focus, textarea:focus, select:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(212, 97, 42, 0.12);
-  }
-  input::placeholder, textarea::placeholder { color: var(--faint); }
-  select { cursor: pointer; }
-  select option { background: var(--card-2); }
-  /* Submit button */
-  .submit-btn {
-    width: 100%; padding: 20px 24px;
-    background: var(--accent); border: none; border-radius: 13px;
-    color: #fff; font-family: 'Inter', sans-serif;
-    font-size: 16px; font-weight: 700; letter-spacing: 0.01em;
-    cursor: pointer;
-    position: relative; overflow: hidden;
-    transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
-    box-shadow: 0 2px 4px rgba(212,97,42,0.25), 0 6px 16px rgba(212,97,42,0.18);
-    margin-top: 4px; margin-bottom: 64px;
-  }
-  .submit-btn:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(212,97,42,0.3), 0 12px 28px rgba(212,97,42,0.22); }
-  .submit-btn:active { transform: translateY(0); }
-  .submit-btn:disabled { background: var(--faint); cursor: not-allowed; transform: none; box-shadow: none; }
-  .submit-btn .beam {
-    pointer-events: none;
-    position: absolute; inset: 0;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: conic-gradient(
-      from var(--ba, 0deg),
-      transparent 0deg, transparent 270deg,
-      #fff 310deg, #ffcdb2 330deg,
-      transparent 360deg
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: border-beam-rotate 3.5s linear infinite;
-  }
-
-
-
-  /* ── CALENDLY SECTION ── */
-  #calendly-section { display: none; margin-bottom: 80px; animation: fadeInUp 0.5s ease; }
-
-  .cal-banner {
-    background: var(--accent);
-    border-radius: 16px 16px 0 0;
-    padding: 40px;
-    position: relative; overflow: hidden;
-  }
-  .cal-banner::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .cal-h {
-    font-size: clamp(28px, 5vw, 44px); font-weight: 900;
-    letter-spacing: -0.02em; line-height: 1.0; color: #fff;
-    position: relative; z-index: 1;
-  }
-
-  .cal-body {
-    background: var(--card);
-    border: 1px solid var(--border-2);
-    border-top: none;
-    border-radius: 0 0 16px 16px;
-    padding: 36px;
-  }
-  /* Línea de fricción — postura de autoridad antes de agendar */
-  .cal-friction {
-    font-size: 13.5px; color: var(--text); font-weight: 600;
-    line-height: 1.6; margin-bottom: 18px;
-    padding: 12px 16px;
-    background: var(--card-2);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 8px 8px 0;
-  }
-  .cal-sub {
-    font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 28px;
-  }
-  .cal-btn {
-    display: inline-block; padding: 18px 36px;
-    background: #2E1A0E; border-radius: 13px;
-    color: #fff; font-family: 'Inter', sans-serif;
-    font-size: 16px; font-weight: 700;
-    text-decoration: none; cursor: pointer;
-    transition: background .18s, transform .15s, box-shadow .18s;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(20,12,6,0.25), 0 4px 8px rgba(20,12,6,0.20);
-  }
-  .cal-btn:hover { background: #3a2416; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 8px rgba(20,12,6,0.3), 0 8px 20px rgba(20,12,6,0.22); }
-  .cal-note {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--dim); margin-top: 14px; display: block;
-  }
-
-  /* ── GUARANTEE ── */
-  .guarantee {
-    background: var(--card);
-    border: 1px solid var(--border-2);
-    border-left: 3px solid var(--border-2);
-    border-radius: 0 14px 14px 0;
-    padding: 28px 32px; margin-bottom: 80px;
-  }
-  .g-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--dim); margin-bottom: 12px;
-  }
-  .g-text { font-size: 15px; color: var(--muted); line-height: 1.75; }
-  .g-text strong { color: var(--text); font-weight: 600; }
-
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 24px 32px;
-    position: relative; z-index: 2;
-  }
-  .foot-in {
-    max-width: 1120px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 14px;
-  }
-  .foot-copy {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--dim);
-  }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
-  .foot-links a {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--muted); text-decoration: none;
-  }
-  .foot-links a:hover { color: var(--accent); }
-
-  /* ── VERTICAL LINES ── */
-  .vline {
-    width: 2px; height: 72px;
-    margin: 0 auto 40px;
-    background: linear-gradient(180deg, var(--accent), rgba(212, 97, 42, 0.2));
-    border-radius: 2px;
-    opacity: 0.85;
-    box-shadow: 0 0 20px var(--accent-glow), 0 0 6px var(--accent);
-  }
-  .vline-2 {
-    width: 2px; height: 56px;
-    margin: 0 auto 36px;
-    background: linear-gradient(180deg, rgba(212, 97, 42, 0.2), var(--border-2), transparent);
-    border-radius: 2px;
-    opacity: 1;
-  }
-
-  /* ── BORDER-BEAM ── */
   @property --ba {
-    syntax: '<angle>';
+    syntax: "<angle>";
     initial-value: 0deg;
     inherits: false;
   }
-  @keyframes border-beam-rotate { to { --ba: 360deg; } }
-  .beam {
+  @keyframes border-beam-rotate {
+    to { --ba: 360deg; }
+  }
+
+  :root {
+    --bg: #FEFBF2;
+    --card: #FFFFFF;
+    --border: #EAD9C8;
+    --text: #1A1410;
+    --muted: #6B5A4A;
+    --dim: #8C7A68;
+    --accent: #D4612A;
+    --accent-2: #E15E3F;
+    --ink: #2E1A0E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER (1:1 con a13i-accelerator) ── */
+  .a13-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    background: rgba(254, 251, 242, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid #E8E3DE;
+    transition: background 0.3s;
+  }
+  .a13-header-row {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 56px);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .a13-logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+  }
+  .a13-logo-link:hover { opacity: 0.8; }
+  .a13-logo {
+    font-family: 'Space Grotesk', 'Arial', sans-serif;
+    font-weight: 700;
+    font-size: 23px;
+    letter-spacing: -0.3px;
+    line-height: 1;
+    white-space: nowrap;
+    display: inline-block;
+    color: #111111;
+  }
+  .a13-logo .o { color: #d44b2a; }
+  .a13-logo .it { font-style: italic; font-size: 0.92em; color: #111111; }
+
+  .a13-nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .a13-nav a {
+    position: relative;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #6B6560;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+  .a13-nav a:hover { color: #1A1410; background: rgba(26, 20, 16, 0.04); }
+
+  .a13-ctawrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .a13-cta {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Geist', 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    position: relative;
+    padding: 8px 8px 8px 16px;
+    gap: 10px;
+    border-radius: 9px;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    isolation: isolate;
+    overflow: hidden;
+    background: #2E1A0E;
+    color: #FFFFFF;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(20,12,6,0.25), 0 4px 8px rgba(20,12,6,0.20);
+    white-space: nowrap;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .a13-cta:hover { background: #3D2415; transform: translateY(-1px); }
+  .a13-cta-beam {
     pointer-events: none;
     position: absolute; inset: 0;
     border-radius: inherit;
     padding: 1.5px;
-    background: conic-gradient(
-      from var(--ba, 0deg),
-      transparent 0deg, transparent 270deg,
-      var(--accent-2) 310deg, #ffb085 330deg,
-      transparent 360deg
-    );
+    background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #E15E3F 310deg, #FFB085 330deg, transparent 360deg);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    animation: border-beam-rotate 3.5s linear infinite;
+    animation: border-beam-rotate 4s linear infinite;
   }
-  @media (prefers-reduced-motion: reduce) { .beam { animation: none; } }
-
-  /* ── HERO LIVE BLUEPRINT (RESPONSIVE) ── */
-  .hero-blueprint {
-    margin-top: 32px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 20px 22px 22px;
-    box-shadow: 0 4px 20px rgba(31, 20, 16, 0.05);
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-blueprint::before {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(140, 122, 104, 0.22) 1px, transparent 1px);
-    background-size: 18px 18px;
-    pointer-events: none;
-    opacity: 0.5;
-  }
-  .bp-head {
-    position: relative; z-index: 1;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap;
-    margin-bottom: 16px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--dim);
-  }
-  .bp-live {
-    display: inline-flex; align-items: center; gap: 6px; color: var(--accent);
-    white-space: nowrap; flex-shrink: 0;
-  }
-  .bp-live-dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-    animation: pulse 1.8s ease-in-out infinite; flex-shrink: 0;
-  }
-  .bp-grid {
-    position: relative; z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.05fr) 28px minmax(0, 1.15fr);
+  .a13-cta-label { position: relative; z-index: 1; }
+  .a13-cta-arrow {
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-  }
-  .bp-col { display: flex; flex-direction: column; gap: 8px; }
-  .bp-in {
-    display: flex; align-items: center; gap: 8px;
-    padding: 9px 12px; border-radius: 10px;
-    background: var(--card-2); border: 1px solid var(--border);
-    font-size: 12.5px; font-weight: 700; color: var(--text);
-  }
-  .bp-in::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-  .bp-core {
-    background: var(--text); color: #fff;
-    border-radius: 15px; padding: 18px 14px; text-align: center;
-    box-shadow: 0 0 0 3px rgba(212, 97, 42, 0.16), 0 10px 24px -10px rgba(26, 20, 16, 0.35);
-  }
-  .bp-core-title {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    font-size: 18px; font-weight: 700; line-height: 1.1;
-  }
-  .bp-core-title span { color: var(--accent-2); }
-  .bp-core-sub {
-    margin-top: 7px;
+    justify-content: center;
+    width: 22px; height: 22px;
+    background: #E15E3F;
+    border-radius: 7px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
-    color: #FFA47A; line-height: 1.45;
-  }
-  .bp-out {
-    padding: 10px 12px; border-radius: 11px;
-    background: rgba(212, 97, 42, 0.08); border: 1.5px solid var(--accent);
-  }
-  .bp-out.hitl { background: var(--card-2); border: 1px solid var(--border); }
-  .bp-out b { display: block; font-size: 18px; font-weight: 900; color: var(--accent); line-height: 1.1; }
-  .bp-out.hitl b { font-size: 15px; color: var(--text); }
-  .bp-out span { display: block; font-size: 11.5px; font-weight: 700; color: var(--text); margin-top: 2px; }
-  .bp-out small {
-    display: block; font-family: 'JetBrains Mono', monospace;
-    font-size: 9px; font-weight: 600; color: var(--dim);
-    letter-spacing: 0.06em; margin-top: 2px;
-  }
-  .bp-conn { display: flex; align-items: center; justify-content: center; }
-  .bp-conn svg { width: 24px; height: 24px; display: block; }
-  .bp-conn .arr-v { display: none; }
-
-  @keyframes dashFlow { to { stroke-dashoffset: -24; } }
-  .flow-line { stroke-dasharray: 4 4; animation: dashFlow 1.5s linear infinite; }
-  @media (prefers-reduced-motion: reduce) { .flow-line { animation: none; } }
-
-  @media (max-width: 680px) {
-    .hero-blueprint { padding: 18px 16px; }
-    .bp-grid { grid-template-columns: 1fr; gap: 10px; }
-    .bp-col.inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .bp-in { padding: 8px 8px; font-size: 11px; justify-content: center; gap: 5px; }
-    .bp-col.outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .bp-conn { padding: 0; }
-    .bp-conn .arr-h { display: none; }
-    .bp-conn .arr-v { display: block; }
-    .hero-cta, .submit-btn { width: 100%; text-align: center; padding: 18px 20px; }
-    .hero-cta .beam, .submit-btn .beam { display: none; }
-  }
-  @media (max-width: 380px) {
-    .bp-col.inputs, .bp-col.outputs { grid-template-columns: 1fr; }
+    font-size: 13px; font-weight: 700;
+    color: #FFFFFF;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+    line-height: 1;
+    padding-bottom: 1px;
   }
 
-  /* ── PROOF CARD VISUALS (DATA-VIZ & MINI FLOWS) ── */
-  .proof-viz {
-    margin: 2px 0 16px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px 16px;
+  .hamburger-btn {
+    display: none;
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
   }
-  .viz-meta {
-    display: flex; justify-content: space-between; align-items: center;
+  .hamburger-btn span {
+    display: block;
+    width: 18px; height: 2px;
+    background: #111111;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .hamburger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger-btn.open span:nth-child(2) { opacity: 0; }
+  .hamburger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .a13-mobile-menu {
+    display: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    background: #FEFBF2;
+    border-top: 1px solid transparent;
+  }
+  .a13-mobile-menu.open {
+    max-height: 360px;
+    border-top-color: #E8E3DE;
+  }
+  .a13-mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 16px;
+  }
+  .a13-mobile-menu a {
+    padding: 13px 22px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #111111;
+    text-decoration: none;
+  }
+  .a13-mobile-menu a:hover { color: var(--accent); }
+
+  @media (max-width: 960px) {
+    .a13-nav { display: none; }
+    .hamburger-btn { display: inline-flex; }
+    .a13-mobile-menu { display: block; }
+  }
+  @media (max-width: 767px) {
+    .a13-header-row { justify-content: flex-start; gap: 10px; }
+    .a13-logo { font-size: 16.5px; }
+    .a13-ctawrap { margin-left: auto; }
+    .a13-cta { padding: 6px 7px 6px 11px; font-size: 12.5px; gap: 6px; }
+    .a13-cta-arrow { width: 20px; height: 20px; font-size: 11.5px; }
+  }
+
+  /* ── MAIN HERO (1:1 con a13i-accelerator) ── */
+  .home-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 86px 16px 40px;
+    gap: 0;
+  }
+  @media (min-width: 640px) {
+    .home-main {
+      min-height: calc(100dvh - 54px);
+      justify-content: center;
+      padding: clamp(88px, 9vh, 132px) clamp(24px, 4vw, 48px) clamp(36px, 4vh, 60px);
+    }
+  }
+
+  .home-h1 {
+    font-family: 'Geist', 'Inter', system-ui, sans-serif;
+    font-size: clamp(2.05rem, 4.8vw, 4rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: #1A1410;
+    text-align: center;
+    max-width: 820px;
+    margin-bottom: 14px;
+  }
+  .home-h1 .line { display: block; }
+  .home-h1 .hl-wrap { position: relative; display: inline-block; }
+
+  /* ── PILL VERIFICABLE (estilo flotante idéntico a a13i-accelerator) ── */
+  .proof-pill-hero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border-radius: 999px;
+    padding: 5px 15px 5px 6px;
+    box-shadow: 0 1px 2px rgba(120, 80, 40, 0.04), 0 4px 18px rgba(180, 120, 80, 0.07);
+    border: 1px solid rgba(234, 217, 200, 0.65);
+    margin: 8px 0 10px;
+    text-decoration: none;
+    transition: transform 0.18s, box-shadow 0.18s;
+    max-width: 100%;
+  }
+  .proof-pill-hero:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(120, 80, 40, 0.08), 0 8px 22px rgba(180, 120, 80, 0.11);
+  }
+  .proof-pill-avatar {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 18%;
+    border: 1.5px solid #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(212, 97, 42, 0.25);
+    flex-shrink: 0;
+  }
+  .proof-pill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #D4612A;
+    flex-shrink: 0;
+  }
+  .proof-pill-text {
+    font-size: 12.5px;
+    color: #1A1410;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .proof-pill-text .sep {
+    color: #D4612A;
+    margin: 0 4px;
+    font-weight: 700;
+  }
+  @media (max-width: 520px) {
+    .proof-pill-hero { padding: 6px 12px 6px 7px; gap: 8px; }
+    .proof-pill-text { font-size: 11.5px; }
+  }
+
+  .home-sub {
+    font-family: 'Geist', 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #6B5A4A;
+    text-align: center;
+    max-width: 630px;
+    margin-bottom: 30px;
+  }
+
+  /* ── PATH CARDS GRID (1:1 con a13i-accelerator) ── */
+  .path-cards-grid {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 680px) {
+    .path-cards-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+  }
+
+  .path-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px 20px;
+    border-radius: 18px;
+    border: 1px solid #EAD9C8;
+    background: #FFFFFF;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.05);
+    text-decoration: none;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s, border-color 0.22s;
+  }
+  .path-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(31, 20, 16, 0.10);
+    border-color: rgba(212, 97, 42, 0.38);
+  }
+  .path-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .path-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #D4612A;
+    flex-shrink: 0;
+  }
+  .path-dot.dark { background: #1A1410; }
+  .path-kicker-txt {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px; font-weight: 600; color: var(--dim);
-    margin-bottom: 8px; gap: 8px; flex-wrap: wrap;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #A04510;
   }
-  .viz-meta strong { color: var(--accent); font-weight: 700; white-space: nowrap; }
-  .viz-track {
-    height: 10px; border-radius: 999px;
-    background: #EDE3D5; overflow: hidden;
-    display: flex; gap: 2px;
+  .path-kicker-txt.dark { color: #5E564E; }
+
+  .path-card h2 {
+    font-family: 'Geist', 'Inter', system-ui, sans-serif;
+    font-size: clamp(1.18rem, 1.65vw, 1.38rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: #1A1410;
+    margin-bottom: 6px;
   }
-  .viz-fill {
-    height: 100%; border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    width: 0%;
-    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  .path-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #6B5A4A;
+    margin-bottom: 14px;
   }
-  .viz-fill.dark { background: var(--text); }
-  .viz-fill.muted { background: #B8A794; border-radius: 0 999px 999px 0; }
-  .proof-card.visible .viz-fill { width: var(--w, 85%); }
-  .viz-svg { display: block; width: 100%; height: auto; }
-  .viz-cap {
-    margin-top: 6px; text-align: center;
+
+  .path-card-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .path-card-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #1A1410;
+    line-height: 1.48;
+  }
+  .path-check {
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    background: rgba(212, 97, 42, 0.12);
+    color: #D4612A;
+    font-size: 9px; font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .path-check.dark {
+    background: rgba(26, 20, 16, 0.08);
+    color: #1A1410;
+  }
+
+  .path-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 11px 10px 11px 20px;
+    border-radius: 10px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .path-cta--orange {
+    background: #D4612A;
+    box-shadow: 0 4px 14px rgba(212, 97, 42, 0.35);
+  }
+  .path-cta--dark {
+    background: #1A1410;
+    box-shadow: 0 4px 14px rgba(26, 20, 16, 0.22);
+  }
+  .path-cta-beam {
+    pointer-events: none;
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: border-beam-rotate 4s linear infinite;
+  }
+  .path-cta--orange .path-cta-beam {
+    background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #FFB085 310deg, #FFFFFF 330deg, transparent 360deg);
+  }
+  .path-cta--dark .path-cta-beam {
+    background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #E15E3F 310deg, #FFB085 330deg, transparent 360deg);
+  }
+  .path-cta-label { position: relative; z-index: 1; }
+  .path-cta-arrow {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    font-size: 13px; font-weight: 700;
+  }
+  .path-cta-arrow--orange { background: rgba(255, 255, 255, 0.25); }
+  .path-cta-arrow--dark { background: rgba(255, 255, 255, 0.15); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .a13-cta-beam, .path-cta-beam { animation: none !important; }
+  }
+
+  /* ── FOOTER DISCRETO ── */
+  .home-foot {
+    border-top: 1px solid rgba(234, 217, 200, 0.7);
+    padding: 16px clamp(16px, 4vw, 56px);
+  }
+  .home-foot-in {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .home-foot-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--dim);
   }
-  .draw-curve {
-    stroke-dasharray: 420;
-    stroke-dashoffset: 420;
-    transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  .home-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
   }
-  .proof-card.visible .draw-curve { stroke-dashoffset: 0; }
-
-  .mini-pipe {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-  }
-  .mp-node {
-    padding: 5px 10px; border-radius: 8px;
-    background: var(--card); border: 1px solid var(--border);
-    color: var(--text);
-  }
-  .mp-node.ac {
-    background: rgba(212, 97, 42, 0.09);
-    border-color: rgba(212, 97, 42, 0.35);
-    color: var(--accent);
-  }
-  .mp-arr { color: var(--accent); font-weight: 700; }
-
-  @media (max-width: 600px) {
-    .proof-number .proof-unit { display: block; margin-left: 0; margin-top: 6px; font-size: 13px; }
-    .mini-pipe { display: grid; grid-template-columns: 1fr; gap: 6px; }
-    .mp-arr { display: none; }
-    .mp-node { display: flex; align-items: center; gap: 8px; padding: 7px 11px; }
-    .mp-node::before { content: '→'; color: var(--accent); font-weight: 700; }
-    .mp-node:first-child::before { content: '●'; font-size: 8px; }
-  }
-
-  /* ── PROCESS (3 illustrated cards in responsive grid) ── */
-  .process-section { margin-bottom: 48px; }
-  .process-eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
+  .home-foot-links a {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--accent-2); margin-bottom: 14px;
-  }
-  .process-eyebrow .dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 8px var(--accent);
-    animation: pulse 2s ease-in-out infinite;
-  }
-  .process-title {
-    font-size: clamp(22px, 3.2vw, 28px);
-    font-weight: 900; letter-spacing: -0.02em;
-    color: var(--text); margin-bottom: 24px;
-  }
-  .process-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-  @media(max-width:720px){ .process-steps { grid-template-columns: 1fr; } }
-
-  .ps-card {
-    position: relative;
-    background: var(--card);
-    border: 1px solid var(--border-2);
-    border-radius: 18px;
-    padding: 24px 20px;
-    overflow: hidden;
-    transition: border-color .25s, box-shadow .25s, transform .25s;
-    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.04);
-    display: flex; flex-direction: column; gap: 10px;
-  }
-  .ps-card.phase-1 { border-top: 3px solid var(--accent); --c: var(--accent); }
-  .ps-card.phase-2 { border-top: 3px solid var(--accent-2); --c: var(--accent-2); }
-  .ps-card.phase-3 { border-top: 3px solid var(--text); --c: var(--text); }
-  .ps-icon {
-    width: 46px; height: 46px; border-radius: 12px;
-    background: color-mix(in oklab, var(--c) 9%, var(--card-2));
-    border: 1px solid color-mix(in oklab, var(--c) 22%, var(--border));
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 4px;
-  }
-  .ps-icon svg { width: 26px; height: 26px; }
-  .ps-card:hover .ps-icon svg { transform: scale(1.08); transition: transform 0.25s ease; }
-
-  .ps-card:hover {
-    border-color: color-mix(in oklab, var(--c) 40%, var(--border-2));
-    transform: translateY(-3px);
-    box-shadow: 0 12px 32px -8px color-mix(in oklab, var(--c) 15%, transparent);
-  }
-
-  .ps-badge {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
-    padding: 4px 10px; border-radius: 6px;
-    margin-bottom: 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    background: color-mix(in oklab, var(--c) 8%, transparent);
-    color: color-mix(in oklab, var(--c) 85%, var(--text));
+    color: #6B5A4A;
+    text-decoration: none;
   }
-
-  .ps-bg-num {
-    position: absolute;
-    right: 20px; bottom: -10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 120px; font-weight: 900;
-    line-height: 1;
-    color: color-mix(in oklab, var(--c) 5%, transparent);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-    transition: transform 0.3s ease, color 0.3s ease;
-  }
-  .ps-card:hover .ps-bg-num {
-    transform: scale(1.05) translateY(-5px);
-    color: color-mix(in oklab, var(--c) 9%, transparent);
-  }
-
-  .ps-body {
-    position: relative;
-    z-index: 1;
-    max-width: 85%;
-  }
-  .ps-label {
-    font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
-    color: var(--text); margin-bottom: 8px;
-  }
-  .ps-desc {
-    font-size: 14px; color: var(--muted); line-height: 1.72;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media(max-width:600px) {
-    .wrap { padding: 48px 12px 80px; }
-    h1 { font-size: 32px; }
-    .hero-cta {
-      display: block;
-      text-align: center;
-      width: 100%;
-      font-size: 13.5px;
-      padding: 18px 12px;
-      white-space: nowrap;
-    }
-    .solutions-grid { grid-template-columns: 1fr; }
-    .cal-btn { display: block; text-align: center; width: 100%; white-space: normal; }
-    .cal-banner { padding: 28px 16px; }
-    .cal-body { padding: 16px 8px; }
-    .bridge-card { padding: 22px 18px; }
-    .bridge-wa-btn { width: 100%; }
-  }
+  .home-foot-links a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="logo" href="/" aria-label="A13I Partner — Inicio">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></a>
+<header class="a13-header">
+  <div class="a13-header-row">
+    <a class="a13-logo-link" href="/" aria-label="A13I Partner — Inicio">
+      <span class="a13-logo">A<span class="o">13</span>I<span class="o">_</span><span class="it">PARTNER</span></span>
+    </a>
 
-    <nav class="topnav" id="topNav" aria-label="Navegación principal">
-      <a href="/laboratorio" data-page="laboratorio">Laboratorio</a>
-      <a href="/soluciones" data-page="soluciones">Soluciones</a>
-      <a href="/trayectoria" data-page="trayectoria">Trayectoria</a>
-      <a href="/equity" data-page="equity">Equity</a>
-      <a href="/tesis" data-page="tesis">Tesis</a>
-      <a class="nav-cta-mobile" href="#appForm" onclick="document.getElementById('appForm').scrollIntoView({behavior:'smooth',block:'start'});return false;">Llamada estratégica →</a>
-    </nav>
-
-    <div class="topbar-right">
-      <a class="nav-cta" href="#appForm" onclick="document.getElementById('appForm').scrollIntoView({behavior:'smooth',block:'start'});return false;">
-        <span>Llamada estratégica</span>
-        <span class="nav-cta-arrow" aria-hidden="true">→</span>
-      </a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="topNav">
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <!-- PAGE HEADER -->
-  <div class="page-header">
-    <h1>
-      Implementamos <span id="hlUnderline" class="hl-orange">IA</span> que<br>
-      <span id="hlHighlight">mueve la aguja</span> en tu negocio
-    </h1>
-    <p class="page-sub">Identificamos el 5% de procesos con mayor retorno, construimos los sistemas sobre tu operación real y capacitamos a tu equipo para que la IA sea adoptada.</p>
-
-    <div class="hero-value-prop">
-      Dejá de pagar por el experimento. <strong>Empezá a pagar por resultados.</strong>
-    </div>
-
-    <a href="#appForm" class="hero-cta" onclick="document.getElementById('appForm').scrollIntoView({behavior:'smooth',block:'start'});return false;"><span class="beam" aria-hidden="true"></span>Agendá tu Sesión de Llamada Estratégica →</a>
-
-    <!-- LIVE ANIMATED OPERATIONAL BLUEPRINT (RESPONSIVE) -->
-    <div class="hero-blueprint" aria-label="Cómo opera un Sistema de IA A13i">
-      <div class="bp-head">
-        <span>Sistema Operativo de IA</span>
-        <span class="bp-live"><span class="bp-live-dot" aria-hidden="true"></span>En producción</span>
-      </div>
-      <div class="bp-grid">
-        <div class="bp-col inputs">
-          <div class="bp-in">WhatsApp</div>
-          <div class="bp-in">CRM / Tienda</div>
-          <div class="bp-in">Facturas / ERP</div>
-        </div>
-
-        <div class="bp-conn" aria-hidden="true">
-          <svg class="arr-h" viewBox="0 0 24 24" fill="none"><line class="flow-line" x1="1" y1="12" x2="18" y2="12" stroke="#D4612A" stroke-width="2.2"/><path d="M14 7l6 5-6 5" stroke="#D4612A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="arr-v" viewBox="0 0 24 24" fill="none"><line class="flow-line" x1="12" y1="1" x2="12" y2="18" stroke="#D4612A" stroke-width="2.2"/><path d="M7 14l5 6 5-6" stroke="#D4612A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <div class="bp-core">
-          <div class="bp-core-title">A<span>13</span>i OS</div>
-          <div class="bp-core-sub">DATOS VIVOS<br>+ AGENTES IA</div>
-        </div>
-
-        <div class="bp-conn" aria-hidden="true">
-          <svg class="arr-h" viewBox="0 0 24 24" fill="none"><line class="flow-line" x1="1" y1="12" x2="18" y2="12" stroke="#D4612A" stroke-width="2.2"/><path d="M14 7l6 5-6 5" stroke="#D4612A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="arr-v" viewBox="0 0 24 24" fill="none"><line class="flow-line" x1="12" y1="1" x2="12" y2="18" stroke="#D4612A" stroke-width="2.2"/><path d="M7 14l5 6 5-6" stroke="#D4612A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <div class="bp-col outputs">
-          <div class="bp-out">
-            <b>85–98%</b>
-            <span>Resuelto automático</span>
-            <small>SIN HEADCOUNT EXTRA</small>
-          </div>
-          <div class="bp-out hitl">
-            <b>2–15% HITL</b>
-            <span>Casos grises → Humano</span>
-            <small>CONTROL TOTAL</small>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STATS BAR -->
-  <div class="stats-bar">
-    <span class="beam" aria-hidden="true"></span>
-    <div class="stat">
-      <div class="stat-line"></div>
-      <div class="stat-num">+$15M/año</div>
-      <div class="stat-label">eCommerce y BI escalados (+450% YoY)</div>
-    </div>
-    <div class="stat">
-      <div class="stat-line"></div>
-      <div class="stat-num">$0 → $2M+</div>
-      <div class="stat-label">Operación propia bootstrapped con IA</div>
-    </div>
-    <div class="stat">
-      <div class="stat-line"></div>
-      <div class="stat-num">+30 Marcas</div>
-      <div class="stat-label">Empresas y operaciones lideradas</div>
-    </div>
-  </div>
-
-  <!-- Línea vertical -->
-  <div class="vline"></div>
-
-  <!-- PROOF STACK -->
-  <div class="proof-stack">
-
-    <div class="proof-group">
-
-      <!-- Caso 01: Desarrolladora inmobiliaria Mindlin Developers -->
-      <div class="proof-card">
-        <div class="proof-card-hd">
-          <div class="proof-tag">Caso 01</div>
-          <div class="proof-title">Mindlin Developers — Hub conversacional y facturas con IA</div>
-        </div>
-        <div class="proof-body">
-          <div class="proof-number">98%<span class="proof-unit">menos carga manual (del 100% al 2%)</span></div>
-          <div class="proof-viz">
-            <div class="viz-meta">
-              <span><strong>98% automatizado</strong> por WhatsApp + IA</span>
-              <span>2% HITL casos grises</span>
-            </div>
-            <div class="viz-track">
-              <div class="viz-fill" style="--w:98%"></div>
-              <div class="viz-fill muted" style="--w:2%"></div>
-            </div>
-          </div>
-          <p class="proof-mechanism">Integramos toda su operación conversacional en un hub (chatbots + knowledge base por proyecto) y automatizamos el ingreso de facturas y recibos por WhatsApp.</p>
-          <div class="proof-result">
-            <span class="proof-pill">Hub + KB por proyecto inmobiliario</span>
-            <span class="proof-pill neutral">Facturas y recibos vía WhatsApp</span>
-            <span class="proof-pill neutral">HITL solo para el 2%</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="vline-2" style="margin:16px auto;"></div>
-
-      <!-- Caso 02: Posventa eCommerce -->
-      <div class="proof-card">
-        <div class="proof-card-hd">
-          <div class="proof-tag">Caso 02</div>
-          <div class="proof-title">Colchones y Sommiers top 3 en Mercado Libre — Posventa WhatsApp</div>
-        </div>
-        <div class="proof-body">
-          <div class="proof-number">85%<span class="proof-unit">sin intervención humana</span></div>
-          <div class="proof-viz">
-            <div class="viz-meta">
-              <span><strong>85% IA con datos vivos</strong> (1.550/mes)</span>
-              <span>15% criterio humano</span>
-            </div>
-            <div class="viz-track">
-              <div class="viz-fill" style="--w:85%"></div>
-              <div class="viz-fill muted" style="--w:15%"></div>
-            </div>
-          </div>
-          <p class="proof-mechanism">Conectamos la base de conocimiento al estado vivo de cada pedido. Cada cliente recibe info exacta; solo el 15% complejo escala al equipo.</p>
-          <div class="proof-result">
-            <span class="proof-pill">1.550 consultas/mes resueltas</span>
-            <span class="proof-pill neutral">Sin headcount extra</span>
-            <span class="proof-pill neutral">Cero alucinaciones</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="vline-2" style="margin:16px auto;"></div>
-
-      <!-- Caso 03: Ventas WhatsApp — caso propio -->
-      <div class="proof-card own">
-        <div class="proof-card-hd">
-          <div class="proof-tag">Caso 03</div>
-          <div class="proof-title">HolaVeggie — Ventas 24/7 y recupero automático por WhatsApp</div>
-        </div>
-        <div class="proof-body">
-          <div class="proof-number">+40%<span class="proof-unit">conversión en ventas</span></div>
-          <div class="proof-viz">
-            <div class="viz-meta">
-              <span>Chatbot ciego → HITL + recupero automático</span>
-              <strong style="color:var(--text);">+40% cierre</strong>
-            </div>
-            <svg class="viz-svg" viewBox="0 0 420 44" aria-hidden="true">
-              <line x1="8" y1="36" x2="412" y2="36" stroke="#EAD9C8" stroke-width="1" stroke-dasharray="3 3"/>
-              <path class="draw-curve" d="M 8 34 C 90 32, 150 30, 200 24 C 260 17, 320 10, 404 7" fill="none" stroke="#1A1410" stroke-width="2.8" stroke-linecap="round"/>
-              <circle cx="200" cy="24" r="4.5" fill="#D4612A"/>
-              <circle cx="404" cy="7" r="5.5" fill="#D4612A"/>
-            </svg>
-            <div class="viz-cap">↑ ACTIVAMOS HITL + RECUPERO AUTOMÁTICO</div>
-          </div>
-          <p class="proof-mechanism">Sumamos visibilidad Human in the Loop sobre un bot con +600 ventas, detectamos los cortes exactos y activamos recupero automático 24/7.</p>
-          <div class="proof-result">
-            <span class="proof-pill">Abandonos recuperados 24/7</span>
-            <span class="proof-pill neutral">Probado en operación propia</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="vline-2" style="margin:16px auto;"></div>
-
-    <div class="proof-group">
-
-      <!-- Caso 04: Conciliación de pagos y órdenes — Finanzas y Administración -->
-      <div class="proof-card">
-        <div class="proof-card-hd">
-          <div class="proof-tag">Caso 04</div>
-          <div class="proof-title">Finanzas &amp; Admin multicanal — Conciliación automática</div>
-        </div>
-        <div class="proof-body">
-          <div class="proof-number">18 hs<span class="proof-unit">/ semana recuperadas (≈72 hs/mes)</span></div>
-          <div class="proof-viz">
-            <div class="mini-pipe">
-              <span class="mp-node">Órdenes</span>
-              <span class="mp-arr">↔</span>
-              <span class="mp-node">Pasarelas &amp; ML</span>
-              <span class="mp-arr">→</span>
-              <span class="mp-node ac">Cruce automático IA</span>
-              <span class="mp-arr">→</span>
-              <span class="mp-node">Solo excepciones</span>
-            </div>
-          </div>
-          <p class="proof-mechanism">Cruce automático diario de órdenes, pagos y comisiones por canal. Finanzas dejó de puntear planillas y solo revisa lo que no cierra.</p>
-          <div class="proof-result">
-            <span class="proof-pill">Cruce diario sin planillas</span>
-            <span class="proof-pill neutral">Solo excepciones a humano</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="vline-2" style="margin:16px auto;"></div>
-
-      <!-- Caso 05: Flujo de contenido -->
-      <div class="proof-card">
-        <div class="proof-card-hd">
-          <div class="proof-tag">Caso 05</div>
-          <div class="proof-title">Marketing &amp; Adquisición — Pipeline agéntico de contenido</div>
-        </div>
-        <div class="proof-body">
-          <div class="proof-number">12 hs<span class="proof-unit">/ semana recuperadas (≈48 hs/mes)</span></div>
-          <div class="proof-viz">
-            <div class="mini-pipe">
-              <span class="mp-node">Research</span>
-              <span class="mp-arr">→</span>
-              <span class="mp-node">Calendario</span>
-              <span class="mp-arr">→</span>
-              <span class="mp-node ac">Piezas por canal</span>
-              <span class="mp-arr">→</span>
-              <span class="mp-node">Revisión humana</span>
-            </div>
-          </div>
-          <p class="proof-mechanism">Reemplazamos 5 herramientas sueltas por un solo flujo agéntico donde cada etapa pasa contexto a la siguiente, con aprobación humana final.</p>
-          <div class="proof-result">
-            <span class="proof-pill">De 5 apps a 1 solo flujo</span>
-            <span class="proof-pill neutral">Revisión humana antes de publicar</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-  <!-- CÓMO TRABAJAMOS -->
-  <div class="process-section">
-    <div class="process-eyebrow"><span class="dot"></span>Cómo trabajamos</div>
-    <div class="process-title">Tres fases, del diagnóstico a la adopción</div>
-    <div class="process-steps">
-      <div class="ps-card phase-1">
-        <div class="ps-icon" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none" stroke="#D4612A" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="8"/>
-            <circle cx="12" cy="12" r="3" fill="rgba(212,97,42,0.18)"/>
-            <line x1="18" y1="18" x2="25" y2="25"/>
-          </svg>
-        </div>
-        <div class="ps-badge">FASE 01 · DIAGNÓSTICO</div>
-        <div class="ps-label">Identificar</div>
-        <p class="ps-desc">Auditamos tu operación real y separamos el 5% de oportunidades con mayor retorno en horas y margen.</p>
-      </div>
-      <div class="ps-card phase-2">
-        <div class="ps-icon" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none" stroke="#E15E3F" stroke-width="2" stroke-linecap="round">
-            <rect x="3" y="4" width="8" height="8" rx="2"/>
-            <rect x="17" y="4" width="8" height="8" rx="2"/>
-            <rect x="10" y="17" width="8" height="8" rx="2" fill="rgba(225,94,63,0.16)"/>
-            <path d="M11 8h6M7 12v3l5 2M21 12v3l-5 2"/>
-          </svg>
-        </div>
-        <div class="ps-badge">FASE 02 · BUILD</div>
-        <div class="ps-label">Desarrollar</div>
-        <p class="ps-desc">Construimos e integramos agentes y flujos con Human in the Loop directo sobre tu stack actual.</p>
-      </div>
-      <div class="ps-card phase-3">
-        <div class="ps-icon" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none" stroke="#1A1410" stroke-width="2" stroke-linecap="round">
-            <circle cx="14" cy="9" r="4" fill="rgba(26,20,16,0.1)"/>
-            <path d="M6 23c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
-            <path d="M20 7l2 2 4-4" stroke="#D4612A"/>
-          </svg>
-        </div>
-        <div class="ps-badge">FASE 03 · ADOPCIÓN</div>
-        <div class="ps-label">Adoptar</div>
-        <p class="ps-desc">Capacitamos a líderes y equipos sobre uso diario para que la IA no sea adaptada, sino adoptada.</p>
-      </div>
-    </div>
-  </div>
-  <div class="vline-2"></div>
-
-  <!-- FIT TEST -->
-  <div class="fit-test">
-    <div class="fit-eyebrow"><span class="dot"></span>Test de encaje</div>
-    <div class="fit-title">¿Esto es para vos?</div>
-    <p class="fit-sub">Cuatro pruebas de cada lado. Si el "sí" te representa más, reservá la llamada.</p>
-    <div class="fit-grid">
-      <div class="fit-card yes">
-        <span class="fit-col-label yes">Sí, si...</span>
-        <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Ya operás.</strong>Tenés facturación real y equipo haciendo el trabajo manual, no una idea en papel.</span></div>
-        <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Querés implementación, no un curso.</strong>Buscás que alguien construya el sistema con vos, no aprender a hacerlo solo.</span></div>
-        <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Te importa el número.</strong>Horas ahorradas, errores reducidos, plata recuperada — no una demo linda.</span></div>
-        <div class="fit-item"><span class="fit-icon yes">✓</span><span class="fit-text"><strong>Estás dispuesto a abrir tu operación hoy.</strong>Con sus problemas reales, sin filtro.</span></div>
-      </div>
-      <div class="fit-card no">
-        <span class="fit-col-label no">No, si...</span>
-        <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Buscás aprender a construirlo vos mismo.</strong>Esto es implementación 1:1, no un programa de builders.</span></div>
-        <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Todavía no tenés operación corriendo.</strong>Sin proceso real en marcha, no hay qué automatizar todavía.</span></div>
-        <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>Buscás algo genérico de estante.</strong>Lo que armamos es a medida de cómo opera tu negocio, no una app prearmada.</span></div>
-        <div class="fit-item"><span class="fit-icon no">✕</span><span class="fit-text"><strong>No estás dispuesto a revisar cómo funciona tu negocio hoy.</strong>Si no hay apertura a mirar el proceso real, hay poco para mejorar.</span></div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- Guarantee -->
-  <div class="guarantee">
-    <div class="g-title">Garantía de la Sesión de Llamada Estratégica</div>
-    <p class="g-text">
-      Cansados de ver expertos explicar resultados que nunca consiguieron. Por eso, trabajamos 1:1 con cada dueño/líder de operación
-      <strong>solo si hay resultados concretos; si no hay caso de aplicación, te lo decimos en la llamada.</strong>
-      0 compromiso.
-    </p>
-  </div>
-
-  <!-- FORM -->
-  <div class="form-heading">Tres preguntas y tus datos. Menos de 2 minutos.</div>
-
-  <div id="appForm">
-
-    <div class="q-block">
-      <div class="q-hd">
-        <div class="q-num">01</div>
-        <div class="q-label">¿A qué se dedica tu negocio?</div>
-      </div>
-      <div class="q-body">
-        <textarea id="q1" rows="3" placeholder="Describí brevemente qué hace tu empresa y cuál es tu rol…"></textarea>
-      </div>
-    </div>
-
-    <div class="q-block">
-      <div class="q-hd">
-        <div class="q-num">02</div>
-        <div class="q-label">¿Qué proceso repetitivo consume más horas en tu equipo hoy?</div>
-      </div>
-      <div class="q-body">
-        <textarea id="q2" rows="3" placeholder="Ej: seguimiento manual de leads, carga de facturas, atención al cliente por WhatsApp…"></textarea>
-      </div>
-    </div>
-
-    <div class="q-block">
-      <div class="q-hd">
-        <div class="q-num">03</div>
-        <div class="q-label">¿Tamaño del equipo y volumen de operación?</div>
-      </div>
-      <div class="q-body">
-        <textarea id="q3" rows="3" placeholder="Ej: 10 personas, facturamos ~$1M/año · o: equipo de 4, operamos 400 pedidos/mes"></textarea>
-      </div>
-    </div>
-
-    <div class="q-block">
-      <div class="q-hd">
-        <div class="q-num">04</div>
-        <div class="q-label">Tus datos para coordinar la llamada</div>
-      </div>
-      <div class="q-body">
-        <div class="q-two">
-          <input id="appName" type="text" autocomplete="name" placeholder="Tu nombre y apellido">
-          <input id="appWa" type="tel" autocomplete="tel" placeholder="Tu WhatsApp (ej: +54 9 11 5555-4444)">
-        </div>
-      </div>
-    </div>
-
-    <button class="submit-btn" id="submitBtn" onclick="submitApp()"><span class="beam" aria-hidden="true"></span>Preparar mi Sesión de Llamada Estratégica →</button>
-    <p id="form-err" style="display:none;color:var(--accent);margin-top:-48px;margin-bottom:48px;font-size:.9rem;font-family:'JetBrains Mono',monospace;text-align:center;"></p>
-
-  </div>
-
-  <!-- Calendly (post-submit) -->
-  <div id="calendly-section">
-    <div class="cal-banner">
-      <div class="cal-h">Agendá tu Sesión<br>de Llamada Estratégica.</div>
-    </div>
-    <div class="cal-body">
-      <p class="cal-friction">Valoramos tu tiempo y el nuestro. Si agendás, asistí.</p>
-      <p class="cal-sub">Trabajamos con cuatro operaciones por mes. Es lo que nos permite estar adentro de cada una.</p>
-      <div id="calendly-inline" style="width:100%;min-width:0;height:700px;overflow:hidden;border-radius:10px;"></div>
-    </div>
-  </div>
-
-  <!-- QUIÉN LIDERA A13I (al cierre de la página) -->
-  <section class="founder-footer" aria-label="Quién lidera A13i">
-    <div class="founder-eyebrow">Quién lidera A13i</div>
-    <div class="about-card">
-      <div class="about-av">
-        <img src="/assets/axel.jpg" alt="Axel Laban Arzubi">
-      </div>
-      <div class="about-body">
-        <div class="about-name">Axel Laban Arzubi</div>
-        <div class="about-bio">3x emprendedor · docente en la Maestría en Negocios Digitales e IA de la UBA</div>
-      </div>
-    </div>
-    <div class="cred-block">
-      <p class="cred-text">
-        Bootstrapeé <strong>HolaVeggie hasta $2M</strong> sin inversión. Antes armé equipos de eCommerce y el BI que los hacía correr, y los llevé a <strong>+$15M/año</strong>. Hoy desde A13i armamos esos mismos sistemas, ahora con IA, en operaciones reales.
-      </p>
-      <a class="cred-link" href="/trayectoria">Ver trayectoria completa →</a>
-    </div>
-  </section>
-
-
-</main>
-
-<footer>
-  <div class="foot-in">
-    <span class="foot-copy">© 2026 A13i · Implementación de IA para operaciones</span>
-    <div class="foot-links">
-      <a href="/">Partner</a>
+    <nav class="a13-nav" aria-label="Navegación principal">
       <a href="/laboratorio">Laboratorio</a>
       <a href="/soluciones">Soluciones</a>
       <a href="/trayectoria">Trayectoria</a>
       <a href="/equity">Equity</a>
       <a href="/tesis">Tesis</a>
+    </nav>
+
+    <div class="a13-ctawrap">
+      <a class="a13-cta" href="/agendar">
+        <span class="a13-cta-beam" aria-hidden="true"></span>
+        <span class="a13-cta-label">Agendá una llamada</span>
+        <span class="a13-cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <button aria-label="Abrir menú" aria-expanded="false" aria-controls="a13-menu" class="hamburger-btn" id="a13-burger" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="a13-menu" class="a13-mobile-menu">
+    <nav aria-label="Menú móvil">
+      <a href="/laboratorio">Laboratorio</a>
+      <a href="/soluciones">Soluciones</a>
+      <a href="/trayectoria">Trayectoria</a>
+      <a href="/equity">Equity</a>
+      <a href="/tesis">Tesis</a>
+      <a href="/agendar">Agendá una llamada →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="home-main">
+  <h1 class="home-h1">
+    <span class="line">
+      <span id="hlUnderline" class="hl-wrap">Construimos y desplegamos</span>
+    </span>
+    <span class="line">
+      sistemas de IA <span id="hlHighlight" class="hl-wrap">en tu negocio.</span>
+    </span>
+  </h1>
+
+  <!-- Pill con datos 100% verificables de Axel Laban Arzubi -->
+  <a class="proof-pill-hero" href="/trayectoria" title="Ver trayectoria verificable">
+    <img class="proof-pill-avatar" src="/assets/axel.jpg" alt="Axel Laban Arzubi" width="24" height="24">
+    <span class="proof-pill-dot" aria-hidden="true"></span>
+    <span class="proof-pill-text">+$15M/año operados<span class="sep">·</span>+30 marcas<span class="sep">·</span>Docente FCE-UBA</span>
+  </a>
+
+  <p class="home-sub">
+    A13i Partner diseña e instala sistemas de IA en operaciones reales: arquitectura a medida, ejecución en producción y capacitación para que tu equipo adopte la IA y genere impacto medible.
+  </p>
+
+  <div class="path-cards-grid">
+    <!-- Card 1: Empresas / Partner -->
+    <a class="path-card" href="/soluciones">
+      <div class="path-kicker">
+        <span class="path-dot" aria-hidden="true"></span>
+        <span class="path-kicker-txt">Empresas · Partner</span>
+      </div>
+      <h2>Integrá IA a tu negocio</h2>
+      <p class="path-desc">Para dueños y líderes que quieren IA instalada en ventas, operaciones y finanzas, sin sumar más complejidad.</p>
+      <ul class="path-card-bullets">
+        <li>
+          <span class="path-check" aria-hidden="true">✓</span>
+          <span>Identificamos las oportunidades de IA de mayor retorno en tu operación</span>
+        </li>
+        <li>
+          <span class="path-check" aria-hidden="true">✓</span>
+          <span>Construimos agentes, hubs y workflows conectados a tus datos reales</span>
+        </li>
+        <li>
+          <span class="path-check" aria-hidden="true">✓</span>
+          <span>Capacitamos a tu equipo para que la IA se adopte y mueva el P&amp;L</span>
+        </li>
+      </ul>
+      <div class="path-cta path-cta--orange">
+        <span class="path-cta-beam" aria-hidden="true"></span>
+        <span class="path-cta-label">Explorá Soluciones y casos</span>
+        <span class="path-cta-arrow path-cta-arrow--orange" aria-hidden="true">→</span>
+      </div>
+    </a>
+
+    <!-- Card 2: A13i Lab -->
+    <a class="path-card" href="/laboratorio">
+      <div class="path-kicker">
+        <span class="path-dot dark" aria-hidden="true"></span>
+        <span class="path-kicker-txt dark">A13i Lab · En vivo</span>
+      </div>
+      <h2>Explorá el Laboratorio</h2>
+      <p class="path-desc">Sistemas, prototipos y herramientas interactivas que construimos y publicamos en abierto para mostrar qué hace la IA hoy.</p>
+      <ul class="path-card-bullets">
+        <li>
+          <span class="path-check dark" aria-hidden="true">✓</span>
+          <span>Prototipos funcionales que probás directo en el navegador, sin humo</span>
+        </li>
+        <li>
+          <span class="path-check dark" aria-hidden="true">✓</span>
+          <span>Casos aplicados a ventas, contenido, análisis y operaciones</span>
+        </li>
+        <li>
+          <span class="path-check dark" aria-hidden="true">✓</span>
+          <span>Acceso libre, siempre actualizado en tiempo real desde A13i Lab</span>
+        </li>
+      </ul>
+      <div class="path-cta path-cta--dark">
+        <span class="path-cta-beam" aria-hidden="true"></span>
+        <span class="path-cta-label">Abrir el Laboratorio</span>
+        <span class="path-cta-arrow path-cta-arrow--dark" aria-hidden="true">→</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="home-foot">
+  <div class="home-foot-in">
+    <span class="home-foot-copy">© 2026 A13i · Axel Laban Arzubi</span>
+    <div class="home-foot-links">
+      <a href="/soluciones">Soluciones</a>
+      <a href="/laboratorio">Laboratorio</a>
+      <a href="/trayectoria">Trayectoria</a>
+      <a href="/equity">Equity</a>
+      <a href="/tesis">Tesis</a>
+      <a href="/agendar">Agendar</a>
     </div>
   </div>
 </footer>
 
-<script data-cfasync="false">
-  // Pre-rellenar Nombre y WhatsApp si ya vienen en sessionStorage
-  (function prefillContact() {
-    try {
-      var savedName = sessionStorage.getItem('a13i_name');
-      var savedWa = sessionStorage.getItem('a13i_wa');
-      if (savedName && document.getElementById('appName')) document.getElementById('appName').value = savedName;
-      if (savedWa && document.getElementById('appWa')) document.getElementById('appWa').value = savedWa;
-    } catch (e) {}
-  })();
-
-  async function submitApp() {
-    const q1 = document.getElementById('q1').value.trim();
-    const q2 = document.getElementById('q2').value.trim();
-    const q3 = document.getElementById('q3').value.trim();
-    const name = document.getElementById('appName').value.trim();
-    const wa = document.getElementById('appWa').value.trim();
-    const errEl = document.getElementById('form-err');
-
-    if (!q1 || !q2 || !q3 || !name || !wa) {
-      errEl.textContent = 'Completá las tres preguntas y tus datos para continuar.';
-      errEl.style.display = 'block';
-      return;
-    }
-
-    try {
-      sessionStorage.setItem('a13i_name', name);
-      sessionStorage.setItem('a13i_wa', wa);
-    } catch (e) {}
-
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.textContent = 'Abriendo calendario…';
-    errEl.style.display = 'none';
-
-    const proceso = sessionStorage.getItem('a13i_proceso') || '';
-    console.log('A13i aplicación:', { q1, q2, q3, name, wa, proceso });
-    if (window.fbq) fbq('trackCustom', 'FormularioEnviado');
-
-    const webhookPromise = fetch('https://n8n-n8n.fu6abb.easypanel.host/webhook/kona-form', {
-      method: 'POST',
-      keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        wa: wa,
-        nombre: name,
-        proceso: proceso,
-        q1: q1,
-        q2: q2,
-        q3: q3,
-        fuente: 'formulario',
-        timestamp: new Date().toISOString()
-      })
-    }).catch(e => console.error('Webhook formulario error:', e));
-
-    await Promise.race([webhookPromise, new Promise(r => setTimeout(r, 1200))]);
-
-    document.getElementById('appForm').style.display = 'none';
-    document.getElementById('calendly-section').style.display = 'block';
-
-    // Calendly inline: mismo tab → el listener de event_scheduled SÍ dispara
-    if (window.Calendly) {
-      Calendly.initInlineWidget({
-        url: 'https://calendly.com/axellaban/30min',
-        parentElement: document.getElementById('calendly-inline'),
-        prefill: { name: name, customAnswers: { a1: wa } }
-      });
-      if (window.fbq) fbq('trackCustom', 'CalendarioMostrado');
-    }
-
-    document.getElementById('calendly-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  window.addEventListener('message', function(e) {
-    if (e.data.event && e.data.event.indexOf('calendly.event_scheduled') !== -1) {
-      const wa = sessionStorage.getItem('a13i_wa') || '';
-      fbq('trackCustom', 'LlamadaAgendada');
-      fetch('https://n8n-n8n.fu6abb.easypanel.host/webhook/6032da9b-66c3-41f8-9d2b-c382970e47b5', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          wa: wa,
-          evento: 'calendly_agendado',
-          payload: e.data.payload,
-          timestamp: new Date().toISOString()
-        })
-      }).catch(err => console.error('Error enviando webhook Calendly:', err));
-    }
-  });
-</script>
-
 <script>
-  // ── Proof cards: reveal on scroll ──
-  (function () {
-    var cards = document.querySelectorAll('.proof-card');
-    if (!('IntersectionObserver' in window)) {
-      cards.forEach(function (c) { c.classList.add('visible'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        var delay = window.innerWidth < 680 ? 0 : (parseInt(el.dataset.revealDelay, 10) || 0);
-        if (delay > 0) {
-          setTimeout(function () { el.classList.add('visible'); }, delay);
-        } else {
-          el.classList.add('visible');
-        }
-        io.unobserve(el);
-      });
-    }, { threshold: 0.02, rootMargin: '0px 0px -10px 0px' });
-    cards.forEach(function (card, i) {
-      card.dataset.revealDelay = Math.min(i * 40, 120);
-      io.observe(card);
-    });
-  })();
-
-  // ── Count-up en números de proof ──
-  (function () {
-    function parseNum(text) {
-      var raw = text.replace(/[^0-9]/g, '');
-      return raw ? parseInt(raw, 10) : null;
-    }
-    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-
-    var nums = document.querySelectorAll('.proof-number');
-    if (!('IntersectionObserver' in window)) return;
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        io.unobserve(el);
-
-        // Separate prefix/suffix from the text node (keep .proof-unit intact)
-        var unit = el.querySelector('.proof-unit');
-        var unitHTML = unit ? unit.outerHTML : '';
-        var raw = el.textContent.replace(unit ? unit.textContent : '', '').trim();
-        var prefix = raw.match(/^[^0-9]*/)[0];
-        var suffix = raw.match(/[^0-9]*$/)[0];
-        var target = parseNum(raw);
-        if (!target) return;
-
-        var duration = 600;
-        var start = null;
-        function step(ts) {
-          if (!start) start = ts;
-          var progress = Math.min((ts - start) / duration, 1);
-          var value = Math.round(easeOut(progress) * target);
-          el.innerHTML = prefix + value + suffix + unitHTML;
-          if (progress < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.15 });
-
-    nums.forEach(function (n) { io.observe(n); });
-  })();
-
-  // ── Subrayado + highlight del H1 (rough-notation, igual que a13i-accelerator) ──
-  (function initHeroAnnotations(){
-    if(!window.RoughNotation) return;
-    function draw(){
+  // Subrayado + highlight del H1 (rough-notation, igual que a13i-accelerator)
+  (function initHeroAnnotations() {
+    if (!window.RoughNotation) return;
+    function draw() {
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var annotate = window.RoughNotation.annotate;
-      var underline = annotate(document.getElementById('hlUnderline'), {
-        type: 'underline', color: '#D4612A', strokeWidth: 2, padding: 2,
-        animationDuration: 800, iterations: 2, animate: !reduceMotion
-      });
-      var highlight = annotate(document.getElementById('hlHighlight'), {
-        type: 'highlight', color: 'rgba(225,94,63,0.22)', strokeWidth: 1,
-        animationDuration: 900, iterations: 1, padding: 4, animate: !reduceMotion
-      });
-      underline.show();
-      setTimeout(function(){ highlight.show(); }, 250);
+      var uEl = document.getElementById('hlUnderline');
+      var hEl = document.getElementById('hlHighlight');
+      if (uEl) {
+        annotate(uEl, {
+          type: 'underline', color: '#D4612A', strokeWidth: 2, padding: 2,
+          animationDuration: 800, iterations: 2, animate: !reduceMotion
+        }).show();
+      }
+      if (hEl) {
+        setTimeout(function () {
+          annotate(hEl, {
+            type: 'highlight', color: 'rgba(225,94,63,0.22)', strokeWidth: 1,
+            animationDuration: 900, iterations: 1, padding: 4, animate: !reduceMotion
+          }).show();
+        }, 250);
+      }
     }
-    if(document.fonts && document.fonts.ready){
+    if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(draw);
     } else {
       draw();
     }
   })();
 
-  // ── Menú móvil + compatibilidad con preview local (.html) ──
-  (function initTopNav() {
-    var btn = document.getElementById('menuBtn');
-    var nav = document.getElementById('topNav');
-    if (btn && nav) {
-      btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(open));
+  // Menú móvil + compatibilidad con preview local (.html)
+  (function initMenuAndLinks() {
+    var burger = document.getElementById('a13-burger');
+    var menu = document.getElementById('a13-menu');
+    if (burger && menu) {
+      burger.addEventListener('click', function () {
+        var open = menu.classList.toggle('open');
+        burger.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', String(open));
       });
-      nav.querySelectorAll('a').forEach(function (a) {
+      menu.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('click', function () {
-          nav.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
+          menu.classList.remove('open');
+          burger.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
         });
       });
     }
     if (location.pathname.endsWith('.html')) {
       var map = {
         '/': '/sesion.html',
-        '/#appForm': '/sesion.html#appForm',
+        '/agendar': '/agendar.html',
         '/laboratorio': '/laboratorio.html',
         '/soluciones': '/soluciones.html',
         '/trayectoria': '/trayectoria.html',
@@ -1774,6 +766,4 @@ src="https://www.facebook.com/tr?id=1274224524679737&ev=PageView&noscript=1"/></
   })();
 </script>
 </body>
-
 </html>
-
