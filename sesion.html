@@ -574,6 +574,17 @@ html::after {
   animation: a13-edge-pulse 2s ease-in-out infinite; will-change: opacity;
 }
 @media (prefers-reduced-motion: reduce) { html::after { animation: none; } }
+
+/* ── Destello que recorre el borde del botón (gira con transform: así se mueve en todos los navegadores) ── */
+.a13-cta .a13-cta-beam, .path-cta .path-cta-beam { background: none; animation: none; }
+.a13-cta .a13-cta-beam::before, .path-cta .path-cta-beam::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; translate: -50% -50%;
+  animation: cta-beam-spin 4s linear infinite;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, #E15E3F 310deg, #FFB085 330deg, transparent 360deg);
+}
+.path-cta--orange .path-cta-beam::before { background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, #FFB085 310deg, #FFFFFF 330deg, transparent 360deg); }
+@keyframes cta-beam-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .a13-cta .a13-cta-beam::before, .path-cta .path-cta-beam::before { animation: none; } }
 </style>
 </head>
 <body>
