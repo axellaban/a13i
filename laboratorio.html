@@ -234,20 +234,23 @@ html::after {
 @media (prefers-reduced-motion: reduce) { html::after { animation: none; } }
 
 /* ── CTA estilo accelerator: espresso + border beam + flecha naranja ── */
-@property --ba { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-@keyframes border-beam-rotate { to { --ba: 360deg; } }
 .nav-cta, .nav-cta-mobile, .btn-primary, .hero-cta-btn { position: relative; isolation: isolate; overflow: hidden; }
-.nav-cta::before, .nav-cta-mobile::before, .btn-primary::before, .hero-cta-btn::before {
-  content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
-  background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #E15E3F 310deg, #FFB085 330deg, transparent 360deg);
+.cta-beam {
+  pointer-events: none; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 0;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: border-beam-rotate 4s linear infinite;
 }
-.nav-cta-mobile::before { background: conic-gradient(from var(--ba, 0deg), transparent 0deg, transparent 270deg, #FFB085 310deg, #FFFFFF 330deg, transparent 360deg); }
+.cta-beam::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, #E15E3F 310deg, #FFB085 330deg, transparent 360deg);
+  animation: cta-beam-spin 4s linear infinite;
+}
+.nav-cta-mobile .cta-beam::before { background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, #FFB085 310deg, #FFFFFF 330deg, transparent 360deg); }
+@keyframes cta-beam-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cta-beam::before { animation: none; } }
 .nav-cta { padding: 8px 8px 8px 16px; gap: 10px; font-size: 14px; letter-spacing: -0.01em; background: #2E1A0E; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 2px rgba(20,12,6,.25), 0 4px 8px rgba(20,12,6,.20); }
 .nav-cta:hover { background: #3D2415; }
-.nav-cta > span:not(.nav-cta-arrow) { position: relative; z-index: 1; }
+.nav-cta > span:not(.nav-cta-arrow):not(.cta-beam) { position: relative; z-index: 1; }
 .nav-cta-arrow { position: relative; z-index: 1; width: 22px; height: 22px; border-radius: 7px; background: #E15E3F; color: #fff; }
 .btn-primary, .hero-cta-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 16px;
@@ -261,9 +264,6 @@ html::after {
   position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; flex-shrink: 0; background: #E15E3F; color: #fff; border-radius: 8px;
   font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; line-height: 1; padding-bottom: 1px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-cta::before, .nav-cta-mobile::before, .btn-primary::before, .hero-cta-btn::before { animation: none; }
 }
 </style>
 </head>
@@ -279,11 +279,11 @@ html::after {
       <a href="/trayectoria" data-page="trayectoria">Trayectoria</a>
       <a href="/equity" data-page="equity">Equity</a>
       <a href="/tesis" data-page="tesis">Tesis</a>
-      <a class="nav-cta-mobile" href="/agendar">Agendá una llamada →</a>
+      <a class="nav-cta-mobile" href="/agendar"><span class="cta-beam" aria-hidden="true"></span>Agendá una llamada →</a>
     </nav>
 
     <div class="topbar-right">
-      <a class="nav-cta" href="/agendar">
+      <a class="nav-cta" href="/agendar"><span class="cta-beam" aria-hidden="true"></span>
         <span>Agendá una llamada</span>
         <span class="nav-cta-arrow" aria-hidden="true">→</span>
       </a>
